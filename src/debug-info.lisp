@@ -89,6 +89,14 @@ functions past START."
         (coerce string 'simple-base-string)
         string)))
 
+(defparameter *named-for-libraries*
+  (remove nil (list (find-symbol "%MAKE-DISPATCH-MACRO-CHAR" "SB-IMPL")))
+  "Functions of SBCL's whose inner functions libraries know by name, found
+when polaroid is loaded.  named-readtables asks a reader macro's function
+its name to tell the reader's own dispatcher for # from a user's, and takes
+two readtables that both have the dispatcher to agree; with the name gone,
+merging any two readtables was a conflict.")
+
 (defun make-name-stripper (names)
   "A function from a function's name to the name it is to have afterwards.
 NAMES is :KEEP to leave names alone, :STRINGS to print list names to strings,
@@ -103,6 +111,8 @@ or :NONE to give every function with a list name the same one."
                       (null (cddr name))
                       (symbolp (cadr name))))
              name)
+            ;; (LAMBDA (...) :IN function), for a function others know.
+            ((member (car (last name)) *named-for-libraries*) name)
             ((eq names :none) "function")
             (t (or (gethash name strings)
                    (setf (gethash name strings) (compound-name-string name))))))))
@@ -222,20 +232,25 @@ shaken image may no longer have the symbols.  (In a variable and not in
 LOAD-TIME-VALUE: SBCL 2.5.2's compiler dies of SYMBOL-VALUE of one.)")
 
 (defun components-known-by-name ()
-  "The components of functions SBCL identifies by the name in their debug
-info, which must therefore keep it.  DEFSTRUCT finds the setter for a slot
-stored raw, a double float for one, by looking at what the getter is called;
+  "The components of functions identified by the name in their debug info,
+which must therefore keep it.  DEFSTRUCT finds the setter for a slot stored
+raw, a double float for one, by looking at what the getter is called;
 anonymous getters left a program unable to define such a structure."
-  (destructuring-bind (table accessor) *raw-slot-internals*
-    (and table accessor (boundp table) (fboundp accessor)
-         (map 'list (lambda (data)
-                      (sb-kernel:fun-code-header
-                       (sb-kernel:%fun-fun (funcall accessor data))))
-              (symbol-value table)))))
+  (append
+   (destructuring-bind (table accessor) *raw-slot-internals*
+     (and table accessor (boundp table) (fboundp accessor)
+          (map 'list (lambda (data)
+                       (sb-kernel:fun-code-header
+                        (sb-kernel:%fun-fun (funcall accessor data))))
+               (symbol-value table))))
+   ;; The reader's dispatcher for #: see *NAMED-FOR-LIBRARIES*.
+   (let ((dispatcher (get-macro-character #\# (copy-readtable nil))))
+     (and (functionp dispatcher)
+          (list (sb-kernel:fun-code-header (sb-kernel:%fun-fun dispatcher)))))))
 
 (defun share-debug-info (keep-type-p)
-  "Give every component none of whose functions has a type worth keeping one
-of a handful of shared debug infos, by its number of functions, in place of
+  "Give every component none of whose functions has a docstring or a type
+worth keeping one of a handful of shared debug infos, by its number of functions, in place of
 its own.  Returns how many components now share."
   (let ((start (function-slots-start))
         (shared (make-hash-table))
@@ -255,22 +270,28 @@ its own.  Returns how many components now share."
                (function-count (function-slots-count info start)))
           (unless (loop repeat function-count
                         for base from start by sb-vm:code-slots-per-simple-fun
-                        thereis (and (sb-kernel:%instance-ref
-                                      info (+ base sb-vm:simple-fun-info-slot))
-                                     (funcall keep-type-p
-                                              (sb-kernel:%instance-ref
-                                               info (+ base sb-vm:simple-fun-name-slot)))))
+                        thereis (or
+                                 ;; A docstring that stripping left.
+                                 (sb-kernel:%instance-ref
+                                  info (+ base sb-vm:simple-fun-source-slot))
+                                 (and (sb-kernel:%instance-ref
+                                       info (+ base sb-vm:simple-fun-info-slot))
+                                      (funcall keep-type-p
+                                               (sb-kernel:%instance-ref
+                                                info (+ base sb-vm:simple-fun-name-slot))))))
             (setf (sb-kernel:%code-debug-info component)
                   (or (gethash function-count shared)
                       (setf (gethash function-count shared)
                             (make-anonymous-debug-info info function-count start))))
             (incf count)))))))
 
-(defun strip-debug-info (&key (names :strings) (keep-type-p (constantly t)))
+(defun strip-debug-info (&key (names :strings) (keep-type-p (constantly t))
+                             documentation)
   "Reduce the debug info of every compiled component to PC ranges and names.
 A function keeps its recorded type only if KEEP-TYPE-P accepts its name: the
 compiler reads those types when compiling calls to the function, and a type
-names classes.  Returns the number of components rewritten."
+names classes.  It keeps its docstring only if DOCUMENTATION is true.
+Returns the number of components rewritten."
   (let ((name-slot (slot-index 'sb-c::compiled-debug-info "NAME"))
         (source-slot (slot-index 'sb-c::compiled-debug-info "SOURCE"))
         (package-slot (slot-index 'sb-c::compiled-debug-info "PACKAGE"))
@@ -307,11 +328,17 @@ names classes.  Returns the number of components rewritten."
               for base from start by sb-vm:code-slots-per-simple-fun
               do (flet ((slot (offset) (+ base offset)))
                    (let ((name (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-name-slot)))
-                         (type (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-info-slot))))
+                         (type (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-info-slot)))
+                         (source (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-source-slot))))
                      (setf (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-name-slot))
                            (funcall strip-name name)
                            (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-arglist-slot)) nil
-                           (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-source-slot)) nil
+                           ;; The docstring alone, or (source form . docstring).
+                           (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-source-slot))
+                           (and documentation
+                                (typecase source
+                                  ((cons t string) (cdr source))
+                                  (string source)))
                            ;; Type alone, or (type . cross-references), or the
                            ;; cross-references alone in a vector.
                            (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-info-slot))
@@ -320,3 +347,44 @@ names classes.  Returns the number of components rewritten."
                                   ((cons t simple-vector) (car type))
                                   (simple-vector nil)
                                   (t type)))))))))))
+
+;;;; A name that is no longer a list
+;;;;
+;;;; CLOS makes the function it calls a method by out of the faster one the
+;;;; method was compiled to, and to name the one after the other it asks the
+;;;; faster one its name and takes the CAR of the answer.  That is safe of
+;;;; SBCL's own names, which are symbols and lists.  It is not of the strings
+;;;; stripping leaves, and so in a stripped image defining a class with
+;;;; accessors signalled a type error, and so did a DEFMETHOD compiled into a
+;;;; function and run later: both make a method of a function that was
+;;;; there, and named, before.
+
+(defvar *names-tolerated* nil
+  "True once CLOS has been taught about names that are not lists.")
+
+(defun nameless (function)
+  "A function that does what FUNCTION does and has NIL for a name."
+  (funcall (internal "SET-CLOSURE-NAME" "SB-IMPL")
+           (lambda (&rest arguments) (apply function arguments))
+           t nil))
+
+(defun tolerant (original)
+  "ORIGINAL, which is CLOS's function for making a method's function of its
+faster one, never shown a name that is not a list.  Made here and not where
+it is wanted: a closure belongs to the code of the function that makes it."
+  (lambda (function plist)
+    (funcall original
+             (if (listp (sb-kernel:%fun-name function))
+                 function
+                 (nameless function))
+             plist)))
+
+(defun tolerate-stripped-names ()
+  "Have CLOS make methods of functions whose names stripping has replaced."
+  (let ((name (internal "METHOD-FUNCTION-FROM-FAST-FUNCTION" "SB-PCL")))
+    (when (and (not *names-tolerated*)
+               name (fboundp name)
+               (internal "SET-CLOSURE-NAME" "SB-IMPL"))
+      (setf *names-tolerated* t)
+      (sb-ext:without-package-locks
+        (setf (fdefinition name) (tolerant (fdefinition name)))))))

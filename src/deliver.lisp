@@ -194,9 +194,11 @@ With CENSUS, print what the image is made of once it has been shaken."
                                 (nth-value 1 (gethash symbol kept)))))
                        (strip ()
                          (unless (eq debug-info :keep)
+                           (tolerate-stripped-names)
                            (note "stripped the debug info of ~d components"
                                  (strip-debug-info :names debug-info
-                                                   :keep-type-p #'keep-type-p))
+                                                   :keep-type-p #'keep-type-p
+                                                   :documentation documentation))
                            (when (eq debug-info :none)
                              (note "~d of them now share one saying nothing"
                                    (share-debug-info #'keep-type-p))))))
