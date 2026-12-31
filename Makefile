@@ -44,7 +44,8 @@ hello:
 	OUT=$(abspath $(BUILD))/hello/hello-reference HELLO_SHAKE=0 $(HELLO)
 	OUT=$(abspath $(BUILD))/hello/hello $(HELLO)
 	OUT=$(abspath $(BUILD))/hello/hello-no-compiler HELLO_COMPILER=0 $(HELLO)
-	@for f in hello-reference hello hello-no-compiler; do \
+	OUT=$(abspath $(BUILD))/hello/hello-minimal HELLO_COMPILER=0 HELLO_EVAL=0 HELLO_DEBUGGER=0 $(HELLO)
+	@for f in hello-reference hello hello-no-compiler hello-minimal; do \
 	  $(BUILD)/hello/$$f | grep -qx 'Hello, world!' || { echo "$$f does not say hello"; exit 1; }; \
 	  ls -l $(BUILD)/hello/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
 	done

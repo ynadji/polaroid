@@ -98,31 +98,27 @@ package or a class's list of methods; and for that reason it prints nothing."
            (loop for (object . slot) in nodes
                  do (format t ";    ~a [~d]~%" (describe-node object) slot))))
 
-(defun shake (kept &key verbose explain keep-generators)
-  "Discard everything the image cannot reach from the symbols in the table
-KEPT and from whatever is live when this is called.
+(defun explain-holders ()
+  "Every specializer's record of the methods specialized on it."
+  (graph-holders (gather-clos)))
 
-Methods that cannot be called go first.  Then each round cuts the bookkeeping
-links that hold symbols, classes and function cells for no reason but that
-they exist, collects, and restores the links whose both ends survived.  One
-round's dead can be all that held the next round's alive, so rounds repeat
-until one drops nothing.
+(defun shake-rounds (kept &key verbose explain)
+  "Cut the bookkeeping links that hold symbols, classes and function cells
+for no reason but that they exist, collect, and restore the links whose both
+ends survived; and again, since one round's dead can be all that held the
+next round's alive, until a round drops nothing.  Returns the number of
+rounds, or NIL after explaining instead (see SHAKE).
 
-EXPLAIN is a list of (PACKAGE-NAME SYMBOL-NAME).  With it, the image is not
-shaken to completion: after one round, a path of references from a root is
-printed for each of those symbols still alive, and SHAKE returns NIL."
-  (let ((canaries (canaries explain)))
-    (flush-clos-caches :keep-generators keep-generators)
-    (let ((removed (on-a-clean-stack
-                    (drop-dead-methods kept :verbose verbose))))
-      (when verbose
-        (format t "~&; polaroid: removed ~d methods~%" removed)))
+What explaining needs is called by name, so that this function, which runs
+the last collection of a delivery, does not hold it."
+  (let* ((canaries (and explain (call-named "CANARIES" explain)))
+         (survivor-paths (and canaries (named-function "SURVIVOR-PATHS"))))
     (loop for round from 1
           do (multiple-value-bind (dropped links paths dead)
                  (on-a-clean-stack
                   (call-while-detached
                    (lambda ()
-                    (let* ((holders (and canaries (graph-holders (gather-clos))))
+                    (let* ((holders (and canaries (call-named "EXPLAIN-HOLDERS")))
                            (classoids (gather-subclassoids))
                            (subclasses (gather-subclasses))
                            (subclasses (detach-subclasses subclasses))
@@ -141,7 +137,7 @@ printed for each of those symbols still alive, and SHAKE returns NIL."
                                 (cdr holder) nil)))
                       (collecting-from-here)
                       (multiple-value-bind (paths dead)
-                          (and canaries (survivor-paths canaries))
+                          (and canaries (funcall survivor-paths canaries))
                         (let ((links (+ (reattach-subclasses subclasses)
                                         (reattach-slot-access-tables slot-tables)
                                         (reattach-subclassoids classoids)
@@ -151,8 +147,35 @@ printed for each of those symbols still alive, and SHAKE returns NIL."
                  (format t "~&; polaroid: round ~d dropped ~d symbols and ~d other links~%"
                          round dropped links))
                (when canaries
-                 (print-survivor-paths paths dead)
+                 (call-named "PRINT-SURVIVOR-PATHS" paths dead)
                  (return nil))
                (when (and (zerop dropped) (zerop links))
                  (settle-clos)
                  (return round))))))
+
+(defun shake (kept &key verbose explain keep-generators)
+  "Discard everything the image cannot reach from the symbols in the table
+KEPT and from whatever is live when this is called.
+
+Methods that cannot be called go first.  Then come the rounds of
+SHAKE-ROUNDS.
+
+EXPLAIN is a list of (PACKAGE-NAME SYMBOL-NAME).  With it, the image is not
+shaken to completion: after one round, a path of references from a root is
+printed for each of those symbols still alive, and SHAKE returns NIL."
+  (let ((*detached-error-reporter* #'report-detached-error))
+    (flush-clos-caches :keep-generators keep-generators)
+    (let ((removed (on-a-clean-stack
+                    (drop-dead-methods kept :verbose verbose))))
+      (when verbose
+        (format t "~&; polaroid: removed ~d methods~%" removed)))
+    (shake-rounds kept :verbose verbose :explain explain)))
+
+(defun shake-alone (kept &key verbose explain keep-generators)
+  "SHAKE, with no other thread running."
+  (on-a-clean-stack
+   (call-with-no-other-thread
+    (lambda ()
+      (on-a-clean-stack
+       (shake kept :verbose verbose :explain explain
+                   :keep-generators keep-generators))))))

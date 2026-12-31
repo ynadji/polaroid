@@ -24,6 +24,8 @@ waiting at a debugger prompt."
                                    base-strings
                                    undefine
                                    (compiler t)
+                                   (eval t)
+                                   (debugger t)
                                    require
                                    verbose
                                    census
@@ -64,15 +66,31 @@ it goes; that is done ahead for every generic function and class left in the
 image, and what a program still needs generated at run time is interpreted.
 Run the delivered program with POLAROID_REPORT_INTERPRETED set to see it.
 
+With EVAL NIL, which needs COMPILER NIL, there is no evaluator either: EVAL,
+COMPILE and LOAD of source signal an error, and every macro definition is
+gone.  For a program that evaluates nothing at run time and defines no
+classes, methods or generic functions then.
+
+With DEBUGGER NIL an error that nothing handles is reported on
+*ERROR-OUTPUT* and the program exits with status 1; BREAK prints its message
+and returns.
+
 Unless REQUIRE is true, REQUIRE in the delivered image can no longer load
 systems through ASDF, which is then free to be left out.
 
 With CENSUS, print what the image is made of once it has been shaken."
   (unless compiler
     (check-can-deliver-without-compiler))
-  (let ((toplevel (coerce toplevel 'function))
-        (path (namestring (merge-pathnames path)))
-        (stage (format nil "~a.stage" (namestring (merge-pathnames path)))))
+  (when (and compiler (not eval))
+    (error ":EVAL NIL needs :COMPILER NIL: a program that can compile can ~
+            evaluate."))
+  (let* ((toplevel (coerce toplevel 'function))
+         (path (namestring (merge-pathnames path)))
+         (stage (format nil "~a.stage" path))
+         (final (format nil "~a.final" path))
+         (remains (and (not compiler)
+                       (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS")
+                       t)))
     (continue-in-fresh-image
      stage
      (lambda ()
@@ -105,6 +123,9 @@ With CENSUS, print what the image is made of once it has been shaken."
               (unless character-names
                 (note "forgot the names of all but ~d characters"
                       (forget-character-names)))
+              (unless debugger
+                (remove-debugger)
+                (note "replaced the debugger by a message and an exit"))
               (forget-definitions-metadata kept :documentation documentation
                                                 :source-locations source-locations)
               (labels ((keep-type-p (name)
@@ -120,77 +141,78 @@ With CENSUS, print what the image is made of once it has been shaken."
                                                    :keep-type-p #'keep-type-p))
                            (when (eq debug-info :none)
                              (note "~d of them now share one saying nothing"
-                                   (share-debug-info #'keep-type-p)))))
-                       (shake-or-give-up (&key keep-generators)
-                         (unless (on-a-clean-stack
-                                  (call-with-no-other-thread
-                                   (lambda ()
-                                     (on-a-clean-stack
-                                      (shake kept :verbose verbose :explain explain
-                                                  :keep-generators keep-generators)))))
-                           (delete-file stage)
-                           (sb-ext:exit :code 2 :abort t))))
+                                   (share-debug-info #'keep-type-p))))))
                 (strip)
-                (cond ((not shake)
-                       (unless compiler
-                         (prepare-clos-for-no-compiler)
-                         (precompute-dispatch)
-                         (remove-compiler kept)
-                         (strip)))
-                      (compiler
-                       (shake-or-give-up))
-                      (t
-                       ;; Without a compiler the image is shaken twice.  The
-                       ;; first time says which generic functions are left,
-                       ;; so that dispatch is worked out for those and no
-                       ;; others while there is still a compiler to generate
-                       ;; it; working it out for the rest would keep them.
-                       ;; The second takes the compiler.
-                       (unless explain
-                         (shake-or-give-up))
-                       (prepare-clos-for-no-compiler)
-                       (multiple-value-bind (cases constructors) (precompute-dispatch)
-                         (note "worked out dispatch for ~d cases and ~d constructors"
-                               cases constructors))
-                       (note "replaced the compiler by the interpreter and undefined ~d of its functions"
-                             (remove-compiler kept))
-                       (strip)
-                       (shake-or-give-up :keep-generators t)
-                       (when (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS")
-                         (report-compiler-remains))))
-                (unless census
-                  (setf *code-origins* nil)))
+                (unless compiler
+                  ;; Without a compiler the image is shaken twice.  The first
+                  ;; time, here, says which generic functions are left, so
+                  ;; that dispatch is worked out for those and no others
+                  ;; while there is still a compiler to generate it; working
+                  ;; it out for the rest would keep them.  The second, in
+                  ;; the last stage, takes the compiler.
+                  (when (and shake (not explain))
+                    ;; All of polaroid is spared this time: the last stage
+                    ;; finds parts of it by name.
+                    (shake-alone (let ((spared (make-hash-table :test 'eq)))
+                                   (maphash (lambda (symbol value)
+                                              (setf (gethash symbol spared) value))
+                                            kept)
+                                   (do-symbols (symbol (find-package "POLAROID") spared)
+                                     (setf (gethash symbol spared) t)))
+                                 :verbose verbose))
+                  (prepare-clos-for-no-compiler)
+                  (multiple-value-bind (cases constructors) (precompute-dispatch)
+                    (note "worked out dispatch for ~d cases and ~d constructors"
+                          cases constructors))
+                  (note "replaced the compiler by the interpreter and undefined ~d of its functions"
+                        (remove-compiler kept))
+                  (strip)))
               (when base-strings
                 (multiple-value-bind (count bytes) (compact-strings base-strings)
                   (note "stored ~d strings as base strings, saving ~,2f MB"
                         count (/ bytes 1e6))))
-              (finish-output *standard-output*)))))
-       (flet ((finish (stage)
-                ;; The runtime half of the executable is copied from the file
-                ;; this process was started from, so the intermediate image
-                ;; has to outlive the save.  POLAROID_KEEP_STAGE leaves it
-                ;; behind altogether, to run under a native debugger when
-                ;; shaking itself goes wrong.
-                (let ((saved (save-in-child path toplevel #'forget-ourselves)))
-                  (unless (sb-ext:posix-getenv "POLAROID_KEEP_STAGE")
-                    (delete-file stage))
-                  (sb-ext:exit :code (if saved 0 1) :abort t))))
-         (cond (census
-                ;; Counting what is left has to wait for one more fresh
-                ;; image.  This one is full of what shaking discarded, and
-                ;; of the holes that leaves, which a walk of the heap cannot
-                ;; tell from live objects.
-                (let ((counting (format nil "~a.census" path)))
-                  (continue-in-fresh-image
-                   counting
-                   (lambda ()
-                     (call-reporting-errors
-                      (lambda ()
-                        (delete-file stage)
-                        (census)
-                        (holders)
-                        (report-code-by-file)
-                        (finish-output *standard-output*)))
-                     (finish counting)))))
-               (t
-                (finish stage))))))))
+              (unless (or census remains)
+                (setf *code-origins* nil))
+              (finish-output *standard-output*)
+              ;; The rest is done from one more fresh image, by a function
+              ;; that has nothing to do with this one: see finish.lisp.
+              (continue-in-fresh-image
+               final
+               (finisher path toplevel kept stage final
+                         (list :shake shake
+                               :verbose verbose
+                               :explain explain
+                               :keep-generators (not compiler)
+                               :census census
+                               :remains remains
+                               :evaluator eval)))))))))))
+
+(defun continue-to-census (path final roots)
+  "Print what the image just delivered to PATH is made of, and exit.  That
+has to wait for one more fresh image: this one is full of what shaking
+discarded, and of the holes that leaves, which a walk of the heap cannot
+tell from live objects.  FINAL is the file this process runs from."
+  (let ((counting (format nil "~a.census" path)))
+    (continue-in-fresh-image
+     counting
+     (lambda ()
+       (call-reporting-errors
+        (lambda ()
+          (delete-file final)
+          (census)
+          (holders)
+          (report-code-by-file)
+          (retained roots)
+          (finish-output *standard-output*)))
+       (delete-file counting)
+       (sb-ext:exit :code 0 :abort t)))))
+
+(defun report-polaroid-left (&optional (stream *standard-output*))
+  "Print the symbols of polaroid's own that the last rounds left alive.
+Each names something the delivered image will carry."
+  (let ((names '()))
+    (do-symbols (symbol (find-package "POLAROID"))
+      (when (eq (symbol-package symbol) (find-package "POLAROID"))
+        (push (symbol-name symbol) names)))
+    (format stream "~&; polaroid: ~d of its own symbols are left:~%;   ~{~a~^ ~}~%"
+            (length names) (sort names #'string<))))

@@ -18,5 +18,8 @@
                (:file "characters")
                (:file "strings")
                (:file "no-compiler")
+               (:file "retained")
+               (:file "removed")
                (:file "shake")
+               (:file "finish")
                (:file "deliver")))

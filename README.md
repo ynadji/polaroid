@@ -16,7 +16,7 @@ compiles and loads Lisp at run time, so the compiler, reader and all of
 | build | size | suite |
 | --- | --- | --- |
 | SBCL, as `save-lisp-and-die` leaves it | 77.3 MB | 212 of 212 |
-| SBCL, shaken | 35.3 MB | 212 of 212 |
+| SBCL, shaken | 35.1 MB | 212 of 212 |
 | LispWorks level 5 (binary + heap) | 32.9 MB | 212 of 212 |
 | LispWorks level 5, no debugger | 29.1 MB | 207 of 212 |
 | LispWorks level 0 | 81.9 MB | 212 of 212 |
@@ -30,16 +30,16 @@ A branch of cleek that builds its filters out of closures instead of calling
 
 | build | size | suite |
 | --- | --- | --- |
-| SBCL, shaken, no compiler | 30.7 MB | 211 of 211 |
+| SBCL, shaken, no compiler | 28.5 MB | 211 of 211 |
 | LispWorks level 5, no compiler (binary + heap) | 30.9 MB | 210 of 212 |
 
 The one case left out on SBCL asserts that `compile` returns compiled code.
-That image starts in 11 ms where the others take 30, because what it does
+That image starts in 10 ms where the others take 30, because what it does
 ahead of time for want of a compiler, the others do at every start.
 
-So without the compiler the two are level, and with it SBCL is 2.4 MB (7%)
-larger. That difference is the compilers: SBCL's is 5.1 MB of code in the
-shaken image and costs 4.5 MB to keep; LispWorks' costs 2.0 MB. The rest of
+So without the compiler SBCL is 2.4 MB smaller, and with it 2.2 MB (7%)
+larger. That difference is the compilers: SBCL's costs 6.6 MB to keep,
+LispWorks' 2.0 MB. The rest of
 what is left is the same on both sides: the program and its libraries,
 cl-unicode's tables (about 7 MB, reached through `\p{...}` and `\N{...}` in
 regexes) and the Lisp runtime.
@@ -56,18 +56,18 @@ prints a line and exits (`make hello`, `make hello-lw`):
 | SBCL, as `save-lisp-and-die` leaves it | 36.5 MB |
 | the same started through Roswell, which loads ASDF and Quicklisp | 42.7 MB |
 | SBCL, shaken | 21.2 MB |
-| SBCL, shaken, no compiler | 16.4 MB |
+| SBCL, shaken, no compiler | 14.4 MB |
+| SBCL, shaken, no compiler, evaluator or debugger | 13.1 MB |
 | LispWorks level 5 (binary + heap) | 8.7 MB |
 | LispWorks level 0 | 41.8 MB |
 
-Here SBCL is twice LispWorks' size. What is left is 7 MB of code and what it
-refers to: the type system, sequences and numbers, streams, CLOS, the
-reader, the printer and `format`, the interpreter, the debugger, and the 2
-MB of the compiler's files that the cut does not reach. None of it is called
-by the program, and all of it is reachable from what SBCL's runtime does
-call: an error enters the debugger, the debugger reads and prints. cleek
-needs most of those anyway, which is why they do not show there. Getting under this floor means deciding what
-the runtime may lose, as LispWorks' levels do; see Open.
+Here SBCL is half as large again as LispWorks. What is left is SBCL's
+runtime, which hangs together: of the 13.7 MB of objects in the
+compiler-free image, 12.3 MB are reachable from what the runtime calls even
+if no function were kept for being named. An error formats a message, the
+message prints an object, printing dispatches through CLOS, and CLOS is a
+megabyte of code and two of classes. cleek needs all that anyway, which is
+why it does not show there. Open has what each further cut would be worth.
 
 ## Use
 
@@ -100,6 +100,8 @@ code compiled or loaded at run time.
 | `:base-strings` | packages whose global variables hold read-only text, to store a byte per character |
 | `:undefine` | functions to remove outright |
 | `:compiler` | `nil` to deliver without the compiler; see below |
+| `:eval` | `nil`, with `:compiler nil`, to deliver without `eval`, `load` of source and every macro |
+| `:debugger` | `nil` to have an unhandled error print itself and exit with status 1 |
 | `:require` | true to leave ASDF hooked into `require` |
 | `:census` | print what the shaken image is made of |
 | `:explain` | see below |
@@ -137,6 +139,12 @@ replaced. Set `POLAROID_REPORT_INTERPRETED` when running the delivered
 program to see each thing it had to interpret; cleek's ordinary runs
 interpret nothing.
 
+**Its tables are emptied.** How to emit each operation and each machine
+instruction is looked up in two hash tables, which functions that stay
+behind refer to: 1.8 MB of code generators. And saving an image compiles a
+hash function for the symbols of `COMMON-LISP`; interpreted, it would run
+for every symbol the reader looks up, so saving is given nothing to compile.
+
 **The compiler is cut out by name.** The collector alone will not take it.
 SBCL's runtime calls into the compiler's source files in a hundred places for
 things that are not compiling, and some of those functions carry a
@@ -148,10 +156,22 @@ mutually recursive functions in those files. A function that leads into the
 knot survives only if code outside calls it directly. What is not kept is
 undefined: calling it signals `undefined-function`.
 
+A function the rest of the system only names still counts as called: tried
+without, `defun` at run time failed, because it tests conditions against the
+type `(satisfies sb-c::handle-condition-p)`, which calls by name.
+
 That last step is a judgement about SBCL's source and can be wrong for a
 program that takes a path cleek does not. The suite covers `load`, `eval`,
 `defun`, `defmacro`, `macrolet`, `defclass`, `defmethod` and `defstruct` at
 run time.
+
+`:eval nil` goes one further, for a program that evaluates nothing and
+defines no classes or methods once it is running: `eval`, `compile` and
+`load` of source signal an error that names the option, the interpreter is
+undefined, and every macro goes, there being nothing left to expand one for.
+Dispatch worked out at delivery still serves the classes and generic
+functions the program was delivered with; what CLOS would have to generate
+beyond that, it cannot.
 
 ## Why is this still here?
 
@@ -175,6 +195,37 @@ class or function still alive, a chain of references from a root to it:
 
 Every stage in `src/` exists because a chain like that ended somewhere it
 should not have.
+
+A chain explains one thing. To see where the bytes hang, `:census` ends with
+the image as a tree (`retained.lisp`): each line an object and how much of
+the image is reachable only through it, with what it alone holds indented
+under it.
+
+```
+held MB  what, with what it alone holds under it
+   1.77 function cell of SB-ALIEN::ALIEN-TYPE-CLASS
+          > code of SB-ALIEN::ALIEN-TYPE-CLASS
+          > symbol SB-ALIEN::*ALIEN-TYPE-CLASSES*
+          > a vector of 32
+          > function cell of SB-C:TEMPLATE-OR-LOSE
+          > symbol SB-C::*BACKEND-TEMPLATE-NAMES*
+          > a hash table of 926
+```
+
+That one was the compiler's table of code generators, held by the functions
+that say how a foreign type is passed. What is held two ways shows under
+neither, so there are three variables to ask further with, each a list read
+in the keyword package:
+
+- `POLAROID_ASSUME='((:function "COMMON-LISP" "EVAL") ...)'` counts things
+  as gone before the tree is made. A designator is `(PACKAGE NAME)` for a
+  symbol, `(:function ...)` for its function cell, `(:value ...)` for its
+  value, `(:class ...)`, `(:functions-of PACKAGE)` for every function cell
+  of a package, or `(:macros)`.
+- `POLAROID_WHAT_IF='((...) (...))'` prints, for each list of designators,
+  what would go with them: how much, of what kind, from which source files.
+- `POLAROID_CALLS_ONLY=1` leaves out the link from a symbol to the function
+  it names, to show what is alive only for being named.
 
 ## How it works
 
@@ -204,8 +255,13 @@ whose two ends both survived.
 5. **Data** that reachability cannot judge: unused character encodings,
    Unicode character names, docstrings, source locations, and ASCII text
    stored four bytes a character.
-6. **polaroid itself** is dropped in the process that saves, by deleting its
-   package: saving does not count the stack as live.
+6. **The last word** (`finish.lisp`). The collection that decides what is
+   delivered runs in one more fresh image, started in a function that
+   refers to the rest of polaroid only by name. With `deliver` on the
+   stack, everything `deliver` calls would be alive for that collection, and
+   everything of SBCL's those call; a symbol kept that way stays interned,
+   and its function with it. polaroid's own package is deleted in the
+   process that saves, which does not count the stack as live.
 
 Three things about SBCL that cost the most time to find, each noted where
 the code deals with it:
@@ -236,12 +292,21 @@ the code deals with it:
   tables the cut does not reach, and structure definitions held through
   SBCL's table of type-error messages. `POLAROID_COMPILER_REMAINS=1` at
   delivery lists it by file.
-- The floor. A program that does nothing is 16.4 MB without the compiler
-  where LispWorks makes it 8.7, because nothing is removed that the runtime
-  itself can reach, and from an error it reaches the debugger, and from
-  there the reader, the printer and CLOS. An option for each (no debugger,
-  no reader, no `eval`, no pretty printer), cutting at its entry points the
-  way `:compiler nil` does, is the way down.
+- The floor. A program that does nothing is 13.1 MB at best where
+  LispWorks makes it 8.7. What each further cut would free from that image,
+  by `POLAROID_WHAT_IF`: every function of CLOS 1.0 MB, and its classes and
+  slot definitions about as much again; what is left of the compiler's
+  files 0.9 MB; the debugger's stack walker 0.45 MB; the fasl loader,
+  `loop` and `format`'s machinery 0.5 MB; the pretty printer 0.26 MB;
+  foreign types 0.2 MB. CLOS is the hard one: printing any object calls
+  `print-object`, so taking CLOS out means printing without it.
+- A symbol that is alive keeps the function it names, and a symbol is alive
+  if anything mentions it: a structure's description names its accessors, a
+  table names a handler. Keeping a function only while something calls it
+  would free 1.5 MB of the same image, and is unsound as a rule: SBCL does
+  call by name, as `satisfies` does. polaroid itself tripped on this. An
+  option list bound as `&key shake census` kept the shaker and the census
+  in every image, for the symbols.
 - Class finalization and dispatch are worked out ahead only when there is no
   compiler. Tried with one, start-up went from 30 ms to 21 and the image
   grew 2 MB; it is not done.

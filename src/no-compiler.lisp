@@ -80,10 +80,32 @@ transform calls to it, which machine instructions implement it, its type.")
 
 (defparameter *compiler-hooks-in-the-runtime*
   '(("SB-C" "RECORD-MACROEXPAND-SOURCE-PATH")
-    ("SB-C" "PROCESS-BLOCK-COMPILE-PROCLAMATION"))
+    ("SB-C" "PROCESS-BLOCK-COMPILE-PROCLAMATION")
+    ;; Saving an image has a hash function written for the symbols of
+    ;; COMMON-LISP and compiles it.  Interpreted, that function would be
+    ;; run for every symbol the reader looks up there, and would be reason
+    ;; enough to keep the interpreter.  Offered no function to compile,
+    ;; saving leaves the package's table as it is.
+    ("SB-C" "MAKE-PERFECT-HASH-LAMBDA"))
   "Functions of the compiler that code outside it calls, for the compiler's
 benefit and to no effect without one.  Each is replaced by a function that
 does nothing; left alone, each is a thread the whole compiler hangs by.")
+
+(defparameter *compiler-tables*
+  '(("SB-C" "*BACKEND-TEMPLATE-NAMES*")
+    ("SB-ASSEM" "*INST-ENCODER*"))
+  "Hash tables in which the compiler and its assembler look up how to emit
+each operation and each machine instruction.  Functions that stay behind
+refer to them, among them the ones that say how a foreign type is passed, so
+the tables stay; emptied, they let go of nearly two megabytes of code
+generators.")
+
+(defun do-nothing (&rest arguments)
+  "What a hook for the compiler's benefit is replaced by.  A function of its
+own and not a closure made in passing, which would hold on to the code of
+whatever made it."
+  (declare (ignore arguments))
+  nil)
 
 (defun remove-compiler (kept)
   "Replace the entry points into the native compiler by the interpreter,
@@ -104,7 +126,11 @@ functions undefined.  NOTE-CODE-ORIGINS must have been called."
     (loop for (package name) in *compiler-hooks-in-the-runtime*
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when (and found (fboundp symbol))
-                 (setf (fdefinition symbol) (constantly nil))))))
+                 (setf (fdefinition symbol) #'do-nothing))))
+    (loop for (package name) in *compiler-tables*
+          do (multiple-value-bind (symbol found) (find-symbol name package)
+               (when (and found (boundp symbol) (hash-table-p (symbol-value symbol)))
+                 (clrhash (symbol-value symbol))))))
   (let ((names (metadata-names))
         (kinds (known-info-kinds *compiler-only-metadata*))
         (source-transforms (known-info-kinds '((:function :source-transform)))))
@@ -485,7 +511,7 @@ info that says so is stripped."
 
 (defparameter *runtime-support-in-the-compiler*
   '("GENERIC;" "INFO-VECTOR" "GLOBALDB" "PARSE-LAMBDA-LIST" "POLICY" "POLICIES"
-    "PROCLAIM" "CONSTANTP" "NODE" "EARLY-C" "LEXENV" "DEFCONSTANT"
+    "PROCLAIM" "CONSTANTP" "EARLY-C" "LEXENV" "DEFCONSTANT"
     "COMPILER-ERROR" "FUN-INFO" "CALLABLE-ARGS" "SXHASH" "DEBUG-DUMP")
   "Files under src/compiler/ that the running system needs whether or not it
 ever compiles: the global database, lambda list parsing, policies, lexical
@@ -654,22 +680,29 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
            (successors (make-array count :initial-element '()))
            (predecessors (make-array count :initial-element '()))
            (door (make-array count :element-type 'bit :initial-element 0)))
-      (flet ((map-references (function code)
-               ;; Call FUNCTION on the index of each node CODE refers to.
+      (flet ((map-references (function code by-name)
+               ;; Call FUNCTION on the index of each node CODE refers to: a
+               ;; function whose cell it holds, a macro whose name is in its
+               ;; data and, if BY-NAME, a function whose name is.
                (dolist (cell (called-cells code))
                  (let ((index (gethash cell cell-node)))
                    (when index (funcall function index))))
                (dolist (symbol (symbols-in-data code))
                  (let ((index (gethash symbol macro-node)))
                    (when index (funcall function index)))
-                 (let* ((cell (sb-int:find-fdefn symbol))
-                        (index (and cell (gethash cell cell-node))))
-                   (when index (funcall function index))))))
+                 (when by-name
+                   (let* ((cell (sb-int:find-fdefn symbol))
+                          (index (and cell (gethash cell cell-node))))
+                     (when index (funcall function index)))))))
         ;; The doors: nodes that code from anywhere else refers to, and
-        ;; the ones a kept symbol names, which the program may call.
+        ;; the ones a kept symbol names, which the program may call.  A
+        ;; function that outside code only names counts: tried without, and
+        ;; DEFUN at run time failed, because it tests conditions against the
+        ;; type (SATISFIES SB-C::HANDLE-CONDITION-P), which calls by name.
         (maphash (lambda (code origin)
                    (unless (compiler-proper-file-p (car origin))
-                     (map-references (lambda (index) (setf (sbit door index) 1)) code)))
+                     (map-references (lambda (index) (setf (sbit door index) 1))
+                                     code t)))
                  *code-origins*)
         (loop for (name . nil) across nodes
               for index from 0
@@ -682,7 +715,7 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
                                                (member target (aref successors index)))
                                      (push target (aref successors index))
                                      (push index (aref predecessors target))))
-                                 code)))
+                                 code t)))
       (multiple-value-bind (component components)
           (strongly-connected-components count (map 'vector #'copy-list successors))
         (let ((sizes (make-array components :initial-element 0))

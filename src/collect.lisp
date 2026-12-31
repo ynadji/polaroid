@@ -27,3 +27,19 @@ as long as it lives."
   "Collect everything, counting as live only what the frames now on the stack
 actually hold."
   `(on-a-clean-stack (collect-everything)))
+
+;;;; What is on the stack during a collection is alive, and so is all the
+;;;; code it refers to: a function's callees are constants of its code.  The
+;;;; last collection of a delivery decides what the delivered image holds,
+;;;; and polaroid is on the stack for it.  So the part of polaroid that runs
+;;;; that collection reaches the rest of polaroid only by name, at the moment
+;;;; of the call, and what it called is unreferenced again once it returns.
+
+(defun named-function (name)
+  "The function of polaroid's called NAME, found now."
+  (fdefinition (find-symbol name "POLAROID")))
+
+(defun call-named (name &rest arguments)
+  "Call the function of polaroid's called NAME, leaving the caller with no
+reference to it."
+  (apply (named-function name) arguments))

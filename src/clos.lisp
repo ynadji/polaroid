@@ -40,6 +40,47 @@
                                             sb-alien:c-string sb-alien:unsigned-long))
    2 text (length text)))
 
+(defvar *detached-error-reporter* nil
+  "A function to call with a condition signalled while the image is taken
+apart, to say more about it than its type.  Unset for the last collection of
+a delivery, where it would keep the printer and the debugger's stack walker
+in every delivered image.")
+
+(defun report-detached-error (condition)
+  "Print what can be printed about CONDITION without dispatching."
+  (let ((*print-pretty* nil)
+        (out sb-impl::*stderr*))
+    (when (typep condition 'type-error)
+      (write-string "  expected " out)
+      (prin1 (type-error-expected-type condition) out)
+      (write-string ", got a " out)
+      (let ((datum (type-error-datum condition)))
+        (prin1 (if (sb-kernel:%instancep datum)
+                   (sb-kernel:classoid-name
+                    (sb-kernel:layout-classoid (sb-kernel:%instance-layout datum)))
+                   datum)
+               out))
+      (terpri out))
+    (when (typep condition 'simple-condition)
+      (write-string "  " out)
+      (prin1 (simple-condition-format-control condition) out)
+      (terpri out))
+    (when (typep condition 'cell-error)
+      (write-string "  about " out)
+      (prin1 (cell-error-name condition) out)
+      (terpri out))
+    (let ((depth 0))
+      (sb-debug:map-backtrace
+       (lambda (frame)
+         (when (< (incf depth) 30)
+           (let ((name (sb-di:debug-fun-name (sb-di:frame-debug-fun frame))))
+             (write-string "  in " out)
+             (if (or (stringp name) (symbolp name))
+                 (princ name out)
+                 (write-string "(a function with a list for a name)" out))
+             (terpri out))))))
+    (finish-output out)))
+
 (defun call-while-detached (function)
   "Call FUNCTION, which runs while CLOS cannot dispatch and packages hold no
 symbols.  An error in there cannot be reported the usual way, because
@@ -58,38 +99,8 @@ give up."
                        (sb-kernel:layout-classoid
                         (sb-kernel:%instance-layout condition)))))
            (raw-note (string #\Newline))
-           (let ((*print-pretty* nil)
-                 (out sb-impl::*stderr*))
-             (when (typep condition 'type-error)
-               (write-string "  expected " out)
-               (prin1 (type-error-expected-type condition) out)
-               (write-string ", got a " out)
-               (let ((datum (type-error-datum condition)))
-                 (prin1 (if (sb-kernel:%instancep datum)
-                            (sb-kernel:classoid-name
-                             (sb-kernel:layout-classoid (sb-kernel:%instance-layout datum)))
-                            datum)
-                        out))
-               (terpri out))
-             (when (typep condition 'simple-condition)
-               (write-string "  " out)
-               (prin1 (simple-condition-format-control condition) out)
-               (terpri out))
-             (when (typep condition 'cell-error)
-               (write-string "  about " out)
-               (prin1 (cell-error-name condition) out)
-               (terpri out))
-             (let ((depth 0))
-               (sb-debug:map-backtrace
-                (lambda (frame)
-                  (when (< (incf depth) 30)
-                    (let ((name (sb-di:debug-fun-name (sb-di:frame-debug-fun frame))))
-                      (write-string "  in " out)
-                      (if (or (stringp name) (symbolp name))
-                          (princ name out)
-                          (write-string "(a function with a list for a name)" out))
-                      (terpri out))))))
-             (finish-output out))
+           (when *detached-error-reporter*
+             (funcall *detached-error-reporter* condition))
            (exit-now 1))))
     (on-a-clean-stack (funcall function))))
 

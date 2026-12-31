@@ -1,0 +1,124 @@
+(in-package :polaroid)
+
+;;;; Parts of Lisp a program can promise not to use.  Reachability will not
+;;;; find these: an error anywhere leads to the debugger, the debugger reads
+;;;; and evaluates, and the evaluator needs every macro there is.  So each is
+;;;; an option to DELIVER, as it is in LispWorks, and the promise is checked
+;;;; only by the program failing, with a message that names the option, if
+;;;; it breaks it.
+
+(defun gone (what option)
+  "A function to put in place of one removed at delivery: called, it says
+what is missing and which option to DELIVER would have kept it."
+  (lambda (&rest arguments)
+    (declare (ignore arguments))
+    (error "~a is not in this program: it was delivered with ~s NIL."
+           what option)))
+
+(defun replace-functions (names replacement)
+  "Give each function named in NAMES, a list of (PACKAGE NAME), the
+definition REPLACEMENT returns for it, if this SBCL has such a function."
+  (sb-ext:without-package-locks
+    (loop for (package name) in names
+          do (multiple-value-bind (symbol found)
+                 (and (find-package package) (find-symbol name package))
+               (when (and found (fboundp symbol) (not (macro-function symbol)))
+                 (setf (fdefinition symbol) (funcall replacement symbol)))))))
+
+;;;; Without a debugger an error nothing handles is reported and ends the
+;;;; program, as it does under --disable-debugger, but without the debugger
+;;;; being there to be disabled.
+
+(defun report-and-exit (condition)
+  "What INVOKE-DEBUGGER becomes: the hooks the standard promises, then the
+condition on *ERROR-OUTPUT*, then exit with status 1."
+  (let ((hook *debugger-hook*))
+    (when hook
+      (let ((*debugger-hook* nil))
+        (funcall hook condition hook))))
+  (let ((hook sb-ext:*invoke-debugger-hook*))
+    (when hook
+      (let ((sb-ext:*invoke-debugger-hook* nil))
+        (funcall hook condition hook))))
+  (ignore-errors
+   (format *error-output* "~&Unhandled ~a: ~a~%" (type-of condition) condition)
+   (finish-output *error-output*))
+  (sb-ext:exit :code 1 :abort t))
+
+(defun report-break (&optional (control "Break") &rest arguments)
+  "What BREAK becomes: say so and go on."
+  (ignore-errors
+   (format *error-output* "~&~?~%" control arguments)
+   (finish-output *error-output*))
+  nil)
+
+(defun remove-debugger ()
+  (setf *debugger-hook* nil
+        sb-ext:*invoke-debugger-hook* nil)
+  (sb-ext:without-package-locks
+    (setf (fdefinition 'invoke-debugger) #'report-and-exit
+          (fdefinition 'break) #'report-break))
+  ;; *BREAK-ON-SIGNALS* enters the debugger from SIGNAL.
+  (replace-functions '(("SB-KERNEL" "MAYBE-BREAK-ON-SIGNAL"))
+                     (constantly #'do-nothing)))
+
+;;;; Without an evaluator there is no EVAL, no COMPILE, no LOAD of source,
+;;;; and so nothing left to expand a macro for: every macro goes too, with
+;;;; the tables that say how to expand SETF places and FORMAT directives.
+;;;; What CLOS would generate at run time it then cannot; with a compiler it
+;;;; compiles that, without one it interprets it, and without either the
+;;;; call signals an error.  The dispatch worked out ahead at delivery covers
+;;;; the classes and generic functions the program was delivered with.
+
+(defparameter *evaluator-entries*
+  '(("COMMON-LISP" "EVAL")
+    ("COMMON-LISP" "COMPILE")
+    ("SB-INT" "SIMPLE-EVAL-IN-LEXENV")
+    ("SB-IMPL" "%SIMPLE-EVAL")
+    ("SB-C" "COMPILE-IN-LEXENV")
+    ("SB-C" "EVAL-WITH-COMPILE-IN-LEXENV")
+    ("SB-EVAL" "EVAL-IN-ENVIRONMENT")
+    ("SB-EVAL" "EVAL-IN-NATIVE-ENVIRONMENT")
+    ("SB-INT" "LOAD-AS-SOURCE"))
+  "The ways into evaluation from the rest of the system.")
+
+(defparameter *expansion-metadata*
+  '((:setf :expander) (:function :compiler-macro-function)
+    (:function :inlining-data) (:function :source-transform))
+  "What is recorded about a name for the sake of expanding forms that use
+it.")
+
+(defun remove-evaluator ()
+  "Take out EVAL and what serves it.  Returns the number of macros removed."
+  (replace-functions *evaluator-entries*
+                     (lambda (symbol) (gone symbol :eval)))
+  ;; The interpreter itself: nothing enters it now.
+  (let ((interpreter (find-package "SB-EVAL")))
+    (when interpreter
+      (sb-ext:without-package-locks
+        (do-symbols (symbol interpreter)
+          (when (and (eq (symbol-package symbol) interpreter)
+                     (fboundp symbol)
+                     (not (macro-function symbol))
+                     (not (special-operator-p symbol))
+                     (not (eq (fdefinition symbol)
+                              (fdefinition 'sb-int:simple-eval-in-lexenv))))
+            (unless (member (symbol-name symbol)
+                            '("EVAL-IN-ENVIRONMENT" "EVAL-IN-NATIVE-ENVIRONMENT")
+                            :test #'string=)
+              (fmakunbound symbol)))))))
+  (let ((kinds (known-info-kinds *expansion-metadata*)))
+    (dolist (name (metadata-names))
+      (clear-info-kinds kinds name)))
+  (let ((expanders (internal "*FORMAT-DIRECTIVE-EXPANDERS*" "SB-FORMAT")))
+    (when (and expanders (boundp expanders) (simple-vector-p (symbol-value expanders)))
+      (fill (symbol-value expanders) nil)))
+  (let ((macros '()))
+    (do-all-symbols (symbol)
+      (when (and (macro-function symbol)
+                 (not (special-operator-p symbol)))
+        (pushnew symbol macros)))
+    (sb-ext:without-package-locks
+      (dolist (symbol macros)
+        (fmakunbound symbol)))
+    (length macros)))
