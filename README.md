@@ -16,14 +16,14 @@ compiles and loads Lisp at run time, so the compiler, reader and all of
 | build | size | suite |
 | --- | --- | --- |
 | SBCL, as `save-lisp-and-die` leaves it | 76.9 MB | 212 of 212 |
-| SBCL, shaken | 35.3 MB | 212 of 212 |
+| SBCL, shaken | 35.2 MB | 212 of 212 |
 | LispWorks level 5 (binary + heap) | 32.9 MB | 212 of 212 |
 | LispWorks level 5, no debugger | 29.1 MB | 207 of 212 |
 | LispWorks level 0 | 81.9 MB | 212 of 212 |
 
 Start-up and filter throughput of the shaken image match the unshaken one.
 Delivery takes about four seconds. Keeping function names for backtraces
-adds 3.7 MB.
+adds 3.6 MB.
 
 A branch of cleek that builds its filters out of closures instead of calling
 `compile` can be delivered without the compiler (`:compiler nil`, below):
@@ -37,9 +37,9 @@ The one case left out on SBCL asserts that `compile` returns compiled code.
 That image starts in 11 ms where the others take 30, because what it does
 ahead of time for want of a compiler, the others do at every start.
 
-So without the compiler the two are level, and with it SBCL is 2.4 MB (7%)
+So without the compiler the two are level, and with it SBCL is 2.3 MB (7%)
 larger. That difference is the compilers: SBCL's is 5.1 MB of code in the
-shaken image and costs 4.6 MB to keep; LispWorks' costs 2.0 MB. The rest of
+shaken image and costs 4.5 MB to keep; LispWorks' costs 2.0 MB. The rest of
 what is left is the same on both sides: the program and its libraries,
 cl-unicode's tables (about 7 MB, reached through `\p{...}` and `\N{...}` in
 regexes) and the Lisp runtime.
@@ -94,7 +94,7 @@ touches.
 
 `:compiler nil` is for a program that does not compile at run time. `compile`
 and `eval` then hand their argument to SBCL's interpreter, `compile-file` and
-`disassemble` are gone, and so is the compiler: 4.6 MB for cleek. It takes
+`disassemble` are gone, and so is the compiler: 4.5 MB for cleek. It takes
 three things (`no-compiler.lisp`).
 
 **CLOS is made not to need one.** SBCL's CLOS generates code as it goes:
@@ -224,7 +224,7 @@ the code deals with it:
 | SBCL | shaken | suite | no compiler | suite |
 | --- | --- | --- | --- | --- |
 | 2.6.6 (Homebrew) | 34.7 MB | 212 of 212 | 30.3 MB | 211 of 211 |
-| 2.6.7 (Roswell, from source) | 35.3 MB | 212 of 212 | 30.7 MB | 211 of 211 |
+| 2.6.7 (Roswell, from source) | 35.2 MB | 212 of 212 | 30.7 MB | 211 of 211 |
 | 2.7.0 (Roswell, binary) | 37.0 MB | 212 of 212 | 31.8 MB | 211 of 211 |
 
 2.6.6 needed one change: polaroid now asks the running SBCL which kinds of
