@@ -562,6 +562,14 @@ of each node's component number and the number of components."
                (setf (gethash (car cons) *code-origins*) (cons "?" "?")))
              (setf (car cons) nil))))
 
+(defun node-symbol (node)
+  "The symbol a node of the call graph is named for: itself for a macro, and
+for a function cell the symbol in its name, as FOO is in (SETF FOO)."
+  (if (symbolp node)
+      node
+      (let ((name (sb-kernel:fdefn-name node)))
+        (if (consp name) (second name) name))))
+
 (defun undefine-compiler-proper (kept &key verbose)
   "Undefine each function and macro from the compiler's own files that no
 kept code calls or names; see above for what is kept.  Those named by a
@@ -613,11 +621,16 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
                  (let* ((cell (sb-int:find-fdefn symbol))
                         (index (and cell (gethash cell cell-node))))
                    (when index (funcall function index))))))
-        ;; The doors: nodes that code from anywhere else refers to.
+        ;; The doors: nodes that code from anywhere else refers to, and
+        ;; the ones a kept symbol names, which the program may call.
         (maphash (lambda (code origin)
                    (unless (compiler-proper-file-p (car origin))
                      (map-references (lambda (index) (setf (sbit door index) 1)) code)))
                  *code-origins*)
+        (loop for (name . nil) across nodes
+              for index from 0
+              do (when (nth-value 1 (gethash (node-symbol name) kept))
+                   (setf (sbit door index) 1)))
         (loop for (nil . code) across nodes
               for index from 0
               do (map-references (lambda (target)
@@ -671,13 +684,7 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
           (loop for entry across nodes
                 for (name . nil) = entry
                 for index from 0
-                do (when (and (zerop (sbit reached index))
-                              (not (nth-value
-                                    1 (gethash (if (symbolp name)
-                                                   name
-                                                   (let ((name (sb-kernel:fdefn-name name)))
-                                                     (if (consp name) (second name) name)))
-                                               kept))))
+                do (when (zerop (sbit reached index))
                      (when verbose
                        (format t "~&;   undefining ~s~%"
                                (if (symbolp name) name (sb-kernel:fdefn-name name))))
