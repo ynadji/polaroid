@@ -5,8 +5,10 @@ as the same program saved without delivery is checked.
     programs.py [--out DIR] [--sbcl COMMAND] [--levels 1,2,3,4,5]
 
 The programs are hello-world, which has to say hello; one that defines
-classes, methods and functions as it runs (examples/dynamic.lisp); and the
-core utilities, put through conformance/coreutils_suite.py.  DIR gets results.json (common.py
+classes, methods and functions as it runs (examples/dynamic.lisp); one that
+goes where only SBCL's runtime and assembly routines call
+(examples/kernel.lisp); and the core utilities, put through
+conformance/coreutils_suite.py.  DIR gets results.json (common.py
 says what is in it) and, under logs/, what every build and check printed.
 """
 import argparse, os, subprocess, sys
@@ -38,7 +40,24 @@ a structure defined now: 1.5d0
 """
 
 
-def dynamic_check(binary):
+KERNEL = """each kind of number, negated: (-3 -1000000000000000000000000000000 -1/3 -1.5 -2.5d0)
+numbers of different kinds, compared: ((T T NIL NIL NIL) (NIL NIL T T NIL) (NIL T NIL T T))
+numbers of different kinds, combined: (3000000000000000000000000000001/3 2999999999999999999999999999999/3 1000000000000000000000000000000/3 3.5 -0.5 3.0)
+five thousand random numbers: T
+five thousand random floats: T
+logarithm, exponential and square root: T
+a float printed and read back: T
+a type error found by a trap: T
+a call to a function that is not there: T
+a division by zero: T
+running out of stack: T
+a hook run after a collection: T
+a hash table with a lock: 1
+arithmetic in another thread: -5/2
+"""
+
+
+def lines_check(binary, lines):
     # A case to a line of what it has to print.
     return [sys.executable, "-c",
             "import subprocess, sys\n"
@@ -50,7 +69,7 @@ def dynamic_check(binary):
             "good = sum(line in printed.splitlines() for line in wanted)\n"
             "print('%d cases, %d passed, %d failed' % (len(wanted), good, len(wanted) - good))\n"
             "sys.exit(0 if good == len(wanted) else 1)\n",
-            binary, DYNAMIC]
+            binary, lines]
 
 
 PROGRAMS = [
@@ -65,7 +84,13 @@ PROGRAMS = [
      "compression": {"DYNAMIC_COMPRESSION": "1"},
      "baseline": {"DYNAMIC_SHAKE": "0"},
      "level": lambda level: {"DYNAMIC_LEVEL": str(level)},
-     "check": dynamic_check},
+     "check": lambda binary: lines_check(binary, DYNAMIC)},
+    {"name": "kernel calls",
+     "script": "examples/kernel.lisp",
+     "compression": {"KERNEL_COMPRESSION": "1"},
+     "baseline": {"KERNEL_SHAKE": "0"},
+     "level": lambda level: {"KERNEL_LEVEL": str(level)},
+     "check": lambda binary: lines_check(binary, KERNEL)},
     {"name": "core utilities",
      "script": "examples/coreutils/deliver.lisp",
      "compression": {"LCU_COMPRESSION": "1"},
