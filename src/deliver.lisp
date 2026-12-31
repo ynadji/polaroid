@@ -196,7 +196,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                   ;; while there is still a compiler to generate it; working
                   ;; it out for the rest would keep them.  The second, in
                   ;; the last stage, takes the compiler.
-                  (when (and shake (not explain))
+                  (when shake
                     ;; All of polaroid is spared this time: the last stage
                     ;; finds parts of it by name.
                     (shake-alone (let ((spared (make-hash-table :test 'eq)))

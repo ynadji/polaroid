@@ -63,7 +63,11 @@ again on the web application. What is different there:
   for two Japanese encodings alone are 1.7 MB; on LispWorks it uses the
   sockets and SSL built in.
 - 3 MB of cl-unicode's tables stay, because a search is a regular expression
-  and a regular expression can name a Unicode property.
+  and a regular expression can name a Unicode property; and all of Babel's
+  encodings, because a template may use Djula's `urlencode` filter. Both are
+  what `:explain` says, and both are the program's to give up, not the
+  shaker's: `(setf cl-ppcre:*property-resolver* nil)` before delivery would
+  free the first.
 - A program with classes keeps CLOS, and CLOS is 4 MB of SBCL: the
   difference between levels 4 and 5 above, less what `:structure-info nil`
   already saves. Freezing serves generic functions; it does not yet serve

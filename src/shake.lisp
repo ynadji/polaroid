@@ -113,7 +113,9 @@ What explaining needs is called by name, so that this function, which runs
 the last collection of a delivery, does not hold it.  With CLOS NIL the image
 has had CLOS taken out, and its classes and slot tables are left alone."
   (let* ((canaries (and explain (call-named "CANARIES" explain)))
-         (survivor-paths (and canaries (named-function "SURVIVOR-PATHS"))))
+         ;; Found now: after a round nothing may be left to find them by.
+         (survivor-paths (and canaries (named-function "SURVIVOR-PATHS")))
+         (print-paths (and canaries (named-function "PRINT-SURVIVOR-PATHS"))))
     (loop for round from 1
           do (multiple-value-bind (dropped links paths dead)
                  (on-a-clean-stack
@@ -148,7 +150,7 @@ has had CLOS taken out, and its classes and slot tables are left alone."
                  (format t "~&; polaroid: round ~d dropped ~d symbols and ~d other links~%"
                          round dropped links))
                (when canaries
-                 (call-named "PRINT-SURVIVOR-PATHS" paths dead)
+                 (funcall print-paths paths dead)
                  (return nil))
                (when (and (zerop dropped) (zerop links))
                  (when clos (settle-clos))
