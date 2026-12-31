@@ -349,9 +349,14 @@ were removed."
                (push (sb-ext:make-weak-pointer table) tables))
              sb-pcl::*pv-tables*)
     (clrhash sb-pcl::*pv-tables*)
-    ;; The lists of names are interned as well, in a set of their own.
-    (setf sb-pcl::*slot-name-lists*
-          (sb-int:make-hashset 64 #'sb-pcl::list-elts-eq #'sb-c::hash-list-of-symbols))
+    ;; The lists of names are interned as well, in a set of their own.  The
+    ;; empty one that replaces it hashes and compares as the old one did:
+    ;; how SBCL hashes a list of symbols has changed between versions.
+    (let ((old sb-pcl::*slot-name-lists*))
+      (setf sb-pcl::*slot-name-lists*
+            (sb-int:make-hashset 64
+                                 (sb-impl::hashset-test-function old)
+                                 (sb-impl::hashset-hash-function old))))
     tables))
 
 (defun reattach-slot-access-tables (detached)

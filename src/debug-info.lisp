@@ -38,6 +38,38 @@
              :key #'sb-kernel:dsd-name :test #'string=)
        (error "~s has no slot named ~a" structure slot))))
 
+(defun function-slots-start ()
+  "The index in a COMPILED-DEBUG-INFO of the first of the four slots it has
+for each function of its component: the slot named REST.  Stripping writes
+through raw slot indices, so check against a function whose name is known
+that this SBCL does keep names there, and refuse to go on if not."
+  (let* ((start (slot-index 'sb-c::compiled-debug-info "REST"))
+         (function (sb-kernel:%fun-fun #'slot-index))
+         (code (sb-kernel:fun-code-header function))
+         (info (sb-kernel:%code-debug-info code)))
+    (unless (and (>= (sb-kernel:%instance-length info)
+                     (+ start (* (sb-kernel:code-n-entries code)
+                                 sb-vm:code-slots-per-simple-fun)))
+                 (dotimes (index (sb-kernel:code-n-entries code) t)
+                   (unless (eq (sb-kernel:%instance-ref
+                                info (+ start
+                                        (* index sb-vm:code-slots-per-simple-fun)
+                                        sb-vm:simple-fun-name-slot))
+                               (sb-kernel:%simple-fun-name
+                                (sb-kernel:%code-entry-point code index)))
+                     (return nil))))
+      (error "This SBCL (~a) lays debug info out in a way polaroid does not ~
+              know; :DEBUG-INFO :KEEP leaves it alone."
+             (lisp-implementation-version)))
+    start))
+
+(defun function-slots-count (info start)
+  "How many functions INFO has slots for.  SBCL before 2.6.6 allocates one
+slot more than it uses, so the length is not always a whole number of
+functions past START."
+  (floor (- (sb-kernel:%instance-length info) start)
+         sb-vm:code-slots-per-simple-fun))
+
 (defun var-integer (bytes index)
   "Read a variable-length integer; return it and the index after it."
   (sb-c::read-var-integer bytes index))
@@ -151,11 +183,17 @@ Returns the new map and the new vector of names it indexes."
                 (aref names 0)
                 (coerce names 'simple-vector)))))
 
-(defun make-anonymous-debug-info (template function-count rest-slot)
+(defun make-anonymous-debug-info (template function-count start)
   "A debug info saying nothing, for a component of FUNCTION-COUNT functions:
 one debug function named \"function\" covering every PC.  TEMPLATE is any
-debug info, copied for its fixed slots."
-  (let* ((length (+ rest-slot (* function-count sb-vm:code-slots-per-simple-fun)))
+debug info, copied for its fixed slots; START is where the slots for each
+function begin."
+  (let* ((end (+ start (* function-count sb-vm:code-slots-per-simple-fun)))
+         ;; As long as SBCL would have made it, spare slot and all.
+         (length (+ end (- (sb-kernel:%instance-length template)
+                           start
+                           (* (function-slots-count template start)
+                              sb-vm:code-slots-per-simple-fun))))
          (info (sb-kernel:%make-instance length))
          (name "function"))
     (setf (sb-kernel:%instance-layout info) (sb-kernel:%instance-layout template))
@@ -171,7 +209,7 @@ debug info, copied for its fixed slots."
           (sb-kernel:%instance-ref info (slot-index 'sb-c::compiled-debug-info "FUN-MAP"))
           (coerce (list 0 +previous-name-bit+ 0 0 0) '(simple-array (unsigned-byte 8) (*)))
           (sb-kernel:%instance-ref info (slot-index 'sb-c::compiled-debug-info "CONTEXTS")) name)
-    (loop for base from rest-slot below length by sb-vm:code-slots-per-simple-fun
+    (loop for base from start below end by sb-vm:code-slots-per-simple-fun
           do (setf (sb-kernel:%instance-ref info (+ base sb-vm:simple-fun-name-slot)) name))
     info))
 
@@ -179,7 +217,7 @@ debug info, copied for its fixed slots."
   "Give every component none of whose functions has a type worth keeping one
 of a handful of shared debug infos, by its number of functions, in place of
 its own.  Returns how many components now share."
-  (let ((rest-slot (slot-index 'sb-c::compiled-debug-info "REST"))
+  (let ((start (function-slots-start))
         (shared (make-hash-table))
         (components '()))
     (sb-vm:map-allocated-objects
@@ -192,10 +230,9 @@ its own.  Returns how many components now share."
     (let ((count 0))
       (dolist (component components count)
         (let* ((info (sb-kernel:%code-debug-info component))
-               (function-count (/ (- (sb-kernel:%instance-length info) rest-slot)
-                                  sb-vm:code-slots-per-simple-fun)))
-          (unless (loop for base from rest-slot below (sb-kernel:%instance-length info)
-                          by sb-vm:code-slots-per-simple-fun
+               (function-count (function-slots-count info start)))
+          (unless (loop repeat function-count
+                        for base from start by sb-vm:code-slots-per-simple-fun
                         thereis (and (sb-kernel:%instance-ref
                                       info (+ base sb-vm:simple-fun-info-slot))
                                      (funcall keep-type-p
@@ -204,7 +241,7 @@ its own.  Returns how many components now share."
             (setf (sb-kernel:%code-debug-info component)
                   (or (gethash function-count shared)
                       (setf (gethash function-count shared)
-                            (make-anonymous-debug-info info function-count rest-slot))))
+                            (make-anonymous-debug-info info function-count start))))
             (incf count)))))))
 
 (defun strip-debug-info (&key (names :strings) (keep-type-p (constantly t)))
@@ -217,7 +254,7 @@ names classes.  Returns the number of components rewritten."
         (package-slot (slot-index 'sb-c::compiled-debug-info "PACKAGE"))
         (map-slot (slot-index 'sb-c::compiled-debug-info "FUN-MAP"))
         (contexts-slot (slot-index 'sb-c::compiled-debug-info "CONTEXTS"))
-        (rest-slot (slot-index 'sb-c::compiled-debug-info "REST"))
+        (start (function-slots-start))
         (strip-name (make-name-stripper names))
         (source (sb-c::make-debug-source))
         (package (find-package :common-lisp))
@@ -244,8 +281,8 @@ names classes.  Returns the number of components rewritten."
                 (sb-kernel:%instance-ref info map-slot) map
                 (sb-kernel:%instance-ref info contexts-slot) contexts))
         ;; Then four slots for each function the component defines.
-        (loop for base from rest-slot below (sb-kernel:%instance-length info)
-                by sb-vm:code-slots-per-simple-fun
+        (loop repeat (function-slots-count info start)
+              for base from start by sb-vm:code-slots-per-simple-fun
               do (flet ((slot (offset) (+ base offset)))
                    (let ((name (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-name-slot)))
                          (type (sb-kernel:%instance-ref info (slot sb-vm:simple-fun-info-slot))))

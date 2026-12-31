@@ -160,6 +160,16 @@ streams and strings and then count those."
              (note (sb-kernel:value-cell-ref object))))))
     referenced))
 
+(defparameter *static-space-end*
+  (let ((size (find-symbol "STATIC-SPACE-SIZE" "SB-VM"))
+        (end (find-symbol "STATIC-SPACE-END" "SB-VM")))
+    (if (and size (boundp size))
+        (+ sb-vm:static-space-start (symbol-value size))
+        (symbol-value end)))
+  "Where static space ends.  SBCL 2.5.2 names the end; 2.5.10 and later name
+the size instead.  Looked up when polaroid is loaded: a shaken image, where
+the census runs, no longer has either symbol to find.")
+
 (defun heap-object-p (object)
   "True if OBJECT is a pointer into one of the heap's spaces.  Slots that
 hold markers rather than objects can look like pointers to nowhere."
@@ -168,8 +178,7 @@ hold markers rather than objects can look like pointers to nowhere."
          (not (null object))
          (or (< sb-vm:dynamic-space-start address
                 (+ sb-vm:dynamic-space-start (sb-ext:dynamic-space-size)))
-             (< sb-vm:static-space-start address
-                (+ sb-vm:static-space-start sb-vm:static-space-size))
+             (< sb-vm:static-space-start address *static-space-end*)
              (< sb-vm:static-code-space-start address sb-vm:static-code-space-end)))))
 
 ;;;; What the bulk data hangs off.  Lists, strings and vectors are not owned

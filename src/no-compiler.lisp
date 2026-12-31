@@ -16,6 +16,16 @@
 ;;;; This is what LispWorks does at delivery level 1 and above unless told
 ;;;; :REDEFINE-COMPILER-P NIL.
 
+;;; Some of SBCL's internals have changed names between the versions this
+;;; runs on, so a few are looked up by name rather than written out.  When
+;;; matters: by the time most of this file runs the image has been shaken,
+;;; and a symbol nothing else refers to is no longer there to find.
+
+(defmacro internal (name package)
+  "The symbol NAME of PACKAGE, or NIL if this SBCL has none, found when the
+code is loaded and held from then on."
+  `(load-time-value (find-symbol ,name ,package) t))
+
 (defun interpreted-function (lambda-expression lexenv)
   "An interpreted function for LAMBDA-EXPRESSION.  With the environment
 variable POLAROID_REPORT_INTERPRETED set, in the delivered program, each one
@@ -53,7 +63,9 @@ interpreted function; a function is left as it is."
   (values (interpreted-function form lexenv) nil nil))
 
 (defun interpreting-eval-in-lexenv (form lexenv &rest ignore)
-  "SB-C:EVAL-WITH-COMPILE-IN-LEXENV, which is how EVAL compiles."
+  "SB-C:EVAL-WITH-COMPILE-IN-LEXENV, which is how EVAL compiles in SBCL
+2.6.6 and later.  In 2.6.1 and before it goes through
+SB-C:COMPILE-IN-LEXENV."
   (declare (ignore ignore))
   (sb-eval::eval-in-environment
    form (sb-eval::make-env-from-native-environment lexenv)))
@@ -82,8 +94,10 @@ functions undefined.  NOTE-CODE-ORIGINS must have been called."
   (prepare-clos-for-no-compiler)
   (sb-ext:without-package-locks
     (setf (fdefinition 'compile) #'interpreting-compile
-          (fdefinition 'sb-c:compile-in-lexenv) #'interpreting-compile-in-lexenv
-          (fdefinition 'sb-c:eval-with-compile-in-lexenv) #'interpreting-eval-in-lexenv)
+          (fdefinition 'sb-c:compile-in-lexenv) #'interpreting-compile-in-lexenv)
+    (let ((eval-with-compile (internal "EVAL-WITH-COMPILE-IN-LEXENV" "SB-C")))
+      (when (and eval-with-compile (fboundp eval-with-compile))
+        (setf (fdefinition eval-with-compile) #'interpreting-eval-in-lexenv)))
     ;; These are the compiler and nothing else.
     (fmakunbound 'compile-file)
     (fmakunbound 'disassemble)
@@ -150,7 +164,7 @@ run.  The keys go in as a vector because CLOS takes a constant vector out of
 the form before looking for a generator, and a list it leaves in: this way
 one generator serves every set of keys."
   `(progn
-     (check-applicable-keywords sb-pcl::.rest.
+     (check-applicable-keywords ,(internal ".REST." "SB-PCL")
                                 ',(if (eq valid-keys t) t (coerce valid-keys 'vector))
                                 ,keyargs-start)
      ,effective))
@@ -197,6 +211,28 @@ method combination alone, so that generic functions share them."
             (fdefinition 'sb-pcl::expand-effective-method-function)
             #'expand-effective-method-without-name))))
 
+(defun closure-dispatch-switch ()
+  "How to have CLOS build its dispatch functions out of closures, not by
+generating and compiling code: a function of no arguments, or NIL if this
+SBCL has no such switch.  It is a slot of SB-PCL::*CODEGEN-PARMS* in SBCL
+2.6.6 and later and the variable SB-PCL::*OPTIMIZE-CACHE-FUNCTIONS-P* in
+2.5.10 and 2.6.1; SBCL 2.5.2 only knows how to generate code."
+  (let ((parameters (internal "*CODEGEN-PARMS*" "SB-PCL"))
+        (slot (internal "OPTIMIZE-CACHE-FUNCTIONS-P" "SB-PCL"))
+        (variable (internal "*OPTIMIZE-CACHE-FUNCTIONS-P*" "SB-PCL")))
+    (cond ((and parameters slot (boundp parameters))
+           (lambda () (eval `(setf (,slot ,parameters) nil))))
+          ((and variable (boundp variable))
+           (lambda () (setf (symbol-value variable) nil))))))
+
+(defun check-can-deliver-without-compiler ()
+  "Signal an error unless this SBCL's CLOS can do without the compiler."
+  (unless (and (closure-dispatch-switch) (internal ".REST." "SB-PCL"))
+    (error "SBCL ~a cannot be delivered without its compiler: its CLOS builds ~
+            dispatch functions only by generating and compiling code.  SBCL ~
+            2.5.10 and later can."
+           (lisp-implementation-version))))
+
 (defun prepare-clos-for-no-compiler ()
   "Have CLOS generate, from now on, only code the interpreter could also
 run.  To be done before PRECOMPUTE-DISPATCH, so that the generators it leaves
@@ -204,7 +240,7 @@ are the ones looked for later."
   (share-effective-method-generators)
   ;; CLOS builds its dispatch functions either by generating and compiling
   ;; code or, with this off, out of closures.  SBCL ships with it on.
-  (setf (sb-pcl::optimize-cache-functions-p sb-pcl::*codegen-parms*) nil)
+  (funcall (closure-dispatch-switch))
   (sb-ext:without-package-locks
     (setf (fdefinition 'sb-pcl::wrap-with-applicable-keyword-check)
           #'wrap-with-keyword-check-by-list)

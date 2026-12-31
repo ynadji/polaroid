@@ -68,6 +68,8 @@ Unless REQUIRE is true, REQUIRE in the delivered image can no longer load
 systems through ASDF, which is then free to be left out.
 
 With CENSUS, print what the image is made of once it has been shaken."
+  (unless compiler
+    (check-can-deliver-without-compiler))
   (let ((toplevel (coerce toplevel 'function))
         (path (namestring (merge-pathnames path)))
         (stage (format nil "~a.stage" (namestring (merge-pathnames path)))))

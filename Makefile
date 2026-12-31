@@ -33,6 +33,28 @@ NO_COMPILER_CLEEK ?= $(HOME)/code/cleek-no-compiler
 check-no-compiler:
 	$(MAKE) check CLEEK=$(NO_COMPILER_CLEEK) DATA=$(CLEEK) BUILD=$(BUILD)/no-compiler CLEEK_COMPILER=0 SUITE_FLAGS=--no-compiler
 
+# The smallest program there is, three ways, to see what is left of SBCL
+# when a program uses next to none of it.  hello-lw is the same program
+# delivered by LispWorks at level 5.
+HELLO = $(SBCL) --non-interactive --load examples/hello.lisp < /dev/null > /dev/null
+
+.PHONY: hello hello-lw
+hello:
+	@mkdir -p $(BUILD)/hello
+	OUT=$(abspath $(BUILD))/hello/hello-reference HELLO_SHAKE=0 $(HELLO)
+	OUT=$(abspath $(BUILD))/hello/hello $(HELLO)
+	OUT=$(abspath $(BUILD))/hello/hello-no-compiler HELLO_COMPILER=0 $(HELLO)
+	@for f in hello-reference hello hello-no-compiler; do \
+	  $(BUILD)/hello/$$f | grep -qx 'Hello, world!' || { echo "$$f does not say hello"; exit 1; }; \
+	  ls -l $(BUILD)/hello/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
+	done
+
+hello-lw:
+	@mkdir -p $(BUILD)/hello
+	OUT=$(abspath $(BUILD))/hello/hello.lw lw-console -build examples/hello.lw.lisp > /dev/null
+	@$(BUILD)/hello/hello.lw | grep -qx 'Hello, world!'
+	@ls -l $(BUILD)/hello/hello.lw $(BUILD)/hello/hello.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
+
 sizes:
 	@ls -l $(BUILD)/cleek $(BUILD)/cleek-reference | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 
