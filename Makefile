@@ -81,6 +81,16 @@ coreutils-asdf:
 	@ls -l $(BUILD)/coreutils/lcu-asdf | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu-asdf
 
+# The same compressed, asked for as system definitions ask PROGRAM-OP for it:
+# by a method that saves the image their way.  Needs an SBCL built with
+# :sb-core-compression.
+.PHONY: coreutils-asdf-compressed
+coreutils-asdf-compressed:
+	$(SBCL) --non-interactive --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(defmethod asdf:perform ((o asdf:image-op) (c asdf:system)) (uiop:dump-image (asdf:output-file o c) :executable t :compression t))' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
+	@mkdir -p $(BUILD)/coreutils && mv examples/coreutils/lcu $(BUILD)/coreutils/lcu-asdf-compressed
+	@ls -l $(BUILD)/coreutils/lcu-asdf-compressed | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
+	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu-asdf-compressed
+
 coreutils-lw:
 	@mkdir -p $(BUILD)/coreutils
 	OUT=$(abspath $(BUILD))/coreutils/lcu.lw lw-console -build examples/coreutils/deliver.lw.lisp > /dev/null

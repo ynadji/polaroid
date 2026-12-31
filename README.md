@@ -25,7 +25,7 @@ uncompressed executable; LispWorks' is its binary plus its heap. SBCL is
 "Least" is the highest level the program stands:
 
 - **hello-world** (`make hello`) prints a line. Level 5: no compiler,
-  evaluator, debugger or CLOS. At levels 1 to 4 it is 28.9, 21.2, 14.2 and
+  evaluator, debugger or CLOS. At levels 1 to 4 it is 28.8, 21.2, 14.4 and
   11.4 MB.
 - **The core utilities** (`make coreutils`; `examples/coreutils`, 600 lines
   of plain Common Lisp) are eighteen Unix tools in one program. Level 5.
@@ -148,6 +148,7 @@ The exception is `:clos nil` for a program with classes, which is refused.
 | `:debugger` | true below level 4 | `nil`: an unhandled error prints itself and exits with status 1 |
 | `:structure-info` | true below level 4 | `nil`: CLOS forgets the slots of structures, and accessors nothing calls can go |
 | `:clos` | true below level 5 | `nil` to deliver without CLOS; needs `:compiler nil` |
+| `:compression` | `nil` | true, or a zstd level, to compress the delivered image; see Compression |
 
 When a removed thing is used after all, the error says which option would
 have kept it: `EVAL is not in this program: it was delivered with :EVAL NIL.`
@@ -187,10 +188,51 @@ around `asdf:make`; what is in it comes first:
   (asdf:make "my-program"))
 ```
 
+`deliver-op` is a `program-op`, and nothing else about the build changes.
+The image is still saved by ASDF's method for `image-op`, through
+`uiop:dump-image`, so image dump hooks run; polaroid takes over where that
+would call `save-lisp-and-die`. A definition that has replaced that method
+keeps its effect. The usual one is to compress:
+
+```lisp
+#+sb-core-compression
+(defmethod asdf:perform ((o asdf:image-op) (c asdf:system))
+  (uiop:dump-image (asdf:output-file o c) :executable t :compression t))
+```
+
+With this in the `.asd`, the delivered program is compressed, and on an SBCL
+that cannot compress it is not, as before. `:compression` in `:deliver` or
+in `*deliver-options*` overrides what the method asks for.
+
 ASDF has to be able to find polaroid: put it or a link to it where ASDF
 looks, `~/common-lisp/` or Quicklisp's `local-projects`.
 `examples/coreutils/lcu.asd` is the core utilities defined this way (`make
-coreutils-asdf`).
+coreutils-asdf`, and `make coreutils-asdf-compressed` with the method
+above).
+
+### Compression
+
+`:compression t` has SBCL compress the delivered image with zstd, as
+`save-lisp-and-die` does; an integer is a level other than the default, 9.
+It needs an SBCL built with `:sb-core-compression`, and is refused at once
+on one that is not. Only the delivered image is compressed, not the ones
+polaroid runs through on the way.
+
+Compression and shaking add up, since what is left after shaking compresses
+about as well as what was there before. cleek, with its compiler:
+
+| | on disk | `cleek --version` |
+| --- | --- | --- |
+| as saved | 77.3 MB | 32 ms |
+| as saved, compressed | 12.5 MB | 67 ms |
+| delivered | 33.8 MB | 30 ms |
+| delivered, compressed | 7.2 MB | 50 ms |
+
+A compressed image is not mapped into memory but decompressed into it, all
+of it, every time the program starts: that is the price, and it is in
+proportion to what is decompressed. The core utilities at level 5 go from
+8.2 MB to 2.4 (2.2 at level 19) and from starting in 5 ms to 10. Every row
+passes its suite. Compression makes the program no smaller in memory.
 
 ### Keeping
 

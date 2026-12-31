@@ -88,7 +88,10 @@ return."
     (finish-output *standard-output*)
     ;; The runtime half of the executable is copied from the file this
     ;; process was started from, so that file has to outlive the save.
-    (let ((saved (save-in-child path toplevel #'forget-ourselves)))
+    ;; Only this save is compressed: the images in between are run once,
+    ;; from here, and deleted.
+    (let ((saved (save-in-child path toplevel #'forget-ourselves
+                                (getf options :compression))))
       (when (and saved census)
         (funcall census path final
                  (cons toplevel

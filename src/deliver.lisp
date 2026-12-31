@@ -30,6 +30,7 @@ waiting at a debugger prompt."
                                    (debugger (< level 4))
                                    (structure-info (< level 4))
                                    require
+                                   compression
                                    verbose
                                    census
                                    explain)
@@ -109,7 +110,18 @@ and returns.
 Unless REQUIRE is true, REQUIRE in the delivered image can no longer load
 systems through ASDF, which is then free to be left out.
 
+COMPRESSION is SAVE-LISP-AND-DIE's: true to compress the delivered image, an
+integer for a level of compression other than the default.  It needs an SBCL
+built to compress, one with :SB-CORE-COMPRESSION among its *FEATURES*.  A
+compressed program is smaller on disk and no smaller in memory, and is
+decompressed each time it starts.
+
 With CENSUS, print what the image is made of once it has been shaken."
+  (when (and compression (not (member :sb-core-compression *features*)))
+    ;; SBCL would say so too, but only at the save, with the work done.
+    (error "This SBCL was not built to compress the images it saves: ~
+            deliver without :COMPRESSION, or with an SBCL that has ~
+            :SB-CORE-COMPRESSION among its *FEATURES*."))
   ;; Without the evaluator or CLOS means without the compiler; asked for
   ;; outright, either settles the compiler too, unless that was asked for.
   (let ((less (or (and eval-given (not eval)) (and clos-given (not clos)))))
@@ -250,6 +262,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                                :explain explain
                                :keep-generators (not compiler)
                                :census census
+                               :compression compression
                                :remains remains
                                :evaluator eval
                                :clos clos

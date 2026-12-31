@@ -28,6 +28,10 @@
 ;;;; The delivered program starts as one made by PROGRAM-OP does, through
 ;;;; UIOP:RESTORE-IMAGE: restore hooks run, the entry point is called, and
 ;;;; the program exits with status 0 if it returned true and 1 if not.
+;;;;
+;;;; Nothing else about the build changes.  DELIVER-OP is a PROGRAM-OP, and
+;;;; what a system definition has arranged for PROGRAM-OP holds for it: an
+;;;; image that was to be saved compressed is delivered compressed.
 
 (defclass system (asdf:system)
   ((deliver :initarg :deliver :initform '() :reader system-deliver-options
@@ -67,18 +71,37 @@ function."
             do (setf (cadr tail) (named-symbols (cadr tail))))
     options))
 
-(defmethod asdf:perform ((operation deliver-op) (system asdf:system))
-  (let ((path (asdf:output-file operation system)))
+(defmethod asdf:perform :around ((operation deliver-op) (system asdf:system))
+  ;; The image is saved by the method for IMAGE-OP: ASDF's, or the one a
+  ;; system definition has put in its place, as those do that want the
+  ;; image compressed:
+  ;;
+  ;;   #+sb-core-compression
+  ;;   (defmethod asdf:perform ((o asdf:image-op) (c asdf:system))
+  ;;     (uiop:dump-image (asdf:output-file o c) :executable t :compression t))
+  ;;
+  ;; Either ends in UIOP:DUMP-IMAGE, which runs the hooks a program expects
+  ;; to have run and then calls SAVE-LISP-AND-DIE.  That call is the one
+  ;; taken over here, so that all of the above goes on as it would have, and
+  ;; what was asked of the save is asked of the delivery.
+  (let ((path (asdf:output-file operation system))
+        (arguments (deliver-arguments system)))
     (unless (asdf/system:component-entry-point system)
       (error "~a has no :ENTRY-POINT to deliver a program for."
              (asdf:component-name system)))
     (ensure-directories-exist path)
-    ;; What UIOP:DUMP-IMAGE does before it saves.  PROGRAM-OP's own :BEFORE
-    ;; method has set the entry point.
-    (setf uiop/image:*image-dumped-p* :executable
-          uiop/image::*image-restored-p* :in-regress)
-    (uiop:standard-eval-thunk uiop/image:*image-postlude*)
-    (uiop/image:call-image-dump-hook)
-    (setf uiop/image::*image-restored-p* nil)
-    (apply #'deliver (namestring path) #'uiop:restore-image
-           (deliver-arguments system))))
+    (sb-int:encapsulate
+     'sb-ext:save-lisp-and-die 'deliver
+     (lambda (save path &key toplevel compression &allow-other-keys)
+       (declare (ignore save))
+       ;; DELIVER saves images of its own.
+       (sb-int:unencapsulate 'sb-ext:save-lisp-and-die 'deliver)
+       (apply #'deliver path (or toplevel #'uiop:restore-image)
+              ;; The first occurrence of a key counts: :COMPRESSION among
+              ;; the system's options overrides the method's.
+              (append arguments (list :compression compression)))))
+    (unwind-protect (call-next-method)
+      (sb-int:unencapsulate 'sb-ext:save-lisp-and-die 'deliver))
+    (error "Performing ~s on ~a did not save an image, so there was nothing ~
+            to deliver."
+           (type-of operation) (asdf:component-name system))))

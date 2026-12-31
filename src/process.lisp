@@ -127,16 +127,21 @@ returns from here; whatever it does to its copy of the image is lost with it."
      path (sb-alien:addr argv)))
   (error "Could not run ~a" path))
 
-(defun save-in-child (path toplevel &optional before)
+(defun save-in-child (path toplevel &optional before compression)
   "Save the image to PATH, to start in TOPLEVEL, from a forked child.  True if
 that worked.  Unlike SAVE-LISP-AND-DIE this returns.  BEFORE, if given, is
-called in the child first."
+called in the child first.  COMPRESSION is SAVE-LISP-AND-DIE's."
   (let ((pid (fork)))
     (cond ((zerop pid)
            (when before (funcall before))
-           (sb-ext:save-lisp-and-die path :executable t
-                                          :toplevel toplevel
-                                          :save-runtime-options t))
+           (if compression
+               (sb-ext:save-lisp-and-die path :executable t
+                                              :toplevel toplevel
+                                              :save-runtime-options t
+                                              :compression compression)
+               (sb-ext:save-lisp-and-die path :executable t
+                                              :toplevel toplevel
+                                              :save-runtime-options t)))
           (t
            (wait-for pid)))))
 
