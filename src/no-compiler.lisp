@@ -713,3 +713,41 @@ Only means something after a shake, and before *CODE-ORIGINS* is dropped."
             repeat count
             do (format stream ";   ~7,1f KB  ~a~a~%" (/ size 1e3) file
                        (if (compiler-proper-file-p file) "" "  (runtime support)"))))))
+
+(defun report-code-by-file (&optional (stream *standard-output*) (count 60))
+  "Print how much code from each source file is in the image, largest first,
+and the same summed by directory.  Needs *CODE-ORIGINS*."
+  (let ((files (make-hash-table :test 'equal))
+        (directories (make-hash-table :test 'equal)))
+    (maphash (lambda (code origin)
+               (let* ((file (car origin))
+                      (size (object-size code))
+                      (cut (or (position-if (lambda (c) (member c '(#\; #\/))) file :from-end t) 0)))
+                 (incf (gethash file files 0) size)
+                 (incf (gethash (subseq file 0 cut) directories 0) size)))
+             *code-origins*)
+    (flet ((table (title table count)
+             (format stream "~&~%~a~%" title)
+             (loop for (name . size) in (sort (loop for name being the hash-keys of table
+                                                      using (hash-value size)
+                                                    collect (cons name size))
+                                              #'> :key #'cdr)
+                   repeat count
+                   do (format stream "  ~8,1f KB  ~a~%" (/ size 1e3)
+                              (subseq name (max 0 (- (length name) 70)))))))
+      (table "code by directory of its source" directories 30)
+      (table "code by source file" files count))
+    ;; POLAROID_CENSUS_FILE=NAME lists what is left of the files whose names
+    ;; contain NAME.
+    (let ((wanted (sb-ext:posix-getenv "POLAROID_CENSUS_FILE")))
+      (when wanted
+        (format stream "~&~%code from files matching ~a~%" wanted)
+        (let ((rows '()))
+          (maphash (lambda (code origin)
+                     (when (search wanted (car origin))
+                       (push (cons (object-size code) (cdr origin)) rows)))
+                   *code-origins*)
+          (loop for (size . name) in (sort rows #'> :key #'car)
+                repeat 60
+                do (format stream "  ~8,1f KB  ~a~%" (/ size 1e3)
+                           (subseq name 0 (min 100 (length name))))))))))

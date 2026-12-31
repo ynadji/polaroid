@@ -192,6 +192,7 @@ hold markers rather than objects can look like pointers to nowhere."
 reached from."
   (let ((seen (make-hash-table :test 'eq))
         (totals (make-hash-table :test 'equal))
+        (largest '())
         (objects '()))
     (sb-vm:map-allocated-objects
      (lambda (object widetag size)
@@ -208,6 +209,7 @@ reached from."
                (incf (aref entry what) bytes))))
       (dolist (holder objects)
         (let ((kind nil)
+              (held 0)
               (stack (remove-if-not #'heap-object-p (referenced-objects holder))))
           (loop while stack
                 do (let ((object (pop stack)))
@@ -215,6 +217,7 @@ reached from."
                                 (or (consp object) (arrayp object))
                                 (not (gethash object seen)))
                        (setf (gethash object seen) t)
+                       (incf held (object-size object))
                        (unless kind (setf kind (holder-kind holder)))
                        (cond ((consp object)
                               (charge kind 0 (object-size object))
@@ -227,7 +230,17 @@ reached from."
                               ;; A general vector holds things of its own.
                               (when (simple-vector-p object)
                                 (dotimes (index (length object))
-                                  (push (svref object index) stack)))))))))))
+                                  (push (svref object index) stack))))))))
+          (when (and (> held 20000)
+                     (= (sb-kernel:widetag-of holder) sb-vm:code-header-widetag))
+            (push (cons held
+                        (let ((*print-pretty* nil))
+                          (if (plusp (sb-kernel:code-n-entries holder))
+                              (princ-to-string
+                               (sb-kernel:%simple-fun-name
+                                (sb-kernel:%code-entry-point holder 0)))
+                              "?")))
+                  largest)))))
     (format stream "~&~%lists, strings and vectors by what holds them (MB)~%")
     (format stream "     lists  strings  vectors~%")
     (let ((rows (sort (loop for kind being the hash-keys of totals using (hash-value entry)
@@ -237,4 +250,10 @@ reached from."
             repeat top
             do (format stream "  ~8,2f ~8,2f ~8,2f  ~a~%"
                        (/ (aref entry 0) 1e6) (/ (aref entry 1) 1e6) (/ (aref entry 2) 1e6)
-                       (kind-name kind))))))
+                       (kind-name kind))))
+    (when largest
+      (format stream "~&~%code components holding the most of it (KB)~%")
+      (loop for (held . name) in (sort largest #'> :key #'car)
+            repeat top
+            do (format stream "  ~8,1f  ~a~%" (/ held 1e3)
+                       (subseq name 0 (min 90 (length name))))))))

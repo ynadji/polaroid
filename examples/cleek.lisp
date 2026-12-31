@@ -13,6 +13,7 @@
 ;;;;   CLEEK_KEEP_DEBUGGER=0  an error outside -n exits instead of offering
 ;;;;                          DROP-LINE and KEEP-LINE
 ;;;;   CLEEK_FUNCTION_NAMES=1 keep function names for backtraces (about 3.5MB)
+;;;;   CLEEK_CHARACTER_NAMES=1  keep the Unicode name of every character
 ;;;;   CLEEK_COMPILER=0       leave the compiler out; for the cleek branch that
 ;;;;                          builds its filters from closures
 ;;;;   CLEEK_CENSUS=1         print what the shaken image is made of
@@ -60,6 +61,9 @@
      :debug-info (if (equal (uiop:getenv "CLEEK_FUNCTION_NAMES") "1") :strings :none)
      ;; Zeek logs are UTF-8.
      :external-formats '()
+     ;; Nothing in cleek goes by a character's Unicode name.  (In a regex,
+     ;; \\N{...} asks cl-unicode, which has its own.)
+     :character-names (equal (uiop:getenv "CLEEK_CHARACTER_NAMES") "1")
      ;; Unicode character names and the public suffix list: read from data
      ;; files, pure ASCII, and never modified.
      :base-strings '("CL-UNICODE" "CL-TLD")

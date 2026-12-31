@@ -127,15 +127,27 @@ returns from here; whatever it does to its copy of the image is lost with it."
      path (sb-alien:addr argv)))
   (error "Could not run ~a" path))
 
-(defun save-in-child (path toplevel)
+(defun save-in-child (path toplevel &optional before)
   "Save the image to PATH, to start in TOPLEVEL, from a forked child.  True if
-that worked.  Unlike SAVE-LISP-AND-DIE this returns."
+that worked.  Unlike SAVE-LISP-AND-DIE this returns.  BEFORE, if given, is
+called in the child first."
   (let ((pid (fork)))
-    (if (zerop pid)
-        (sb-ext:save-lisp-and-die path :executable t
-                                       :toplevel toplevel
-                                       :save-runtime-options t)
-        (wait-for pid))))
+    (cond ((zerop pid)
+           (when before (funcall before))
+           (sb-ext:save-lisp-and-die path :executable t
+                                          :toplevel toplevel
+                                          :save-runtime-options t))
+          (t
+           (wait-for pid)))))
+
+(defun forget-ourselves ()
+  "Take this library's package out of the image about to be saved.  Nothing
+in a delivered program finds POLAROID by name, and what the program still
+uses of it, the stand-ins for COMPILE and the like, it holds directly.  Saving
+does not count the stack as live, so the rest goes."
+  (let ((package (find-package "POLAROID")))
+    (when (and package (null (package-used-by-list package)))
+      (ignore-errors (delete-package package)))))
 
 (defun continue-in-fresh-image (path function)
   "Save the image to PATH so that starting it calls FUNCTION, then become that

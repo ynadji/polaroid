@@ -20,6 +20,7 @@ waiting at a debugger prompt."
                                    documentation
                                    source-locations
                                    (external-formats :all)
+                                   (character-names t)
                                    base-strings
                                    undefine
                                    (compiler t)
@@ -43,6 +44,10 @@ each definition came from unless SOURCE-LOCATIONS is.
 
 EXTERNAL-FORMATS is :ALL, or a list of the character encodings to keep besides
 UTF-8, Latin-1 and ASCII.
+
+With CHARACTER-NAMES NIL, CHAR-NAME and NAME-CHAR know only the characters
+below U+A0 by name, and the rest by code point: #\\U3B1, not
+#\\GREEK_SMALL_LETTER_ALPHA.
 
 BASE-STRINGS names packages whose global variables hold text that is only
 read, never modified; ASCII strings found there are stored a byte a character.
@@ -85,7 +90,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                       (remove-if-not (lambda (provider)
                                        (eq provider 'sb-impl::module-provide-contrib))
                                      sb-ext:*module-provider-functions*)))
-              (unless compiler
+              (when (or census (not compiler))
                 ;; Which file each function came from is in the debug info
                 ;; about to be stripped.
                 (note-code-origins))
@@ -95,6 +100,9 @@ With CENSUS, print what the image is made of once it has been shaken."
               (unless (eq external-formats :all)
                 (note "forgot ~d character encodings"
                       (length (keep-external-formats external-formats))))
+              (unless character-names
+                (note "forgot the names of all but ~d characters"
+                      (forget-character-names)))
               (forget-definitions-metadata kept :documentation documentation
                                                 :source-locations source-locations)
               (labels ((keep-type-p (name)
@@ -148,7 +156,8 @@ With CENSUS, print what the image is made of once it has been shaken."
                        (shake-or-give-up :keep-generators t)
                        (when (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS")
                          (report-compiler-remains))))
-                (setf *code-origins* nil))
+                (unless census
+                  (setf *code-origins* nil)))
               (when base-strings
                 (multiple-value-bind (count bytes) (compact-strings base-strings)
                   (note "stored ~d strings as base strings, saving ~,2f MB"
@@ -160,7 +169,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                 ;; has to outlive the save.  POLAROID_KEEP_STAGE leaves it
                 ;; behind altogether, to run under a native debugger when
                 ;; shaking itself goes wrong.
-                (let ((saved (save-in-child path toplevel)))
+                (let ((saved (save-in-child path toplevel #'forget-ourselves)))
                   (unless (sb-ext:posix-getenv "POLAROID_KEEP_STAGE")
                     (delete-file stage))
                   (sb-ext:exit :code (if saved 0 1) :abort t))))
@@ -178,6 +187,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                         (delete-file stage)
                         (census)
                         (holders)
+                        (report-code-by-file)
                         (finish-output *standard-output*)))
                      (finish counting)))))
                (t

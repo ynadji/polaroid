@@ -15,6 +15,7 @@
                (:file "clos")
                (:file "metadata")
                (:file "formats")
+               (:file "characters")
                (:file "strings")
                (:file "no-compiler")
                (:file "shake")
