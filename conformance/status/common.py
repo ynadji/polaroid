@@ -49,6 +49,10 @@ def describe_platform(sbcl):
     try:
         commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
                                 capture_output=True).stdout.decode().strip()
+        # A tree with changes not yet committed is not that commit.
+        if commit and subprocess.run(["git", "-C", ROOT, "status", "--porcelain"],
+                                     capture_output=True).stdout.strip():
+            commit += " with changes"
     except Exception:
         commit = ""
     system = {"Darwin": "macOS"}.get(platform.system(), platform.system())
