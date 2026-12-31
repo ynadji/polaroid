@@ -380,3 +380,29 @@ generic functions were replaced and how many removed."
                (when (consp (sb-kernel:%instance-ref object layout-info))
                  (setf (sb-kernel:%instance-ref object layout-info) nil))))))
     (values replaced removed)))
+
+;;;; Short of taking CLOS out: what it knows about structures.
+;;;;
+;;;; For every structure type, used that way or not, CLOS keeps a class with
+;;;; a definition of each slot, twice over, and the layout a table of the
+;;;; functions that read and write each slot.  All of it serves SLOT-VALUE
+;;;; and WITH-SLOTS on a structure, and DESCRIBE; and the table is what keeps
+;;;; every accessor of every structure alive, called or not.  A program that
+;;;; reads its structures through their accessors can do without.
+
+(defun forget-structure-slots ()
+  "Have CLOS forget the slots of every structure class.  The classes stay,
+and dispatch on them; printing a structure goes by its own description, not
+by these.  Returns how many classes were treated."
+  (let ((empty (vector 1 nil))
+        (slot-table (slot-index 'sb-kernel:layout "SLOT-TABLE"))
+        (count 0))
+    (dolist (class (nth-value 1 (all-metaobjects)) count)
+      (when (and (typep class 'structure-class)
+                 (slot-boundp class 'sb-pcl::slots))
+        (setf (slot-value class 'sb-pcl::slots) '()
+              (slot-value class 'sb-pcl::direct-slots) '())
+        (let ((wrapper (ignore-errors (sb-pcl::class-wrapper class))))
+          (when (typep wrapper 'sb-kernel:layout)
+            (setf (sb-kernel:%instance-ref wrapper slot-table) empty)))
+        (incf count)))))

@@ -6,11 +6,7 @@
 ;;;; Environment:
 ;;;;   OUT                  where to write the executable (required)
 ;;;;   HELLO_SHAKE=0        save the image as it is, for a reference
-;;;;   HELLO_COMPILER=0     leave the compiler out
-;;;;   HELLO_EVAL=0         and the evaluator and every macro with it
-;;;;   HELLO_CLOS=0         and the object system
-;;;;   HELLO_DEBUGGER=0     and the debugger
-;;;;   HELLO_DEBUG_INFO=... keep, strings or none (the default)
+;;;;   HELLO_LEVEL=...      the level to deliver at, 1 to 5 (default 5)
 ;;;;   HELLO_CENSUS=1       print what the shaken image is made of
 ;;;;   HELLO_EXPLAIN=...    a list for DELIVER's :EXPLAIN, instead of saving
 
@@ -37,18 +33,9 @@
 
 (polaroid:deliver
  *out* #'main
+ :level (parse-integer (or (sb-ext:posix-getenv "HELLO_LEVEL") "5"))
  ;; Nothing is found by name at run time, so nothing is kept by name.
  :keep-externals '()
- :debug-info (let ((choice (sb-ext:posix-getenv "HELLO_DEBUG_INFO")))
-               (if choice
-                   (intern (string-upcase choice) "KEYWORD")
-                   :none))
- :external-formats '()
- :character-names nil
- :compiler (not (equal (sb-ext:posix-getenv "HELLO_COMPILER") "0"))
- :eval (not (equal (sb-ext:posix-getenv "HELLO_EVAL") "0"))
- :clos (not (equal (sb-ext:posix-getenv "HELLO_CLOS") "0"))
- :debugger (not (equal (sb-ext:posix-getenv "HELLO_DEBUGGER") "0"))
  :census (sb-ext:posix-getenv "HELLO_CENSUS")
  :explain (let ((explain (sb-ext:posix-getenv "HELLO_EXPLAIN")))
             (and explain (read-from-string explain)))

@@ -11,8 +11,8 @@
 ;;;;   OUT              where to write the executable (required)
 ;;;;   WEB_APP          a checkout of the application (required)
 ;;;;   WEB_SHAKE=0      save the image as it is, for a reference
-;;;;   WEB_COMPILER=0   leave the compiler out
-;;;;   WEB_EVAL=0       and the evaluator
+;;;;   WEB_LEVEL=...    the level to deliver at, 1 to 5 (default 5)
+;;;;   WEB_COMPILER=0   leave the compiler out whatever polaroid sees
 ;;;;   WEB_CENSUS=1     print what the shaken image is made of
 ;;;;   WEB_EXPLAIN=...  a list for DELIVER's :EXPLAIN, instead of saving
 
@@ -51,21 +51,22 @@
 (if (equal (uiop:getenv "WEB_SHAKE") "0")
     (sb-ext:save-lisp-and-die *out* :executable t :toplevel #'toplevel
                                     :save-runtime-options t)
-    (polaroid:deliver
+    (apply
+     #'polaroid:deliver
      *out* #'toplevel
      ;; A template names its filters, and Djula finds each by that name in
      ;; a package of theirs when the template is rendered.  Nothing else is
      ;; found by name.
      :keep-packages '("DJULA.FILTERS")
      :keep-externals '()
-     :debug-info :none
      ;; Requests and responses go through flexi-streams, which has its own
-     ;; encodings; SBCL's are used for the log, in UTF-8.
-     :external-formats '()
-     :character-names nil
-     :compiler (not (equal (uiop:getenv "WEB_COMPILER") "0"))
-     :eval (not (equal (uiop:getenv "WEB_EVAL") "0"))
+     ;; encodings; SBCL's are used for the log, in UTF-8.  So level 2 does
+     ;; no harm, and above it polaroid keeps what it sees the program use.
+     :level (parse-integer (or (uiop:getenv "WEB_LEVEL") "5"))
      :census (uiop:getenv "WEB_CENSUS")
      :explain (let ((explain (uiop:getenv "WEB_EXPLAIN")))
                 (and explain (read-from-string explain)))
-     :verbose t))
+     :verbose t
+     ;; WEB_COMPILER=0 leaves the compiler out whatever polaroid sees.
+     (and (equal (uiop:getenv "WEB_COMPILER") "0")
+          '(:compiler nil))))

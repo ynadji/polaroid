@@ -68,6 +68,8 @@
      ;; files, pure ASCII, and never modified.
      :base-strings '("CL-UNICODE" "CL-TLD")
      :compiler (not (equal (uiop:getenv "CLEEK_COMPILER") "0"))
+     ;; Filters read structures through their accessors.
+     :structure-info nil
      :census (uiop:getenv "CLEEK_CENSUS")
      :explain (let ((explain (uiop:getenv "CLEEK_EXPLAIN")))
                 (and explain (read-from-string explain)))

@@ -8,7 +8,15 @@
 (defmacro internal (name package)
   "The symbol NAME of PACKAGE, or NIL if this SBCL has none, found when the
 code is loaded and held from then on."
-  `(load-time-value (find-symbol ,name ,package) t))
+  ;; Not declared read-only: SBCL 2.5.2's compiler dies compiling
+  ;; SYMBOL-VALUE of a load-time value it has been told is constant.
+  `(load-time-value (find-symbol ,name ,package)))
+
+(declaim (notinline value-of))
+(defun value-of (symbol)
+  "SYMBOL-VALUE, out of the compiler's sight: SBCL 2.5.2's dies compiling
+SYMBOL-VALUE of a symbol that INTERNAL found."
+  (symbol-value symbol))
 
 (defun collect-everything ()
   "A collection that also reclaims objects loaded from the core file.  Those

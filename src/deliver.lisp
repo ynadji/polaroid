@@ -12,27 +12,45 @@ waiting at a debugger prompt."
                      (sb-ext:exit :code 1 :abort t))))
     (funcall function)))
 
-(defun deliver (path toplevel &key keep-packages
+(defun deliver (path toplevel &key (level 1)
+                                   keep-packages
                                    (keep-externals '("COMMON-LISP"))
                                    keep-symbols
-                                   (shake t)
-                                   (debug-info :strings)
+                                   (shake (plusp level))
+                                   (debug-info (if (>= level 2) :none :strings))
                                    documentation
                                    source-locations
-                                   (external-formats :all)
-                                   (character-names t)
+                                   (external-formats (if (>= level 2) '() :all))
+                                   (character-names (< level 2))
                                    base-strings
                                    undefine
-                                   (compiler t)
-                                   (eval t)
-                                   (clos t)
-                                   (debugger t)
+                                   (compiler (< level 3) compiler-given)
+                                   (eval (< level 4) eval-given)
+                                   (clos (< level 5) clos-given)
+                                   (debugger (< level 4))
+                                   (structure-info (< level 4))
                                    require
                                    verbose
                                    census
                                    explain)
   "Save the image to PATH as an executable that calls TOPLEVEL, a function of
 no arguments, when it starts.  Does not return.
+
+LEVEL, from 0 to 5, says how much to remove; every option below that removes
+something has its default from it, and given outright overrides it.
+  0  nothing: the image is saved as it is.
+  1  What nothing refers to, with docstrings and source locations.  The
+     program has to name what it finds by name; see the KEEP options.
+  2  Function names in backtraces, character encodings other than UTF-8,
+     Latin-1 and ASCII, and the names of characters.
+  3  The compiler: COMPILE-FILE is gone and COMPILE interprets.
+  4  The evaluator and the debugger: no EVAL, no LOAD, no macros, and an
+     unhandled error ends the program.  And what CLOS knows of structures'
+     slots: no SLOT-VALUE on a structure.
+  5  CLOS, for a program with no classes of its own.
+From level 3 up the compiler, the evaluator and CLOS are each kept after all
+if the program is seen to use them, and a line is printed to say so; see
+levels.lisp.
 
 The image is shaken first unless SHAKE is NIL: whatever cannot be reached from
 TOPLEVEL or from a kept symbol is left out.  KEEP-PACKAGES names packages to
@@ -79,6 +97,11 @@ function that knows what to do for every class in the image, and the rest
 goes.  For a program that defines no classes with DEFCLASS; one that does is
 refused.  Structures, conditions and their printing are not affected.
 
+With STRUCTURE-INFO NIL, CLOS forgets the slots of structures: SLOT-VALUE and
+WITH-SLOTS no longer work on a structure and DESCRIBE shows none, and the
+accessors nothing calls can go.  Accessors, printing and dispatch on
+structure classes are not affected.
+
 With DEBUGGER NIL an error that nothing handles is reported on
 *ERROR-OUTPUT* and the program exits with status 1; BREAK prints its message
 and returns.
@@ -87,13 +110,23 @@ Unless REQUIRE is true, REQUIRE in the delivered image can no longer load
 systems through ASDF, which is then free to be left out.
 
 With CENSUS, print what the image is made of once it has been shaken."
-  (unless compiler
-    (check-can-deliver-without-compiler))
-  (when (and compiler (not eval))
-    (error ":EVAL NIL needs :COMPILER NIL: a program that can compile can ~
-            evaluate."))
-  (when (and compiler (not clos))
-    (error ":CLOS NIL needs :COMPILER NIL."))
+  ;; Without the evaluator or CLOS means without the compiler; asked for
+  ;; outright, either settles the compiler too, unless that was asked for.
+  (let ((less (or (and eval-given (not eval)) (and clos-given (not clos)))))
+    (cond ((and compiler compiler-given less)
+           (error "~:[:CLOS~;:EVAL~] NIL needs :COMPILER NIL."
+                  (and eval-given (not eval))))
+          (less
+           (setf compiler nil
+                 compiler-given t))))
+  (unless (or compiler (can-deliver-without-compiler-p))
+    (when compiler-given
+      (check-can-deliver-without-compiler))
+    (format t "~&; polaroid: kept the compiler: this SBCL's CLOS cannot do without it~%")
+    (setf compiler t))
+  (when compiler
+    (setf eval t
+          clos t))
   (let* ((toplevel (coerce toplevel 'function))
          (path (namestring (merge-pathnames path)))
          (stage (format nil "~a.stage" path))
@@ -141,9 +174,10 @@ With CENSUS, print what the image is made of once it has been shaken."
               (forget-definitions-metadata kept :documentation documentation
                                                 :source-locations source-locations)
               (labels ((keep-type-p (name)
-                         ;; Only the compiler reads a function's type.
+                         ;; Only the compiler reads a function's type; it
+                         ;; may yet be kept if it was not asked to go.
                          (let ((symbol (name-symbol name)))
-                           (and compiler
+                           (and (or compiler (not compiler-given))
                                 symbol
                                 (nth-value 1 (gethash symbol kept)))))
                        (strip ()
@@ -171,17 +205,19 @@ With CENSUS, print what the image is made of once it has been shaken."
                                             kept)
                                    (do-symbols (symbol (find-package "POLAROID") spared)
                                      (setf (gethash symbol spared) t)))
-                                 :verbose verbose))
+                                 :verbose verbose)
+                    ;; With the image down to what is alive, see whether
+                    ;; the program uses what is about to go.
+                    (multiple-value-setq (compiler eval clos)
+                      (reconsider compiler eval clos
+                                  compiler-given eval-given clos-given)))
+                  (setf compiler-given t))
+                (unless compiler
                   (prepare-clos-for-no-compiler)
                   (multiple-value-bind (cases constructors) (precompute-dispatch)
                     (note "worked out dispatch for ~d cases and ~d constructors"
                           cases constructors))
                   (unless clos
-                    (let ((obstacles (clos-obstacles)))
-                      (when obstacles
-                        (error "This program cannot be delivered with :CLOS NIL.  ~
-                                It has~{~%  ~a~}"
-                               obstacles)))
                     (setf (car frozen) (freeze-generic-functions))
                     (note "froze ~d generic functions" (length (car frozen))))
                   (when (sb-ext:posix-getenv "POLAROID_PROBE")
@@ -190,6 +226,9 @@ With CENSUS, print what the image is made of once it has been shaken."
                   (note "replaced the compiler by the interpreter and undefined ~d of its functions"
                         (remove-compiler kept :calls-by-name eval))
                   (strip)))
+              (unless structure-info
+                (note "forgot the slots of ~d structure classes"
+                      (forget-structure-slots)))
               (when base-strings
                 (multiple-value-bind (count bytes) (compact-strings base-strings)
                   (note "stored ~d strings as base strings, saving ~,2f MB"

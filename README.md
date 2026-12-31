@@ -9,134 +9,70 @@ it for a release further away.
 
 ## Where it stands
 
-The test program is [cleek](https://github.com/ynadji/cleek), which reads,
-compiles and loads Lisp at run time, so the compiler, reader and all of
-`COMMON-LISP` have to stay. Uncompressed sizes:
+Five programs, each delivered by polaroid and by LispWorks 8.1 at its level
+5, and each checked to behave as its undelivered self. Sizes are of the
+uncompressed executable; LispWorks' is its binary plus its heap. SBCL is
+2.6.7 on arm64 macOS.
 
-| build | size | suite |
-| --- | --- | --- |
-| SBCL, as `save-lisp-and-die` leaves it | 77.3 MB | 212 of 212 |
-| SBCL, shaken | 35.1 MB | 212 of 212 |
-| LispWorks level 5 (binary + heap) | 32.9 MB | 212 of 212 |
-| LispWorks level 5, no debugger | 29.1 MB | 207 of 212 |
-| LispWorks level 0 | 81.9 MB | 212 of 212 |
+| program | SBCL as saved | polaroid, compiler kept | polaroid, least | LispWorks level 5 |
+| --- | --- | --- | --- | --- |
+| hello-world | 36.5 MB | 21.2 MB | **8.1 MB** | 8.7 MB |
+| core utilities | 36.6 MB | 21.3 MB | **8.1 MB** | 9.4 MB |
+| cleek | 77.3 MB | 33.8 MB | **27.0 MB** | 32.9 MB with its compiler, 30.9 without |
+| web application | 81.9 MB | 34.6 MB | 26.7 MB | **17.3 MB** |
+| Maxima | 58.0 MB | 39.3 MB | **29.2 MB** | 30.8 MB |
 
-Start-up and filter throughput of the shaken image match the unshaken one.
-Delivery takes about four seconds. Keeping function names for backtraces
-adds 3.6 MB.
+"Least" is the highest level the program stands:
 
-A branch of cleek that builds its filters out of closures instead of calling
-`compile` can be delivered without the compiler (`:compiler nil`, below):
+- **hello-world** (`make hello`) prints a line. Level 5: no compiler,
+  evaluator, debugger or CLOS. At levels 1 to 4 it is 28.9, 21.2, 14.2 and
+  11.4 MB.
+- **The core utilities** (`make coreutils`; `examples/coreutils`, 600 lines
+  of plain Common Lisp) are eighteen Unix tools in one program. Level 5.
+  Both builds pass 101 of 101 cases against the system's own tools and start
+  in 5 ms; on an 18 MB file SBCL's `cat` and `wc` take 0.05 and 0.06 s to
+  LispWorks' 0.12 and 0.17.
+- **[cleek](https://github.com/ynadji/cleek)** (`make check`) reads, compiles
+  and loads Lisp at run time, so with the compiler kept it also keeps the
+  reader and all of `COMMON-LISP`: 212 of 212 cases, as LispWorks. "Least"
+  is a branch that builds its filters from closures, delivered with
+  `:compiler nil` (`make check-no-compiler`): 211 of 211, the case left out
+  being the one that asserts `compile` compiles; LispWorks passes 210 of 212
+  on that branch. It starts in 10 ms where the others take 30.
+- **The web application** (`make web`) is vindarel's
+  [lisp-web-template-productlist](https://github.com/vindarel/lisp-web-template-productlist):
+  Hunchentoot, easy-routes, Djula and log4cl around a list of products and a
+  search form. It has 460 classes, so it keeps CLOS and with it the
+  evaluator; "least" is without the compiler. Every build answers seven
+  pages as the unshaken one does.
+- **[Maxima](https://maxima.sourceforge.io)** 5.49 (`make maxima`) is 134,000
+  lines before its share library. It keeps all of its own packages, since
+  it calls what its user types by name. With the compiler it passes 22 of
+  22 batches of computations and fails 1 of the 14,547 tests of its own
+  suite, the same one the unshaken build fails. "Least" is without the
+  compiler, where three share packages that compile themselves as they load
+  do not load (19 of 22). LispWorks' build has no `compile-file` either, a
+  delivered LispWorks image never has, and passes 21 of 22 against its own
+  level 0; Maxima does not list LispWorks as supported, and built there it
+  answers 14 of the 22 differently from Maxima on SBCL before any delivery.
 
-| build | size | suite |
-| --- | --- | --- |
-| SBCL, shaken, no compiler | 28.5 MB | 211 of 211 |
-| LispWorks level 5, no compiler (binary + heap) | 30.9 MB | 210 of 212 |
+So SBCL is smaller than LispWorks on four of the five, and half as large
+again on the web application. What is different there:
 
-The one case left out on SBCL asserts that `compile` returns compiled code.
-That image starts in 10 ms where the others take 30, because what it does
-ahead of time for want of a compiler, the others do at every start.
+- On SBCL Hunchentoot loads cl+ssl, and with it CFFI and Babel, whose tables
+  for two Japanese encodings alone are 1.7 MB; on LispWorks it uses the
+  sockets and SSL built in.
+- 3 MB of cl-unicode's tables stay, because a search is a regular expression
+  and a regular expression can name a Unicode property.
+- A program with classes keeps CLOS, and CLOS is 4 MB of SBCL: the
+  difference between levels 4 and 5 above, less what `:structure-info nil`
+  already saves. Freezing serves generic functions; it does not yet serve
+  instances of classes. See Open.
 
-So without the compiler SBCL is 2.4 MB smaller, and with it 2.2 MB (7%)
-larger. That difference is the compilers: SBCL's costs 6.6 MB to keep,
-LispWorks' 2.0 MB. The rest of
-what is left is the same on both sides: the program and its libraries,
-cl-unicode's tables (about 7 MB, reached through `\p{...}` and `\N{...}` in
-regexes) and the Lisp runtime.
-
-Both SBCL figures are with `:character-names nil`, which gives up the Unicode
-name of every character (1.2 MB) for what LispWorks has: names below U+A0
-and code points above.
-
-That is one program, and a large one. At the other end, a program that
-prints a line and exits (`make hello`, `make hello-lw`):
-
-| build | size |
-| --- | --- |
-| SBCL, as `save-lisp-and-die` leaves it | 36.5 MB |
-| the same started through Roswell, which loads ASDF and Quicklisp | 42.7 MB |
-| SBCL, shaken | 21.2 MB |
-| SBCL, shaken, no compiler | 14.4 MB |
-| SBCL, shaken, no compiler, evaluator or debugger | 13.1 MB |
-| LispWorks level 5 (binary + heap) | 8.7 MB |
-| LispWorks level 0 | 41.8 MB |
-
-And between the two, eighteen of the Unix core utilities as one program
-(`examples/coreutils`, 600 lines of plain Common Lisp; `make coreutils`,
-`make coreutils-lw`), each build checked against the system's own tools in
-101 cases:
-
-| build | size | suite |
-| --- | --- | --- |
-| SBCL, as `save-lisp-and-die` leaves it | 36.6 MB | 101 of 101 |
-| SBCL, shaken | 21.2 MB | 101 of 101 |
-| SBCL, shaken, no compiler, evaluator or debugger | 13.1 MB | 101 of 101 |
-| LispWorks level 5 (binary + heap) | 9.4 MB | 101 of 101 |
-| LispWorks level 0 | 42.0 MB | 101 of 101 |
-
-Both start in 5 ms. On an 18 MB file SBCL's `cat` and `wc` take 0.05 and
-0.06 s to LispWorks' 0.12 and 0.17; `sort`, `grep` and `cut` are within a
-quarter of each other.
-
-A web application, with threads, sockets and a foreign library: vindarel's
-[lisp-web-template-productlist](https://github.com/vindarel/lisp-web-template-productlist),
-which is Hunchentoot, easy-routes, Djula templates and log4cl around a list
-of products and a search form (`make web`, `make web-lw`). Each build is
-started, asked for seven pages and compared with what the unshaken one
-answers:
-
-| build | size | pages | listening after | 300 searches | resident |
-| --- | --- | --- | --- | --- | --- |
-| SBCL, as `save-lisp-and-die` leaves it | 81.9 MB | | 0.03 s | 0.24 s | 144 MB |
-| SBCL, shaken | 34.5 MB | 8 of 8 | 0.36 s | 0.23 s | 98 MB |
-| SBCL, shaken, no compiler | 28.1 MB | 8 of 8 | 0.30 s | 0.30 s | 91 MB |
-| LispWorks level 5 (binary + heap) | 17.3 MB | 8 of 8 | 0.16 s | 0.51 s | 26 MB |
-| LispWorks level 0 | 83.2 MB | 8 of 8 | 0.17 s | 0.53 s | 55 MB |
-
-This is where the two are furthest apart. Part is not the shaker's doing:
-on SBCL Hunchentoot loads cl+ssl, and with it CFFI and Babel, whose tables
-for two Japanese encodings alone are 1.7 MB, where on LispWorks it uses the
-sockets and SSL built in. Part is: 3 MB of cl-unicode's tables stay because
-a search is a regular expression and a regular expression can name a Unicode
-property, and SBCL's own runtime is the 13 MB it was for the small programs.
-The shaken images take a third of a second to start listening where the
-unshaken one takes 30 ms: generic functions are delivered undispatched, and
-dispatch again as they are first called.
-
-And a large program: [Maxima](https://maxima.sourceforge.io) 5.49, 134,000
-lines of Lisp before its share library (`make maxima`, `make maxima-lw`).
-Maxima reads what the user types into symbols and calls the functions they
-name, and loads its share library as source, so all of its packages are
-kept, with `COMMON-LISP` and the symbols of SBCL's that the library names.
-Each build is given 22 batches of computations, from arithmetic to loading
-share packages, and compared with the unshaken one:
-
-| build | size | batches | Maxima's own test suite |
-| --- | --- | --- | --- |
-| SBCL, as `save-lisp-and-die` leaves it | 58.0 MB | | 1 of 14,547 fails |
-| SBCL, shaken | 43.3 MB | 22 of 22 | 1 of 14,547 fails, the same one |
-| SBCL, shaken, no compiler | 34.6 MB | 19 of 22 | not run to the end |
-| LispWorks level 5 (binary + heap) | 30.8 MB | 21 of 22 against its own level 0 | |
-| LispWorks level 0 | 65.0 MB | 8 of 22 against SBCL's | |
-
-Maxima does not list LispWorks among the Lisps it supports, and it shows:
-built there it answers 14 of the 22 batches differently from Maxima on
-SBCL before any delivery, so the level 5 build is compared with level 0.
-Neither LispWorks build has `compile-file`, which a delivered LispWorks
-image never has and which three of the share packages tried call as they
-load; SBCL without its compiler fails the same three, and with it passes.
-Its own test suite, which compiles thousands of functions, was stopped
-after ten minutes in the compiler-free build, where they are interpreted.
-The shaken SBCL build computes as fast as the unshaken one and about half
-again as fast as LispWorks'.
-
-On the small programs SBCL is half as large again as LispWorks. What is left is SBCL's
-runtime, which hangs together: of the 13.7 MB of objects in the
-compiler-free image, 12.3 MB are reachable from what the runtime calls even
-if no function were kept for being named. An error formats a message, the
-message prints an object, printing dispatches through CLOS, and CLOS is a
-megabyte of code and two of classes. cleek needs all that anyway, which is
-why it does not show there. Open has what each further cut would be worth.
+The shaken web server takes a third of a second to start listening where the
+unshaken one takes 30 ms: generic functions are delivered undispatched and
+dispatch again as they are first called. LispWorks' takes 0.16 s. Serving
+300 searches takes SBCL 0.23 to 0.30 s and LispWorks 0.51 s.
 
 ## Use
 
@@ -146,34 +82,94 @@ why it does not show there. Open has what each further cut would be worth.
 
 (polaroid:deliver "my-program"
                   (lambda () (my-program:main))
-                  :keep-externals '("COMMON-LISP")
+                  :level 3
                   :verbose t)
 ```
 
 Run it from a script, with no other threads. It does not return.
 
+### Levels
+
+`:level` says how much to remove. Each level removes what the one before did
+and something more, and asks more of the program.
+
+| level | removes | the program must not |
+| --- | --- | --- |
+| 0 | nothing; the image is saved as it is | |
+| 1 | what nothing refers to; docstrings; where definitions came from | find things by name without saying so (see Keeping) |
+| 2 | function names in backtraces; encodings other than UTF-8, Latin-1 and ASCII; the names of characters | read or write other encodings; call `char-name` on anything past Latin-1 |
+| 3 | the compiler | call `compile-file`; expect `compile` to compile (it interprets) |
+| 4 | the evaluator, with every macro; the debugger; what CLOS knows of structures' slots | call `eval` or `load`; use `slot-value` on a structure; expect a debugger (an unhandled error prints and exits) |
+| 5 | CLOS | define classes with `defclass` |
+
+The default is 1. Which level a program can stand depends on what it does at
+run time, and polaroid can see part of that. From level 3 up, once the image
+is shaken down to what is alive, it looks at what is left of the program:
+
+- code of the program's that calls `compile` or `compile-file` keeps the
+  compiler;
+- code that calls `eval`, `load` or `macroexpand`, or a program with classes
+  or generic functions of its own, keeps the evaluator (CLOS expands macros
+  to combine methods it has not met before);
+- a class defined with `defclass`, or a generic function that dispatches on
+  more than its first argument, keeps CLOS.
+
+Each time it prints what it kept and why:
+
+```
+; polaroid: kept the compiler: MAKE::COMPILE-FUNCTION calls COMPILE-FILE and INTL::PARSE-EXPR calls COMPILE, and 10 more
+```
+
+So `:level 5` is safe to ask for: it means "as much as this program is seen
+to allow". What polaroid sees is not proof. A library may call `compile` on
+a path the program never takes, and then the compiler is kept for nothing;
+a program may find `eval` by name at run time, which nothing sees. So every
+level's doing is also an option, and an option given outright is obeyed,
+with a line to say what was seen:
+
+```
+; polaroid: delivering without the compiler as asked, though IT.BESE.ARNESI::K-FOR-FREE-SETQ calls COMPILE
+```
+
+The exception is `:clos nil` for a program with classes, which is refused.
+
+| option | default | |
+| --- | --- | --- |
+| `:shake` | level ≥ 1 | `nil` to save the image as it is |
+| `:debug-info` | `:strings`; `:none` from level 2 | `:keep`, `:strings` (function names only) or `:none` |
+| `:external-formats` | `:all`; `'()` from level 2 | the encodings to keep besides UTF-8, Latin-1 and ASCII |
+| `:character-names` | true below level 2 | `nil`: `char-name` and `name-char` know only the characters below U+A0 by name |
+| `:compiler` | true below level 3 | `nil` to deliver without the compiler |
+| `:eval` | true below level 4 | `nil` to deliver without `eval`, `load` and every macro; needs `:compiler nil` |
+| `:debugger` | true below level 4 | `nil`: an unhandled error prints itself and exits with status 1 |
+| `:structure-info` | true below level 4 | `nil`: CLOS forgets the slots of structures, and accessors nothing calls can go |
+| `:clos` | true below level 5 | `nil` to deliver without CLOS; needs `:compiler nil` |
+
+When a removed thing is used after all, the error says which option would
+have kept it: `EVAL is not in this program: it was delivered with :EVAL NIL.`
+
+### Keeping
+
 Shaking keeps what the top-level function can reach and what you tell it to
 keep. Tell it about anything the program finds by name at run time: symbols
 it reads, `intern`s or looks up with `find-symbol`, and functions called from
-code compiled or loaded at run time.
+code evaluated or loaded at run time.
 
 | option | |
 | --- | --- |
 | `:keep-packages` | packages to keep whole |
 | `:keep-externals` | packages whose exported symbols to keep (default `COMMON-LISP`) |
 | `:keep-symbols` | further symbols |
-| `:debug-info` | `:keep`; `:strings` (default) reduces it to function names; `:none` drops those too |
 | `:documentation`, `:source-locations` | true to keep docstrings, and the record of where definitions came from |
-| `:external-formats` | `:all` (default), or the encodings to keep besides UTF-8, Latin-1 and ASCII |
-| `:character-names` | `nil` to have `char-name` and `name-char` know only the characters below U+A0 by name |
 | `:base-strings` | packages whose global variables hold read-only text, to store a byte per character |
 | `:undefine` | functions to remove outright |
-| `:compiler` | `nil` to deliver without the compiler; see below |
-| `:eval` | `nil`, with `:compiler nil`, to deliver without `eval`, `load` of source and every macro |
-| `:debugger` | `nil` to have an unhandled error print itself and exit with status 1 |
 | `:require` | true to leave ASDF hooked into `require` |
 | `:census` | print what the shaken image is made of |
 | `:explain` | see below |
+
+A program that reads nothing at run time can pass `:keep-externals '()`; one
+that evaluates what its user types needs `COMMON-LISP` and whatever else the
+user may name.
 
 `examples/hello.lisp` delivers a program that prints a line, and
 `examples/hello.lw.lisp` does the same with LispWorks; `examples/coreutils`
@@ -256,6 +252,47 @@ methods in a way it has no code for, it writes the code as a form and
 expands the macros in it before looking for a generator, and there are no
 macros. The core utilities are delivered this way; the web application
 cannot be, and fails as it starts.
+
+## Without CLOS
+
+A program that defines no classes still runs on CLOS, because SBCL does:
+printing any object calls the generic function `print-object`, closing a
+stream calls the generic function `close`. Behind every generic function
+stands a megabyte of code that works out which methods apply to which
+classes and generates the code to call them, and as much again in classes,
+slot definitions and caches for it to work on.
+
+Once a program is delivered and can define nothing, all of that has one
+answer per class, and the answer can be worked out beforehand. So each
+generic function still alive is frozen (`frozen.lisp`): for every class in
+the image CLOS is asked, while it is there to ask, what a call on an
+instance would run, and the answers go in a table by class. An ordinary
+function that looks up its first argument's class takes the generic
+function's place. 172 methods on `print-object` go on printing structures,
+conditions, hash tables and pathnames as before.
+
+Then CLOS goes, and what tied the rest of the image to it. These were found
+one at a time, by asking the census what still referred to CLOS's objects
+(`POLAROID_HOLDERS_OF=CLOS`):
+
+- each structure type's layout carries a table of the functions that read
+  and write its slots, for `slot-value`, which is also what kept every
+  accessor of every structure whether anything called it or not;
+- a method that calls `call-next-method` has, among its code's constants, a
+  list holding the method itself, for the error message;
+- a call to `make-instance` of a class named in the source has a compiled
+  constructor among its constants;
+- the layouts of CLOS's own classes list their slot definitions;
+- CLOS's own variables hold the classes it knows by heart.
+
+This serves a generic function that dispatches on its first argument alone,
+as all of SBCL's own that matter do. A program with classes of its own needs
+CLOS to make their instances and read their slots, and is refused.
+
+`:structure-info nil` is the part of this a program with classes can have:
+CLOS forgets the slots of structure classes, the tables go, and with them
+the accessors nothing calls. `slot-value` and `with-slots` then fail on a
+structure; accessors, printing and dispatch do not change.
 
 ## Why is this still here?
 
@@ -388,14 +425,20 @@ the code deals with it:
   tables the cut does not reach, and structure definitions held through
   SBCL's table of type-error messages. `POLAROID_COMPILER_REMAINS=1` at
   delivery lists it by file.
-- The floor. A program that does nothing is 13.1 MB at best where
-  LispWorks makes it 8.7. What each further cut would free from that image,
-  by `POLAROID_WHAT_IF`: every function of CLOS 1.0 MB, and its classes and
-  slot definitions about as much again; what is left of the compiler's
-  files 0.9 MB; the debugger's stack walker 0.45 MB; the fasl loader,
-  `loop` and `format`'s machinery 0.5 MB; the pretty printer 0.26 MB;
-  foreign types 0.2 MB. CLOS is the hard one: printing any object calls
-  `print-object`, so taking CLOS out means printing without it.
+- Instances without CLOS. `:clos nil` refuses a program with classes of
+  its own. Their instances could be served the way generic functions are:
+  constructors are already compiled, a method reads its slots by position,
+  and `slot-value` needs only the table the layout has. What is missing is
+  `make-instance` for a class chosen at run time and the default methods of
+  the initialization protocol, which are CLOS's own code. That is the 4 MB
+  between the web application and parity.
+- What is left at level 5, in an 8 MB image: the type system, streams,
+  `format`, the reader (0.1 MB of it, held by `name-char`), tracing (0.14
+  MB), foreign types (0.1 MB), and symbol names, which LispWorks replaces
+  by one shared name at its level 5 (about 0.4 MB).
+- The pretty printer (0.26 MB) is still there at every level. Taking it out
+  means stand-ins for the half-dozen functions `pprint-logical-block`
+  expands into.
 - A symbol that is alive keeps the function it names, and a symbol is alive
   if anything mentions it: a structure's description names its accessors, a
   table names a handler. Keeping a function only while something calls it
@@ -409,16 +452,21 @@ the code deals with it:
 
 ## Other SBCL versions
 
-`make check` and `make check-no-compiler` with `SBCL=` set to another SBCL:
+The core utilities at level 5 (`make coreutils` with `SBCL=` set), each
+build passing its 101 cases:
 
-| SBCL | shaken | suite | no compiler | suite |
-| --- | --- | --- | --- | --- |
-| 2.5.2 | 33.8 MB | 212 of 212 | not possible | |
-| 2.5.10 | 34.3 MB | 212 of 212 | 30.3 MB | 211 of 211 |
-| 2.6.1 | 34.5 MB | 212 of 212 | 30.4 MB | 211 of 211 |
-| 2.6.6 (Homebrew) | 34.8 MB | 212 of 212 | 30.2 MB | 211 of 211 |
-| 2.6.7 (Roswell, from source) | 35.3 MB | 212 of 212 | 30.7 MB | 211 of 211 |
-| 2.7.0 (Roswell, binary) | 37.0 MB | 212 of 212 | 31.9 MB | 211 of 211 |
+| SBCL | size | |
+| --- | --- | --- |
+| 2.5.2 | 18.4 MB | the compiler is kept: its CLOS cannot do without |
+| 2.5.10 | 7.8 MB | |
+| 2.6.1 | 7.8 MB | |
+| 2.6.6 (Homebrew) | 7.6 MB | |
+| 2.6.7 (Roswell, from source) | 8.1 MB | |
+| 2.7.0 (Roswell, binary) | 8.9 MB | |
+
+cleek was delivered and passed its suite on all six before levels and
+`:clos nil` were written (33.8 to 37.0 MB with the compiler, 30.2 to 31.9
+without); it has been run again since only on 2.6.7.
 
 polaroid is written against SBCL's internals, and they move. Going back from
 2.6.7 took these changes:

@@ -16,7 +16,8 @@
 ;;;; Environment:
 ;;;;   OUT                 where to write the executable (required)
 ;;;;   MAXIMA_SHAKE=0      save the image as it is, for a reference
-;;;;   MAXIMA_COMPILER=0   leave the compiler out
+;;;;   MAXIMA_LEVEL=...    the level to deliver at, 1 to 5 (default 5)
+;;;;   MAXIMA_COMPILER=0   leave the compiler out whatever polaroid sees
 ;;;;   MAXIMA_CENSUS=1     print what the shaken image is made of
 
 (defparameter *out*
@@ -46,8 +47,12 @@
   "Symbols of SBCL's that Maxima's Lisp sources name and that are not among
 the exported symbols kept below; found with grep.")
 
-(polaroid:deliver
+(apply
+ #'polaroid:deliver
  *out* #'cl-user::run
+ ;; Maxima compiles, evaluates and has classes, so above level 2 polaroid
+ ;; keeps each of those and says why.  MAXIMA_COMPILER=0 insists.
+ :level (parse-integer (or (sb-ext:posix-getenv "MAXIMA_LEVEL") "5"))
  ;; Maxima reads what the user types into symbols of its own packages and
  ;; calls the functions they name; and it loads Lisp, its share library, at
  ;; run time.  So its packages are kept whole, with all of COMMON-LISP.  The
@@ -69,7 +74,7 @@ the exported symbols kept below; found with grep.")
                      append (loop for name in names
                                   for symbol = (find-symbol name package)
                                   when symbol collect symbol))
- :debug-info :none
- :compiler (not (equal (sb-ext:posix-getenv "MAXIMA_COMPILER") "0"))
  :census (sb-ext:posix-getenv "MAXIMA_CENSUS")
- :verbose t)
+ :verbose t
+ (and (equal (sb-ext:posix-getenv "MAXIMA_COMPILER") "0")
+      '(:compiler nil)))

@@ -213,13 +213,20 @@ function begin."
           do (setf (sb-kernel:%instance-ref info (+ base sb-vm:simple-fun-name-slot)) name))
     info))
 
+(defparameter *raw-slot-internals*
+  (list (find-symbol "*RAW-SLOT-DATA*" "SB-KERNEL")
+        (find-symbol "RAW-SLOT-DATA-ACCESSOR-FUN" "SB-KERNEL"))
+  "The table of the ways a structure stores a slot raw and the function that
+gives each one's getter, by name: found when polaroid is loaded, since a
+shaken image may no longer have the symbols.  (In a variable and not in
+LOAD-TIME-VALUE: SBCL 2.5.2's compiler dies of SYMBOL-VALUE of one.)")
+
 (defun components-known-by-name ()
   "The components of functions SBCL identifies by the name in their debug
 info, which must therefore keep it.  DEFSTRUCT finds the setter for a slot
 stored raw, a double float for one, by looking at what the getter is called;
 anonymous getters left a program unable to define such a structure."
-  (let ((table (internal "*RAW-SLOT-DATA*" "SB-KERNEL"))
-        (accessor (internal "RAW-SLOT-DATA-ACCESSOR-FUN" "SB-KERNEL")))
+  (destructuring-bind (table accessor) *raw-slot-internals*
     (and table accessor (boundp table) (fboundp accessor)
          (map 'list (lambda (data)
                       (sb-kernel:fun-code-header

@@ -320,9 +320,13 @@ SBCL has no such switch.  It is a slot of SB-PCL::*CODEGEN-PARMS* in SBCL
           ((and variable (boundp variable))
            (lambda () (setf (symbol-value variable) nil))))))
 
+(defun can-deliver-without-compiler-p ()
+  "True if this SBCL's CLOS can do without the compiler."
+  (and (closure-dispatch-switch) (internal ".REST." "SB-PCL") t))
+
 (defun check-can-deliver-without-compiler ()
   "Signal an error unless this SBCL's CLOS can do without the compiler."
-  (unless (and (closure-dispatch-switch) (internal ".REST." "SB-PCL"))
+  (unless (can-deliver-without-compiler-p)
     (error "SBCL ~a cannot be delivered without its compiler: its CLOS builds ~
             dispatch functions only by generating and compiling code.  SBCL ~
             2.5.10 and later can."

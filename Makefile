@@ -41,11 +41,11 @@ HELLO = $(SBCL) --non-interactive --load examples/hello.lisp < /dev/null > /dev/
 .PHONY: hello hello-lw
 hello:
 	@mkdir -p $(BUILD)/hello
-	OUT=$(abspath $(BUILD))/hello/hello-reference HELLO_SHAKE=0 $(HELLO)
-	OUT=$(abspath $(BUILD))/hello/hello $(HELLO)
-	OUT=$(abspath $(BUILD))/hello/hello-no-compiler HELLO_COMPILER=0 $(HELLO)
-	OUT=$(abspath $(BUILD))/hello/hello-minimal HELLO_COMPILER=0 HELLO_EVAL=0 HELLO_DEBUGGER=0 HELLO_CLOS=0 $(HELLO)
-	@for f in hello-reference hello hello-no-compiler hello-minimal; do \
+	OUT=$(abspath $(BUILD))/hello/hello-0 HELLO_SHAKE=0 $(HELLO)
+	@for level in 1 2 3 4 5; do \
+	  OUT=$(abspath $(BUILD))/hello/hello-$$level HELLO_LEVEL=$$level $(HELLO) || exit 1; \
+	done
+	@for f in hello-0 hello-1 hello-2 hello-3 hello-4 hello-5; do \
 	  $(BUILD)/hello/$$f | grep -qx 'Hello, world!' || { echo "$$f does not say hello"; exit 1; }; \
 	  ls -l $(BUILD)/hello/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
 	done
@@ -64,10 +64,10 @@ LCU = $(SBCL) --non-interactive --load examples/coreutils/deliver.lisp < /dev/nu
 .PHONY: coreutils coreutils-lw
 coreutils:
 	@mkdir -p $(BUILD)/coreutils
-	OUT=$(abspath $(BUILD))/coreutils/lcu-reference LCU_SHAKE=0 $(LCU)
-	OUT=$(abspath $(BUILD))/coreutils/lcu-compiler LCU_COMPILER=1 $(LCU)
+	OUT=$(abspath $(BUILD))/coreutils/lcu-0 LCU_SHAKE=0 $(LCU)
+	OUT=$(abspath $(BUILD))/coreutils/lcu-2 LCU_LEVEL=2 $(LCU)
 	OUT=$(abspath $(BUILD))/coreutils/lcu $(LCU)
-	@for f in lcu-reference lcu-compiler lcu; do \
+	@for f in lcu-0 lcu-2 lcu; do \
 	  ls -l $(BUILD)/coreutils/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
 	  python3 conformance/coreutils_suite.py $(BUILD)/coreutils/$$f || exit 1; \
 	done
@@ -92,7 +92,7 @@ $(WEB_APP):
 
 web: $(WEB_APP)
 	OUT=$(abspath $(BUILD))/web/web-reference WEB_SHAKE=0 $(WEB)
-	OUT=$(abspath $(BUILD))/web/web $(WEB)
+	OUT=$(abspath $(BUILD))/web/web WEB_LEVEL=2 $(WEB)
 	OUT=$(abspath $(BUILD))/web/web-no-compiler WEB_COMPILER=0 $(WEB)
 	@for f in web web-no-compiler; do \
 	  ls -l $(BUILD)/web/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
@@ -123,7 +123,7 @@ $(MAXIMA):
 
 maxima: $(MAXIMA)
 	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima-reference MAXIMA_SHAKE=0 $(MAXIMA_DELIVER)
-	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima $(MAXIMA_DELIVER)
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima MAXIMA_LEVEL=2 $(MAXIMA_DELIVER)
 	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima-no-compiler MAXIMA_COMPILER=0 $(MAXIMA_DELIVER)
 	@ls -l $(BUILD)/maxima/maxima-reference $(BUILD)/maxima/maxima $(BUILD)/maxima/maxima-no-compiler | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 	python3 conformance/maxima_suite.py $(BUILD)/maxima/maxima --ref $(BUILD)/maxima/maxima-reference --bench --testsuite
