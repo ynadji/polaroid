@@ -6,6 +6,7 @@
 ;;;;   OUT              where to write the executable (required)
 ;;;;   LCU_SHAKE=0      save the image as it is, for a reference
 ;;;;   LCU_LEVEL=...    the level to deliver at, 1 to 5 (default 5)
+;;;;   LCU_COMPRESSION=1  compress the executable
 ;;;;   LCU_CENSUS=1     print what the shaken image is made of
 
 (defparameter *out*
@@ -18,9 +19,13 @@
   (load (compile-file (merge-pathnames "coreutils.lisp" *here*) :output-file compiled))
   (delete-file compiled))
 
+(defparameter *compression*
+  (equal (sb-ext:posix-getenv "LCU_COMPRESSION") "1"))
+
 (when (equal (sb-ext:posix-getenv "LCU_SHAKE") "0")
   (sb-ext:save-lisp-and-die *out* :executable t :toplevel #'coreutils:main
-                                  :save-runtime-options t))
+                                  :save-runtime-options t
+                                  :compression *compression*))
 
 (require :asdf)
 (asdf:load-asd (merge-pathnames "../../polaroid.asd" *here*))
@@ -35,4 +40,5 @@
  ;; found by symbol.
  :keep-externals '()
  :census (sb-ext:posix-getenv "LCU_CENSUS")
+ :compression *compression*
  :verbose t)

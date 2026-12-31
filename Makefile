@@ -76,7 +76,7 @@ coreutils:
 # operation as the system's build operation, and ASDF:MAKE does the rest.
 .PHONY: coreutils-asdf
 coreutils-asdf:
-	$(SBCL) --non-interactive --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
+	$(SBCL) --non-interactive --eval '(require :asdf)' --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
 	@mkdir -p $(BUILD)/coreutils && mv examples/coreutils/lcu $(BUILD)/coreutils/lcu-asdf
 	@ls -l $(BUILD)/coreutils/lcu-asdf | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu-asdf
@@ -86,10 +86,29 @@ coreutils-asdf:
 # :sb-core-compression.
 .PHONY: coreutils-asdf-compressed
 coreutils-asdf-compressed:
-	$(SBCL) --non-interactive --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(defmethod asdf:perform ((o asdf:image-op) (c asdf:system)) (uiop:dump-image (asdf:output-file o c) :executable t :compression t))' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
+	$(SBCL) --non-interactive --eval '(require :asdf)' --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(defmethod asdf:perform ((o asdf:image-op) (c asdf:system)) (uiop:dump-image (asdf:output-file o c) :executable t :compression t))' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
 	@mkdir -p $(BUILD)/coreutils && mv examples/coreutils/lcu $(BUILD)/coreutils/lcu-asdf-compressed
 	@ls -l $(BUILD)/coreutils/lcu-asdf-compressed | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu-asdf-compressed
+
+# What still works after delivery, as a page (conformance/status): the
+# example programs and the test suites of the libraries listed in
+# conformance/status/libraries.txt, each delivered at every level and
+# compared with itself saved as it is.  LIBRARIES names systems to try
+# instead of the list, and INSTALL=1 lets Quicklisp fetch what is missing.
+# The page is $(BUILD)/status/site/index.html; continuous integration makes
+# the same one for Linux and macOS.
+.PHONY: programs libraries status
+programs:
+	python3 conformance/status/programs.py --sbcl "$(SBCL)" --out $(BUILD)/status/programs
+
+libraries:
+	python3 conformance/status/libraries.py --sbcl "$(SBCL)" --out $(BUILD)/status/libraries $(if $(INSTALL),--install) $(LIBRARIES)
+
+status:
+	-$(MAKE) programs
+	$(MAKE) libraries
+	python3 conformance/status/report.py --out $(BUILD)/status/site $(BUILD)/status/programs/results.json $(BUILD)/status/libraries/results.json
 
 coreutils-lw:
 	@mkdir -p $(BUILD)/coreutils

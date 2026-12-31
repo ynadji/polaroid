@@ -7,6 +7,7 @@
 ;;;;   OUT                  where to write the executable (required)
 ;;;;   HELLO_SHAKE=0        save the image as it is, for a reference
 ;;;;   HELLO_LEVEL=...      the level to deliver at, 1 to 5 (default 5)
+;;;;   HELLO_COMPRESSION=1  compress the executable
 ;;;;   HELLO_CENSUS=1       print what the shaken image is made of
 ;;;;   HELLO_EXPLAIN=...    a list for DELIVER's :EXPLAIN, instead of saving
 
@@ -20,9 +21,13 @@
 
 ;;; The reference is SBCL as it comes, with no ASDF and no polaroid in it.
 ;;; Saving does not return, so nothing below is read.
+(defparameter *compression*
+  (equal (sb-ext:posix-getenv "HELLO_COMPRESSION") "1"))
+
 (when (equal (sb-ext:posix-getenv "HELLO_SHAKE") "0")
   (sb-ext:save-lisp-and-die *out* :executable t :toplevel #'main
-                                  :save-runtime-options t))
+                                  :save-runtime-options t
+                                  :compression *compression*))
 
 (require :asdf)
 
@@ -39,4 +44,5 @@
  :census (sb-ext:posix-getenv "HELLO_CENSUS")
  :explain (let ((explain (sb-ext:posix-getenv "HELLO_EXPLAIN")))
             (and explain (read-from-string explain)))
+ :compression *compression*
  :verbose t)

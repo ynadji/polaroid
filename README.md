@@ -5,7 +5,7 @@ what the program can reach, in the manner of LispWorks' `deliver`.
 
 Written against SBCL 2.6.7 on arm64 macOS, and it leans on SBCL's internals.
 It also passes its checks on 2.6.6 and 2.7.0 (see the end); expect to adjust
-it for a release further away.
+it for a release further away. It does not yet run on x86-64; see Status.
 
 ## Where it stands
 
@@ -496,6 +496,10 @@ the code deals with it:
 
 ## Open
 
+- x86-64. SBCL there has no cell between a symbol and its function
+  (`:linkage-space`), and polaroid does not load. The cell is used in some
+  twenty-five places of seven files: the shake, the census, the walk that
+  finds who calls the compiler, and the removal of CLOS.
 - Wiping the stack in the forked child between the fork and the call it was
   forked for makes the child crash on return. It is not done there, and why
   it fails is not understood (`call-in-child` in `process.lisp`).
@@ -535,6 +539,64 @@ the code deals with it:
 - Class finalization and dispatch are worked out ahead only when there is no
   compiler. Tried with one, start-up went from 30 ms to 21 and the image
   grew 2 MB; it is not done.
+
+## Status
+
+What still works once delivered, and how much smaller it is, is on one page.
+Continuous integration makes it for Linux and macOS and puts it on the
+`gh-pages` branch; `make status` makes it for the machine it is run on, in
+`build/status/site/index.html`.
+
+A row is a program or a library:
+
+- hello-world, the core utilities, and `examples/dynamic.lisp`, a program
+  that defines classes, methods and functions as it runs;
+- the test suites of the libraries in `conformance/status/libraries.txt`,
+  fifty of the most used of Quicklisp.
+
+A column is a platform and a level. The first table has the share of a
+suite's tests that pass, marked where that is not what the suite does saved
+without delivery; the second has the size of the executable, as delivered and
+with `:compression t`. Below them is a list of every cell that is marked,
+with what differs.
+
+A library has no entry point, so its suite is given one
+(`conformance/status/library-tests.lisp`): ASDF is asked what
+`asdf:test-system` would do, all of it but the tests is done at build time,
+and the program made performs the tests. The library is not changed. The
+suite is run once beforehand, and what it finds by name then is kept, as a
+program's author would keep it; so are docstrings, which some suites read.
+Nothing else is given but the level.
+
+    make status                          # everything, on this machine
+    make libraries LIBRARIES="netaddr cl-ppcre"
+    make libraries INSTALL=1             # let Quicklisp fetch what is missing
+
+The nightly run tests three SBCLs: the oldest supported, the newest release,
+and `master`, so that what the next release breaks is known before it is out.
+A push tests the newest release alone.
+
+Where it works:
+
+- **macOS, arm64**: what polaroid is written on.
+- **Linux, arm64**: as macOS; images are about a tenth larger.
+- **Linux, x86-64**: not yet; polaroid does not load. SBCL there keeps a
+  symbol's function in the symbol and calls it through a table of its own
+  (`:linkage-space`), where on arm64 a cell stands between the two, and
+  polaroid is written around the cell.
+
+Suites that start threads or watch the clock do not behave the same twice.
+One that differs from itself undelivered is run again, and so is the
+undelivered one, before the difference is believed.
+
+What the page found in its first day, all of it since fixed, came of one
+cause: stripping debug information changes what a function answers when
+asked its name, and more code asks than the debugger. CLOS took the name
+for a list, so a stripped image could not define a class with accessors, or
+run a `defmethod` compiled into a function (iterate's suite). named-readtables
+tells the reader's own dispatching function from a user's by its name.
+And a function's docstring lives in its debug information, where
+`:documentation t` did not reach (CFFI's suite).
 
 ## Other SBCL versions
 
