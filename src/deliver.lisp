@@ -68,8 +68,9 @@ Run the delivered program with POLAROID_REPORT_INTERPRETED set to see it.
 
 With EVAL NIL, which needs COMPILER NIL, there is no evaluator either: EVAL,
 COMPILE and LOAD of source signal an error, and every macro definition is
-gone.  For a program that evaluates nothing at run time and defines no
-classes, methods or generic functions then.
+gone.  For a program that evaluates nothing at run time and uses CLOS
+lightly: generic functions called on combinations of classes not worked out
+at delivery fail, since CLOS expands macros to work one out.
 
 With DEBUGGER NIL an error that nothing handles is reported on
 *ERROR-OUTPUT* and the program exits with status 1; BREAK prints its message
@@ -164,6 +165,9 @@ With CENSUS, print what the image is made of once it has been shaken."
                   (multiple-value-bind (cases constructors) (precompute-dispatch)
                     (note "worked out dispatch for ~d cases and ~d constructors"
                           cases constructors))
+                  (when (sb-ext:posix-getenv "POLAROID_PROBE")
+                    (call-named (sb-ext:posix-getenv "POLAROID_PROBE")
+                                "once dispatch is worked out"))
                   (note "replaced the compiler by the interpreter and undefined ~d of its functions"
                         (remove-compiler kept))
                   (strip)))
@@ -216,3 +220,13 @@ Each names something the delivered image will carry."
         (push (symbol-name symbol) names)))
     (format stream "~&; polaroid: ~d of its own symbols are left:~%;   ~{~a~^ ~}~%"
             (length names) (sort names #'string<))))
+
+(defun probe-constructors (label)
+  "Print how many of CLOS's constructors are in each state."
+  (let ((states '()))
+    (maphash (lambda (name ctor)
+               (declare (ignore name))
+               (incf (getf states (sb-pcl::ctor-state ctor) 0)))
+             sb-pcl::*all-ctors*)
+    (format t "~&; polaroid: constructors ~a: ~{~(~a~) ~d~^, ~}~%" label states)
+    (finish-output)))

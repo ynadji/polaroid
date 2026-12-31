@@ -78,6 +78,32 @@ coreutils-lw:
 	@ls -l $(BUILD)/coreutils/lcu.lw $(BUILD)/coreutils/lcu.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
 	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu.lw
 
+# A small web application: Hunchentoot, easy-routes, Djula and log4cl
+# (github.com/vindarel/lisp-web-template-productlist), fetched into the
+# build directory, delivered and asked for its pages.  web-lw is the same
+# from LispWorks at level 5, compared with SBCL's unshaken build.
+WEB_APP ?= $(abspath $(BUILD))/web/app
+WEB = WEB_APP=$(WEB_APP) $(SBCL) --non-interactive --load examples/web/deliver.lisp < /dev/null > /dev/null
+
+.PHONY: web web-lw
+$(WEB_APP):
+	@mkdir -p $(BUILD)/web
+	git clone -q --depth 1 https://github.com/vindarel/lisp-web-template-productlist.git $(WEB_APP)
+
+web: $(WEB_APP)
+	OUT=$(abspath $(BUILD))/web/web-reference WEB_SHAKE=0 $(WEB)
+	OUT=$(abspath $(BUILD))/web/web $(WEB)
+	OUT=$(abspath $(BUILD))/web/web-no-compiler WEB_COMPILER=0 $(WEB)
+	@for f in web web-no-compiler; do \
+	  ls -l $(BUILD)/web/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
+	  python3 conformance/web_suite.py $(BUILD)/web/$$f --ref $(BUILD)/web/web-reference --bench || exit 1; \
+	done
+
+web-lw: $(WEB_APP)
+	WEB_APP=$(WEB_APP) OUT=$(abspath $(BUILD))/web/web.lw lw-console -build examples/web/deliver.lw.lisp > /dev/null
+	@ls -l $(BUILD)/web/web.lw $(BUILD)/web/web.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
+	python3 conformance/web_suite.py $(BUILD)/web/web.lw --ref $(BUILD)/web/web-reference --bench
+
 sizes:
 	@ls -l $(BUILD)/cleek $(BUILD)/cleek-reference | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 

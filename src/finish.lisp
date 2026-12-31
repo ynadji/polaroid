@@ -43,11 +43,16 @@ return."
                          (and (sb-ext:posix-getenv "POLAROID_LEFT")
                               (list (named-function "REPORT-POLAROID-LEFT")))))
         (census (and (getf options :census)
-                     (named-function "CONTINUE-TO-CENSUS"))))
+                     (named-function "CONTINUE-TO-CENSUS")))
+        ;; POLAROID_PROBE names a function of polaroid's to call, with a
+        ;; label, at each step below: for finding out which step did it.
+        (probe (let ((name (sb-ext:posix-getenv "POLAROID_PROBE")))
+                 (and name (named-function name)))))
     ;; POLAROID_KEEP_STAGE leaves the image before this one behind, to run
     ;; under a native debugger when shaking itself goes wrong.
     (unless (sb-ext:posix-getenv "POLAROID_KEEP_STAGE")
       (delete-file stage))
+    (when probe (funcall probe "at the start of the last stage"))
     (when (getf options :shake)
       (unless (call-named "CALL-REPORTING-ERRORS"
                           (lambda ()
@@ -65,8 +70,10 @@ return."
         (let ((macros (funcall remove-evaluator)))
           (when verbose
             (format t "~&; polaroid: removed the evaluator and ~d macros~%" macros)))))
+    (when probe (funcall probe "after the last shake"))
     (when (getf options :shake)
       (last-rounds kept verbose))
+    (when probe (funcall probe "after the last rounds"))
     (dolist (report reports)
       (funcall report))
     (finish-output *standard-output*)

@@ -91,6 +91,78 @@ transform calls to it, which machine instructions implement it, its type.")
 benefit and to no effect without one.  Each is replaced by a function that
 does nothing; left alone, each is a thread the whole compiler hangs by.")
 
+;;; MAKE-INSTANCE of a class named in the source gets a constructor made for
+;;; it, and those are all made ahead (PRECOMPUTE-DISPATCH).  MAKE-INSTANCE of
+;;; a class in a variable gets one too, the first time each class comes by,
+;;; which is after delivery: a web server instantiates whatever request class
+;;; it was configured with.  SBCL writes such a constructor as a lambda
+;;; expression and compiles it.  Interpreted instead, it would be interpreted
+;;; at every call; so from delivery on a constructor is a closure that does
+;;; what the lambda expression of SBCL's own fallback says, which is to call
+;;; the generic function.
+
+(defun remember-constructor (ctor class)
+  "Note CTOR among CLASS's constructors, as SBCL does, so that a change to
+the class resets it."
+  (unless (find ctor (sb-pcl::plist-value class 'sb-pcl::ctors)
+                :key #'sb-ext:weak-pointer-value)
+    (push (sb-ext:make-weak-pointer ctor)
+          (sb-pcl::plist-value class 'sb-pcl::ctors))))
+
+(defun constructor-class (ctor)
+  "The finalized class CTOR constructs, with a valid layout."
+  (let* ((class-or-name (sb-pcl::ctor-class-or-name ctor))
+         (class (sb-pcl::ensure-class-finalized
+                 (if (symbolp class-or-name)
+                     (find-class class-or-name)
+                     class-or-name))))
+    (when (eq (sb-kernel:layout-invalid (sb-pcl::class-wrapper class)) t)
+      (sb-pcl::%force-cache-flushes class))
+    class))
+
+(defun make-instance-closure (class initargs)
+  "A function that makes an instance of CLASS.  INITARGS is a constructor's
+list of them: each key followed by a form, which is either constant or
+stands for the next argument the function is called with."
+  (let ((keys '()) (values '()))
+    (loop for (key form) on initargs by #'cddr
+          do (push key keys)
+             (push (if (constantp form)
+                       (list (sb-int:constant-form-value form))
+                       nil)
+                   values))
+    (setf keys (nreverse keys)
+          values (nreverse values))
+    (lambda (&rest arguments)
+      (declare (notinline make-instance))
+      (apply #'make-instance class
+             (loop for key in keys
+                   for value in values
+                   collect key
+                   collect (if value (car value) (pop arguments)))))))
+
+(defun install-closure-constructor (ctor)
+  "SB-PCL::INSTALL-OPTIMIZED-CONSTRUCTOR for an image with no compiler."
+  (sb-pcl::with-world-lock ()
+    (let ((class (constructor-class ctor)))
+      (setf (sb-pcl::ctor-class ctor) class)
+      (remember-constructor ctor class)
+      (setf (sb-kernel:%funcallable-instance-fun ctor)
+            (make-instance-closure class (sb-pcl::ctor-initargs ctor))
+            (sb-pcl::ctor-state ctor) 'sb-pcl::fallback))))
+
+(defun install-closure-allocator (ctor)
+  "SB-PCL::INSTALL-OPTIMIZED-ALLOCATOR for an image with no compiler."
+  (sb-pcl::with-world-lock ()
+    (let ((class (constructor-class ctor)))
+      (setf (sb-pcl::ctor-class ctor) class)
+      (remember-constructor ctor class)
+      (setf (sb-kernel:%funcallable-instance-fun ctor)
+            (lambda ()
+              (declare (notinline allocate-instance))
+              (allocate-instance class))
+            (sb-pcl::ctor-state ctor) 'sb-pcl::fallback))))
+
 (defparameter *compiler-tables*
   '(("SB-C" "*BACKEND-TEMPLATE-NAMES*")
     ("SB-ASSEM" "*INST-ENCODER*"))
@@ -127,6 +199,12 @@ functions undefined.  NOTE-CODE-ORIGINS must have been called."
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when (and found (fboundp symbol))
                  (setf (fdefinition symbol) #'do-nothing))))
+    ;; Constructors still to be made are made of closures.
+    (setf (fdefinition 'sb-pcl::install-optimized-constructor)
+          #'install-closure-constructor)
+    (let ((allocator (internal "INSTALL-OPTIMIZED-ALLOCATOR" "SB-PCL")))
+      (when (and allocator (fboundp allocator))
+        (setf (fdefinition allocator) #'install-closure-allocator)))
     (loop for (package name) in *compiler-tables*
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when (and found (boundp symbol) (hash-table-p (symbol-value symbol)))

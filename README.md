@@ -62,7 +62,7 @@ prints a line and exits (`make hello`, `make hello-lw`):
 | LispWorks level 0 | 41.8 MB |
 
 And between the two, eighteen of the Unix core utilities as one program
-(`examples/coreutils`, 500 lines of plain Common Lisp; `make coreutils`,
+(`examples/coreutils`, 600 lines of plain Common Lisp; `make coreutils`,
 `make coreutils-lw`), each build checked against the system's own tools in
 101 cases:
 
@@ -77,6 +77,31 @@ And between the two, eighteen of the Unix core utilities as one program
 Both start in 5 ms. On an 18 MB file SBCL's `cat` and `wc` take 0.05 and
 0.06 s to LispWorks' 0.12 and 0.17; `sort`, `grep` and `cut` are within a
 quarter of each other.
+
+A web application, with threads, sockets and a foreign library: vindarel's
+[lisp-web-template-productlist](https://github.com/vindarel/lisp-web-template-productlist),
+which is Hunchentoot, easy-routes, Djula templates and log4cl around a list
+of products and a search form (`make web`, `make web-lw`). Each build is
+started, asked for seven pages and compared with what the unshaken one
+answers:
+
+| build | size | pages | listening after | 300 searches | resident |
+| --- | --- | --- | --- | --- | --- |
+| SBCL, as `save-lisp-and-die` leaves it | 81.9 MB | | 0.03 s | 0.24 s | 144 MB |
+| SBCL, shaken | 34.5 MB | 8 of 8 | 0.36 s | 0.23 s | 98 MB |
+| SBCL, shaken, no compiler | 28.1 MB | 8 of 8 | 0.30 s | 0.30 s | 91 MB |
+| LispWorks level 5 (binary + heap) | 17.3 MB | 8 of 8 | 0.16 s | 0.51 s | 26 MB |
+| LispWorks level 0 | 83.2 MB | 8 of 8 | 0.17 s | 0.53 s | 55 MB |
+
+This is where the two are furthest apart. Part is not the shaker's doing:
+on SBCL Hunchentoot loads cl+ssl, and with it CFFI and Babel, whose tables
+for two Japanese encodings alone are 1.7 MB, where on LispWorks it uses the
+sockets and SSL built in. Part is: 3 MB of cl-unicode's tables stay because
+a search is a regular expression and a regular expression can name a Unicode
+property, and SBCL's own runtime is the 13 MB it was for the small programs.
+The shaken images take a third of a second to start listening where the
+unshaken one takes 30 ms: generic functions are delivered undispatched, and
+dispatch again as they are first called.
 
 On the small programs SBCL is half as large again as LispWorks. What is left is SBCL's
 runtime, which hangs together: of the 13.7 MB of objects in the
@@ -125,7 +150,9 @@ code compiled or loaded at run time.
 
 `examples/hello.lisp` delivers a program that prints a line, and
 `examples/hello.lw.lisp` does the same with LispWorks; `examples/coreutils`
-has a larger one with a suite of its own, `conformance/coreutils_suite.py`.
+has a larger one with a suite of its own, `conformance/coreutils_suite.py`,
+and `examples/web` delivers a web application fetched from GitHub, checked
+by `conformance/web_suite.py`.
 `examples/cleek.lisp` is the cleek build. `make check` builds it shaken and
 unshaken and compares the two (`make check-no-compiler` does the same for
 the compiler-free branch) with `conformance/cleek_suite.py`, which drives
@@ -157,6 +184,14 @@ replaced. Set `POLAROID_REPORT_INTERPRETED` when running the delivered
 program to see each thing it had to interpret; cleek's ordinary runs
 interpret nothing.
 
+**Constructors yet to come are closures.** `make-instance` of a class named
+in the source gets a constructor compiled for it, and those are all made at
+delivery. `make-instance` of a class held in a variable gets one the first
+time each class comes by, which is after delivery: a web server
+instantiates whatever request class it was configured with. Interpreted,
+such a constructor would be interpreted at every call, so from delivery on
+one is a closure that calls the generic function.
+
 **Its tables are emptied.** How to emit each operation and each machine
 instruction is looked up in two hash tables, which functions that stay
 behind refer to: 1.8 MB of code generators. And saving an image compiles a
@@ -187,9 +222,12 @@ run time.
 defines no classes or methods once it is running: `eval`, `compile` and
 `load` of source signal an error that names the option, the interpreter is
 undefined, and every macro goes, there being nothing left to expand one for.
-Dispatch worked out at delivery still serves the classes and generic
-functions the program was delivered with; what CLOS would have to generate
-beyond that, it cannot.
+Dispatch worked out at delivery still serves a few classes and generic
+functions used in the ordinary way. Beyond that CLOS is stuck: to combine
+methods in a way it has no code for, it writes the code as a form and
+expands the macros in it before looking for a generator, and there are no
+macros. The core utilities are delivered this way; the web application
+cannot be, and fails as it starts.
 
 ## Why is this still here?
 

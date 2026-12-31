@@ -391,11 +391,12 @@ numbers nodes: how much, and whose code."
           (setf (sbit blocked node) 1))))))
 
 (defun print-held-tree (graph idom number held stream
-                        &key (least 60000) (depth 7))
+                        &key (least 60000) (depth 5))
   "Print the dominator tree, as far as it holds LEAST bytes or more: each
 line an object, how much it alone holds, and indented under it the objects
 held only through it.  A chain in which each object holds little besides the
-next is printed as one line."
+next is printed as one line.  Lists and plain vectors are looked through,
+not shown: what hangs from one is shown where the list would have been."
   (let* ((count (graph-count graph))
          (objects (graph-objects graph))
          (children (make-hash-table)))
@@ -405,36 +406,39 @@ next is printed as one line."
         (push node (gethash (aref idom node) children))))
     (labels ((indent (level)
                (make-string (* 2 level) :initial-element #\Space))
-             (largest-first (nodes)
-               (sort (copy-list nodes) #'> :key (lambda (node) (svref held node))))
+             (plain-p (node)
+               (let ((object (svref objects node)))
+                 (or (consp object) (simple-vector-p object))))
+             (shown-under (node)
+               ;; The children of NODE worth a line, largest first, with
+               ;; those of any list or vector among them in its place.
+               (let ((shown '()))
+                 (labels ((walk (node)
+                            (dolist (child (gethash node children))
+                              (if (plain-p child)
+                                  (walk child)
+                                  (push child shown)))))
+                   (walk node))
+                 (sort shown #'> :key (lambda (node) (svref held node)))))
              (show (node level)
                ;; Follow the chain down while one child holds nearly all.
                (let ((chain (list node)))
                  (loop
-                   (let* ((under (largest-first (gethash (car chain) children)))
-                          (first (first under)))
+                   (let ((first (first (shown-under (car chain)))))
                      (if (and first
                               (>= (svref held first) (* 0.9 (svref held (car chain)))))
                          (push first chain)
                          (return))))
                  (format stream "~&~7,2f ~a~a~%" (/ (svref held node) 1e6) (indent level)
                          (describe-held (svref objects node)))
-                 ;; A list is a chain of conses; say so once.
-                 (loop with conses = 0
-                       for (link . more) on (rest (reverse chain))
-                       do (if (consp (svref objects link))
-                              (incf conses)
-                              (format stream "        ~a  > ~a~%" (indent level)
-                                      (describe-held (svref objects link))))
-                          (when (and (plusp conses)
-                                     (or (null more) (not (consp (svref objects (car more))))))
-                            (format stream "        ~a  > ~d cons~:p~%" (indent level) conses)
-                            (setf conses 0)))
+                 (dolist (link (rest (reverse chain)))
+                   (format stream "        ~a  > ~a~%" (indent level)
+                           (describe-held (svref objects link))))
                  (when (< level depth)
-                   (dolist (child (largest-first (gethash (car chain) children)))
+                   (dolist (child (shown-under (car chain)))
                      (show child (1+ level)))))))
       (format stream "~&~%held MB  what, with what it alone holds under it~%")
-      (dolist (node (largest-first (gethash count children)))
+      (dolist (node (shown-under count))
         (show node 0)))))
 
 (defun retained (roots &key (stream *standard-output*))

@@ -65,10 +65,15 @@ condition on *ERROR-OUTPUT*, then exit with status 1."
 ;;;; Without an evaluator there is no EVAL, no COMPILE, no LOAD of source,
 ;;;; and so nothing left to expand a macro for: every macro goes too, with
 ;;;; the tables that say how to expand SETF places and FORMAT directives.
-;;;; What CLOS would generate at run time it then cannot; with a compiler it
-;;;; compiles that, without one it interprets it, and without either the
-;;;; call signals an error.  The dispatch worked out ahead at delivery covers
-;;;; the classes and generic functions the program was delivered with.
+;;;;
+;;;; That limits CLOS.  Meeting a combination of methods it has no code for,
+;;;; CLOS writes the code as a form, expands the macros in it, and looks for
+;;;; a generator for the result; with a compiler it compiles what it does
+;;;; not find, without one it interprets it.  Without macros it cannot get
+;;;; as far as looking, and fails with "illegal function call in method
+;;;; body".  What was worked out at delivery still works: a few classes and
+;;;; generic functions used in the ordinary way.  A program that leans on
+;;;; CLOS, a web server on Hunchentoot for one, does not start.
 
 (defparameter *evaluator-entries*
   '(("COMMON-LISP" "EVAL")
