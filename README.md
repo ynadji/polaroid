@@ -61,7 +61,24 @@ prints a line and exits (`make hello`, `make hello-lw`):
 | LispWorks level 5 (binary + heap) | 8.7 MB |
 | LispWorks level 0 | 41.8 MB |
 
-Here SBCL is half as large again as LispWorks. What is left is SBCL's
+And between the two, eighteen of the Unix core utilities as one program
+(`examples/coreutils`, 500 lines of plain Common Lisp; `make coreutils`,
+`make coreutils-lw`), each build checked against the system's own tools in
+101 cases:
+
+| build | size | suite |
+| --- | --- | --- |
+| SBCL, as `save-lisp-and-die` leaves it | 36.6 MB | 101 of 101 |
+| SBCL, shaken | 21.2 MB | 101 of 101 |
+| SBCL, shaken, no compiler, evaluator or debugger | 13.1 MB | 101 of 101 |
+| LispWorks level 5 (binary + heap) | 9.4 MB | 101 of 101 |
+| LispWorks level 0 | 42.0 MB | 101 of 101 |
+
+Both start in 5 ms. On an 18 MB file SBCL's `cat` and `wc` take 0.05 and
+0.06 s to LispWorks' 0.12 and 0.17; `sort`, `grep` and `cut` are within a
+quarter of each other.
+
+On the small programs SBCL is half as large again as LispWorks. What is left is SBCL's
 runtime, which hangs together: of the 13.7 MB of objects in the
 compiler-free image, 12.3 MB are reachable from what the runtime calls even
 if no function were kept for being named. An error formats a message, the
@@ -107,7 +124,8 @@ code compiled or loaded at run time.
 | `:explain` | see below |
 
 `examples/hello.lisp` delivers a program that prints a line, and
-`examples/hello.lw.lisp` does the same with LispWorks.
+`examples/hello.lw.lisp` does the same with LispWorks; `examples/coreutils`
+has a larger one with a suite of its own, `conformance/coreutils_suite.py`.
 `examples/cleek.lisp` is the cleek build. `make check` builds it shaken and
 unshaken and compares the two (`make check-no-compiler` does the same for
 the compiler-free branch) with `conformance/cleek_suite.py`, which drives

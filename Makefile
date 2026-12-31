@@ -56,6 +56,28 @@ hello-lw:
 	@$(BUILD)/hello/hello.lw | grep -qx 'Hello, world!'
 	@ls -l $(BUILD)/hello/hello.lw $(BUILD)/hello/hello.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
 
+# Eighteen of the Unix core utilities in one program (examples/coreutils),
+# delivered three ways and each checked against the system's own tools.
+# coreutils-lw is the same from LispWorks at level 5.
+LCU = $(SBCL) --non-interactive --load examples/coreutils/deliver.lisp < /dev/null > /dev/null
+
+.PHONY: coreutils coreutils-lw
+coreutils:
+	@mkdir -p $(BUILD)/coreutils
+	OUT=$(abspath $(BUILD))/coreutils/lcu-reference LCU_SHAKE=0 $(LCU)
+	OUT=$(abspath $(BUILD))/coreutils/lcu-compiler LCU_COMPILER=1 $(LCU)
+	OUT=$(abspath $(BUILD))/coreutils/lcu $(LCU)
+	@for f in lcu-reference lcu-compiler lcu; do \
+	  ls -l $(BUILD)/coreutils/$$f | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'; \
+	  python3 conformance/coreutils_suite.py $(BUILD)/coreutils/$$f || exit 1; \
+	done
+
+coreutils-lw:
+	@mkdir -p $(BUILD)/coreutils
+	OUT=$(abspath $(BUILD))/coreutils/lcu.lw lw-console -build examples/coreutils/deliver.lw.lisp > /dev/null
+	@ls -l $(BUILD)/coreutils/lcu.lw $(BUILD)/coreutils/lcu.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
+	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu.lw
+
 sizes:
 	@ls -l $(BUILD)/cleek $(BUILD)/cleek-reference | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 
