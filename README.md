@@ -496,6 +496,10 @@ the code deals with it:
 
 ## Open
 
+- SBCL 2.5.10 at level 4. hello-world delivered there does not start when
+  it has no terminal to open: eleven nested errors before the first line of
+  the program. Levels 3 and 5 are well, and so is 2.7.0 at every level. The
+  first run of the full matrix found it; the cause is not known.
 - x86-64. SBCL there has no cell between a symbol and its function
   (`:linkage-space`), and polaroid does not load. The cell is used in some
   twenty-five places of seven files: the shake, the census, the walk that
