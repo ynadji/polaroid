@@ -313,6 +313,27 @@ def page(platforms, run_url, have_logs):
     if not look:
         add('<p class="lede">Nothing: every suite that could be delivered behaves as it '
             'does undelivered.</p>')
+    # What fails the same way in many cells is said once.
+    together = {}
+    for item in look:
+        kind, name, platform, level, entry, run, sentence = item
+        if run.get("status") != "ok":
+            together.setdefault((platform["slug"], sentence), []).append(item)
+    for (_, sentence), items in sorted(together.items()):
+        if len(items) < 4:
+            continue
+        look = [item for item in look if item not in items]
+        described = items[0][2]["platform"]
+        suites = sorted(set(item[1] for item in items))
+        levels_hit = sorted(set(item[3] for item in items))
+        add('<article class="finding bad"><h3>%d suite%s <span class="at">level%s %s, %s %s, '
+            'SBCL %s</span></h3><p>%s</p><p class="sub">%s%s.</p></article>'
+            % (len(suites), "" if len(suites) == 1 else "s",
+               "" if len(levels_hit) == 1 else "s",
+               ", ".join(str(level) for level in levels_hit),
+               escape(described["os"]), escape(described["arch"]), escape(described["sbcl"]),
+               escape(sentence), escape(", ".join(suites[:14])),
+               " and %d more" % (len(suites) - 14) if len(suites) > 14 else ""))
     for kind, name, platform, level, entry, run, sentence in sorted(
             look, key=lambda item: (item[0] != "bad", item[1], item[2]["slug"], item[3])):
         described = platform["platform"]

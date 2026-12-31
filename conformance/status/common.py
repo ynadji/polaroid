@@ -147,16 +147,27 @@ def kept_notes(log):
             for line in log.splitlines() if "polaroid: kept " in line]
 
 
-def why(log, patterns=r"rror|not found|performs nothing|Cannot"):
+def why(log):
     """The line of LOG that best says what went wrong."""
-    lines = [line.strip(" ;") for line in log.splitlines() if line.strip(" ;")]
-    for wanted in (r"performs nothing", r"Component .* not found|not found, required by",
-                   r"Cannot deliver|polaroid", patterns):
+    noise = r"(compiling file|wrote |compilation (finished|aborted|unit)|caught \d+ |in: |\d+: )"
+    lines = [line.strip(" ;") for line in log.splitlines()]
+    lines = [line for line in lines if line and not re.match(noise, line)]
+    for wanted in (r"performs nothing",
+                   r'Symbol "[^"]+" not found in the \S+ package',
+                   r"Component .* not found|not found, required by",
+                   r"Cannot deliver",
+                   r"^Unhandled ",
+                   r"[Ee]rror"):
         for number, line in enumerate(lines):
-            if re.search(wanted, line) and not line.startswith(("0:", "1:", "2:", "debugger invoked")):
-                if re.match(r"(Unhandled|debugger invoked)", line) and number + 1 < len(lines):
-                    return (line + " " + lines[number + 1])[:240]
-                return line[:240]
+            if not re.search(wanted, line):
+                continue
+            if line.startswith("Unhandled"):
+                # The condition's own words follow the line or two that
+                # name its type and the thread.
+                for later in lines[number + 1:number + 5]:
+                    if "thread" not in later.lower() and not later.startswith("{"):
+                        return later[:240]
+            return line[:240]
     return (lines[-1][:240] if lines else "no output")
 
 
