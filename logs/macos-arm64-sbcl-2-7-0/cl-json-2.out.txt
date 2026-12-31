@@ -1,0 +1,174 @@
+
+Running test suite JSON
+ Running test JSON-LITERAL ......
+ Running test JSON-STRING ..
+ Running test JSON-ARRAY ....
+ Running test JSON-OBJECT ...X
+ Running test JSON-OBJECT-WITH-PROTOTYPE ..X
+ Running test JSON-OBJECT-FACTORY ..
+ Running test SET-LIST-DECODER-SEMANTICS .
+ Running test CUSTOM-IDENTIFIER-NAME-TO-KEY ..
+ Running test SAFE-JSON-INTERN ..
+ Running test JSON-OBJECT-CAMEL-CASE .
+ Running test JSON-OBJECT-SIMPLIFIED-CAMEL-CASE .
+ Running test JSON-NUMBER ...............
+ Running test PASS-1 
+ Running test PASS-2 
+ Running test PASS-3 
+ Running test FAIL-FILES ........................
+ Running test DECODER-PERFORMANCE Decoding 1387 varying chars from memory 1000 times.
+Evaluation took:
+  0.057 seconds of real time
+  0.057084 seconds of total run time (0.050238 user, 0.006846 system)
+  100.00% CPU
+  1,388,533 processor cycles
+  43,546,432 bytes consed
+  
+
+ Running test DECODER-PERFORMANCE-WITH-SIMPLIFIED-CAMEL-CASE Decoding 1387 varying chars from memory 1000 times.
+Evaluation took:
+  0.055 seconds of real time
+  0.054371 seconds of total run time (0.049614 user, 0.004757 system)
+  [ Run times consist of 0.001 seconds GC time, and 0.054 seconds non-GC time. ]
+  98.18% CPU
+  1,326,289 processor cycles
+  37,708,736 bytes consed
+  
+
+ Running test NON-STRICT-JSON ..
+ Running test TEST*JSON-SYMBOLS-PACKAGE* .X
+ Running test JSON-LITERALS ..
+ Running test TEST-ENCODE-JSON-NATHAN-HAWKINS .
+ Running test TEST-ENCODE-JSON-ALIST .
+ Running test TEST-ENCODE-JSON-ALIST-TWO .
+ Running test TEST-ENCODE-JSON-ALIST-NESTED .
+ Running test TEST-ENCODE-JSON-ALIST-STRING .
+ Running test TEST-ENCODE-JSON-ALIST-CAMEL-CASE .
+ Running test TEST-ENCODE-JSON-ALIST-EMBEDDED-NIL .
+ Running test TEST-ENCODE-JSON-PLIST ..
+ Running test ENCODE-PASS-2 .
+ Running test ENCODE-PASS-3 .
+ Running test TEST-ENCODE-JSON-CLOS X
+ Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X
+ Running test CONTROLS .
+ Running test SLASH ...
+ Running test QUOTED .
+ Running test ALPHA-1 .
+ Running test ALPHA-2 .
+ Running test DIGIT .
+ Running test SPECIAL .
+ Running test HEX .
+ Running test TRUE .
+ Running test FALSE .
+ Running test NULL .
+ Running test ARRAY ...
+ Running test CHARACTER .
+ Running test HASH-TABLE-SYMBOL .
+ Running test HASH-TABLE-STRING .
+ Running test ENCODER-PERFORMANCE Encoding 652 varying chars  from memory 2000 times.
+Evaluation took:
+  0.025 seconds of real time
+  0.024756 seconds of total run time (0.023555 user, 0.001201 system)
+  100.00% CPU
+  602,671 processor cycles
+  20,165,424 bytes consed
+  
+
+ Running test STREAMING-ENCODER ..
+ Running test EXPLICIT-ENCODER .............
+ Running test EXPLICIT-ENCODER-COMPLEX-OBJECTS ..
+ Running test JSON-BOOL ...
+ Running test JSON-OR-NULL .....
+ Running test SAMPLE-EXPLICT-DECODER-BUILDING-WITH-JSON-BOOL ..
+ Running test TEST-JSON-BIND ...
+ Running test TEST-JSON-BIND-ADVANCED ....
+ Running test JSON-BIND-IN-BIND-BUG .f
+ Running test TEST-JSON-RPC .
+ Running test TEST-JSON-RPC-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-EXPLICIT .
+ Running test TEST-JSON-RPC-EXPLICIT-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-STREAMING .
+ Running test TEST-JSON-RPC-STREAMING-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-BOOLEAN-TRUE .
+ Running test TEST-JSON-RPC-BOOLEAN-TRUE-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-BOOLEAN-FALSE .
+ Running test TEST-JSON-RPC-BOOLEAN-FALSE-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-BOOLEAN-ERROR 
+invoking send-internal-error restart.
+.
+ Running test TEST-JSON-RPC-BOOLEAN-ERROR-JSON-RPC-2.0 
+invoking send-internal-error restart.
+.
+ Running test TEST-JSON-RPC-ARRAY-SIMPLE .
+ Running test TEST-JSON-RPC-ARRAY-SIMPLE-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-ARRAY-ARRAY .
+ Running test TEST-JSON-RPC-ARRAY-ARRAY-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-EMPTY-ARRAY .
+ Running test TEST-JSON-RPC-EMPTY-ARRAY-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-ARRAY-NIL .
+ Running test TEST-JSON-RPC-ARRAY-NIL-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-ARRAY-SCALAR-ERROR .
+ Running test TEST-JSON-RPC-ARRAY-SCALAR-ERROR-JSON-RPC-2.0 .
+ Running test TEST-JSON-RPC-UNKNOWN-FN ...
+ Did 166 checks.
+    Pass: 160 (96%)
+    Skip: 0 ( 0%)
+    Fail: 6 ( 3%)
+
+ Failure Details:
+ --------------------------------
+ JSON-BIND-IN-BIND-BUG in JSON []: 
+      
+RESULT2
+
+ evaluated to 
+
+"(0 ((ID . pingId) (NAME . ping)) NIL
+            (((NAME . tableTennisGroupName) (ID . tableTennisGroupId))))"
+
+ which is not 
+
+STRING=
+
+ to 
+
+"(0 NIL NIL (NIL))"
+
+
+ --------------------------------
+ --------------------------------
+ TEST-ENCODE-JSON-CLOS-MAX-PACKAGE in JSON []: 
+      Unexpected Error: #<SB-INT:SIMPLE-REFERENCE-ERROR "~S called on ~S, which is not yet finalized." {80068BC3C3}>
+SB-MOP:CLASS-SLOTS called on #<FLUID-CLASS JSON:FLUID-OBJECT>, which is not yet finalized.
+See also:
+  AMOP, Generic Function SB-MOP:CLASS-SLOTS.
+ --------------------------------
+ --------------------------------
+ TEST-ENCODE-JSON-CLOS in JSON []: 
+      Unexpected Error: #<SB-INT:SIMPLE-REFERENCE-ERROR "~S called on ~S, which is not yet finalized." {800683B7C3}>
+SB-MOP:CLASS-SLOTS called on #<FLUID-CLASS JSON:FLUID-OBJECT>, which is not yet finalized.
+See also:
+  AMOP, Generic Function SB-MOP:CLASS-SLOTS.
+ --------------------------------
+ --------------------------------
+ TEST*JSON-SYMBOLS-PACKAGE* in JSON []: 
+      Unexpected Error: #<SB-INT:SIMPLE-REFERENCE-ERROR "~S called on ~S, which is not yet finalized." {800681BB03}>
+SB-MOP:CLASS-SLOTS called on #<FLUID-CLASS JSON:FLUID-OBJECT>, which is not yet finalized.
+See also:
+  AMOP, Generic Function SB-MOP:CLASS-SLOTS.
+ --------------------------------
+ --------------------------------
+ JSON-OBJECT-WITH-PROTOTYPE in JSON []: 
+      Unexpected Error: #<SB-INT:SIMPLE-REFERENCE-ERROR "~S called on ~S, which is not yet finalized." {8004DCB2E3}>
+SB-MOP:CLASS-SLOTS called on #<FLUID-CLASS JSON:FLUID-OBJECT>, which is not yet finalized.
+See also:
+  AMOP, Generic Function SB-MOP:CLASS-SLOTS.
+ --------------------------------
+ --------------------------------
+ JSON-OBJECT in JSON []: 
+      Unexpected Error: #<SB-INT:SIMPLE-REFERENCE-ERROR "~S called on ~S, which is not yet finalized." {8004C68F13}>
+SB-MOP:CLASS-SLOTS called on #<FLUID-CLASS JSON:FLUID-OBJECT>, which is not yet finalized.
+See also:
+  AMOP, Generic Function SB-MOP:CLASS-SLOTS.
+ --------------------------------
+

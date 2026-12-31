@@ -1,0 +1,18 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+Doing 11 pending tests of 11 tests total.
+ TRIVIAL-GARBAGE-TESTS::POINTERS.1 TRIVIAL-GARBAGE-TESTS::POINTERS.2
+ TRIVIAL-GARBAGE-TESTS::HASHTABLES.WEAK-KEY.1
+ TRIVIAL-GARBAGE-TESTS::HASHTABLES.WEAK-KEY.2
+ TRIVIAL-GARBAGE-TESTS::HASHTABLES.WEAK-VALUE.1
+ TRIVIAL-GARBAGE-TESTS::HASHTABLES.NOT-WEAK.1
+ TRIVIAL-GARBAGE-TESTS::FINALIZERS.1 TRIVIAL-GARBAGE-TESTS::FINALIZERS.2
+ TRIVIAL-GARBAGE-TESTS::FINALIZERS.3 TRIVIAL-GARBAGE-TESTS::FINALIZERS.4
+ TRIVIAL-GARBAGE-TESTS::FINALIZERS.5
+No tests failed.
+; 5 symbols found by name

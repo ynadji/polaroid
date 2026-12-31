@@ -1,0 +1,40 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/parse-number-2.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 33816576 bytes from the dynamic space at 0x1000000000
+writing 8479072 bytes from the read-only space at 0xfff7e0000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: stripped the debug info of 22903 components
+; polaroid: 21001 of them now share one saying nothing
+; polaroid: pass 1: 428 generic functions and 738 classes alive, 930 more methods
+; polaroid: pass 2: 484 generic functions and 764 classes alive, 116 more methods
+; polaroid: pass 3: 543 generic functions and 804 classes alive, 138 more methods
+; polaroid: pass 4: 551 generic functions and 806 classes alive, 17 more methods
+; polaroid: pass 5: 598 generic functions and 808 classes alive, 71 more methods
+; polaroid: pass 6: 628 generic functions and 811 classes alive, 57 more methods
+; polaroid: pass 7: 650 generic functions and 814 classes alive, 26 more methods
+; polaroid: pass 8: 750 generic functions and 834 classes alive, 131 more methods
+; polaroid: pass 9: 762 generic functions and 852 classes alive, 31 more methods
+; polaroid: pass 10: 764 generic functions and 852 classes alive, 2 more methods
+; polaroid: pass 11: 765 generic functions and 852 classes alive, 1 more methods
+; polaroid: pass 12: 765 generic functions and 852 classes alive, 0 more methods
+; polaroid: removed 498 methods
+; polaroid: round 1 dropped 13022 symbols and 2942 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 65536 bytes into 1884 at level 9
+compressed 22609920 bytes into 4374343 at level 9
+compressed 1900544 bytes into 410758 at level 9
+compressed 0 bytes into 9 at level 9

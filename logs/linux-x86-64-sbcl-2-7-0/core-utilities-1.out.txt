@@ -1,0 +1,18 @@
+FAIL wc words.txt: exit 0/0, 35/25 bytes
+FAIL wc -l words.txt: exit 0/0, 19/14 bytes
+FAIL wc -w words.txt: exit 0/0, 19/15 bytes
+FAIL wc -c words.txt: exit 0/0, 19/15 bytes
+FAIL wc -lw words.txt: exit 0/0, 27/20 bytes
+FAIL wc -l -c words.txt: exit 0/0, 27/20 bytes
+FAIL wc words.txt numbers.txt table.tsv: exit 0/0, 138/110 bytes
+FAIL wc  < words.txt: exit 0/0, 25/24 bytes
+FAIL wc bytes.bin: exit 0/0, 35/25 bytes
+FAIL wc no-newline.txt: exit 0/0, 40/24 bytes
+FAIL wc empty.txt: exit 0/0, 35/16 bytes
+FAIL uniq -c repeats.txt: exit 0/0, 1804/2287 bytes
+FAIL nl words.txt: exit 0/0, 11541/11541 bytes
+FAIL pipeline cut | sort | uniq | sort
+FAIL pipeline cat | tr | sort | uniq | sort | head
+FAIL pipeline seq | grep | wc
+FAIL called as wc through a link
+101 cases, 84 passed, 17 failed

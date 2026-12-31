@@ -1,0 +1,8776 @@
+[
+ {
+  "entries": {
+   "anaphora": {
+    "baseline": {
+     "compressed": 11082040,
+     "exit": 0,
+     "passed": 60,
+     "seconds": 0.07,
+     "size": 42867000,
+     "status": "ok",
+     "total": 60
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410616,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.13,
+      "size": 33625016,
+      "status": "ok",
+      "total": 60
+     },
+     "2": {
+      "compressed": 5705432,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.08,
+      "size": 25431768,
+      "status": "ok",
+      "total": 60
+     },
+     "3": {
+      "compressed": 5705424,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.08,
+      "size": 25366224,
+      "status": "ok",
+      "total": 60
+     },
+     "4": {
+      "compressed": 5508600,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.07,
+      "size": 23989752,
+      "status": "ok",
+      "total": 60
+     },
+     "5": {
+      "compressed": 5508600,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.08,
+      "size": 23989752,
+      "status": "ok",
+      "total": 60
+     }
+    },
+    "status": "ok"
+   },
+   "babel": {
+    "baseline": {
+     "compressed": 12000464,
+     "exit": 0,
+     "passed": 500,
+     "seconds": 0.13,
+     "size": 48831688,
+     "status": "ok",
+     "total": 502
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7935496,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.13,
+      "size": 37557776,
+      "status": "ok",
+      "total": 502
+     },
+     "2": {
+      "compressed": 6230320,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.1,
+      "size": 29364528,
+      "status": "ok",
+      "total": 502
+     },
+     "3": {
+      "compressed": 6230352,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.1,
+      "size": 29561168,
+      "status": "ok",
+      "total": 502
+     },
+     "4": {
+      "compressed": 6033544,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.15,
+      "size": 28250248,
+      "status": "ok",
+      "total": 502
+     },
+     "5": {
+      "compressed": 6033544,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.14,
+      "size": 28250248,
+      "status": "ok",
+      "total": 502
+     }
+    },
+    "status": "ok"
+   },
+   "bordeaux-threads": {
+    "baseline": {
+     "compressed": 11409952,
+     "exit": 0,
+     "passed": 125,
+     "seconds": 61.97,
+     "size": 44374560,
+     "status": "ok",
+     "total": 127
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7476192,
+      "exit": 0,
+      "passed": 125,
+      "same": true,
+      "seconds": 68.8,
+      "size": 33887200,
+      "status": "ok",
+      "total": 127,
+      "unsteady": true
+     },
+     "2": {
+      "compressed": 5705504,
+      "exit": 0,
+      "passed": 125,
+      "same": true,
+      "seconds": 68.56,
+      "size": 25890592,
+      "status": "ok",
+      "total": 127
+     },
+     "3": {
+      "compressed": 4131496,
+      "diff": [
+       "@@ -11 +11 @@",
+       "- Running test SHOULD-HAVE-THREAD-INTERACTION .",
+       "+ Running test SHOULD-HAVE-THREAD-INTERACTION ..",
+       "@@ -14 +14 @@",
+       "- Running test SEMAPHORE-SIGNAL-N-OF-M ..",
+       "+ Running test SEMAPHORE-SIGNAL-N-OF-M f.",
+       "@@ -20,2 +20,2 @@",
+       "- Did 30 checks.",
+       "-    Pass: 30 (100%)",
+       "+ Did 31 checks.",
+       "+    Pass: 30 (96%)",
+       "@@ -23 +23,12 @@"
+      ],
+      "exit": 0,
+      "passed": 125,
+      "same": false,
+      "seconds": 67.38,
+      "size": 18418344,
+      "status": "ok",
+      "total": 128
+     },
+     "4": {
+      "compressed": 3934648,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 125,
+      "same": true,
+      "seconds": 72.96,
+      "size": 16910784,
+      "status": "ok",
+      "total": 127
+     },
+     "5": {
+      "compressed": 3934648,
+      "diff": [
+       "@@ -14 +14 @@",
+       "- Running test SEMAPHORE-SIGNAL-N-OF-M ..",
+       "+ Running test SEMAPHORE-SIGNAL-N-OF-M f.",
+       "@@ -21 +21 @@",
+       "-    Pass: 30 (100%)",
+       "+    Pass: 29 (96%)",
+       "@@ -23 +23,12 @@",
+       "-    Fail: 0 ( 0%)",
+       "+    Fail: 1 ( 3%)",
+       "+ Failure Details:",
+       "+ --------------------------------",
+       "+ SEMAPHORE-SIGNAL-N-OF-M in BORDEAUX-THREADS []:"
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 123,
+      "same": false,
+      "seconds": 74.67,
+      "size": 16845240,
+      "status": "ok",
+      "total": 126
+     }
+    },
+    "status": "ok"
+   },
+   "chipz": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-base64": {
+    "baseline": {
+     "compressed": 11278768,
+     "exit": 0,
+     "seconds": 0.14,
+     "size": 43588008,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7345064,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.11,
+      "size": 33428376,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5639904,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.11,
+      "size": 25497312,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4065888,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.07,
+      "size": 17893976,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 3869056,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.09,
+      "size": 16451968,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 3869056,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.06,
+      "size": 16451968,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-change-case": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-fad": {
+    "baseline": {
+     "compressed": 11541064,
+     "exit": 0,
+     "seconds": 0.07,
+     "size": 44636744,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7476256,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.05,
+      "size": 34280480,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5771088,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26218320,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4197080,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.04,
+      "size": 18746072,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 4000248,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 17238520,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 4000248,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.03,
+      "size": 17172968,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-json": {
+    "baseline": {
+     "compressed": 11475520,
+     "exit": 0,
+     "passed": 160,
+     "seconds": 0.17,
+     "size": 44571200,
+     "status": "ok",
+     "total": 166
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7476224,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.16,
+      "size": 34083840,
+      "status": "ok",
+      "total": 166
+     },
+     "2": {
+      "compressed": 5771056,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.21,
+      "size": 26021680,
+      "status": "ok",
+      "total": 166
+     },
+     "3": {
+      "compressed": 4131528,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "passed": 170,
+      "same": false,
+      "seconds": 0.14,
+      "size": 18614984,
+      "status": "ok",
+      "total": 173
+     },
+     "4": {
+      "compressed": 4131504,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.14,
+      "size": 18483888,
+      "status": "ok",
+      "total": 173
+     },
+     "5": {
+      "compressed": 4131504,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.19,
+      "size": 18483888,
+      "status": "ok",
+      "total": 173
+     }
+    },
+    "status": "ok"
+   },
+   "cl-ppcre": {
+    "baseline": {
+     "compressed": 11803408,
+     "exit": 0,
+     "seconds": 2.49,
+     "size": 45947664,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7673024,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.46,
+      "size": 35329216,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 6033408,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.46,
+      "size": 27398144,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4459416,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.14,
+      "size": 19991448,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 4262576,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 2.47,
+      "size": 18483888,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 4262576,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 2.84,
+      "size": 18483888,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-unicode": {
+    "baseline": {
+     "compressed": 13509792,
+     "exit": 0,
+     "seconds": 0.62,
+     "size": 62137528,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9444856,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.69,
+      "size": 50798072,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7739696,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.57,
+      "size": 42801456,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6100168,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.51,
+      "size": 35329216,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5903336,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.5,
+      "size": 33952744,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5903320,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.62,
+      "size": 33952744,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "closer-mop": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "com.inuoe.jzon": {
+    "baseline": {
+     "compressed": 12000240,
+     "exit": 0,
+     "passed": 593,
+     "seconds": 0.26,
+     "size": 47389680,
+     "status": "ok",
+     "total": 593
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7804216,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.22,
+      "size": 36443496,
+      "status": "ok",
+      "total": 593
+     },
+     "2": {
+      "compressed": 6164560,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.19,
+      "size": 27922512,
+      "status": "ok",
+      "total": 593
+     },
+     "3": {
+      "compressed": 6164544,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.2,
+      "size": 27922512,
+      "status": "ok",
+      "total": 593
+     },
+     "4": {
+      "compressed": 6164560,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.2,
+      "size": 27856968,
+      "status": "ok",
+      "total": 593
+     },
+     "5": {
+      "compressed": 6164560,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.19,
+      "size": 27856968,
+      "status": "ok",
+      "total": 593
+     }
+    },
+    "status": "ok"
+   },
+   "core utilities": {
+    "baseline": {
+     "compressed": 9901528,
+     "exit": 0,
+     "passed": 101,
+     "seconds": 2.56,
+     "size": 37164504,
+     "status": "ok",
+     "total": 101
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 6689168,
+      "exit": 0,
+      "passed": 101,
+      "same": true,
+      "seconds": 3.25,
+      "size": 30019984,
+      "status": "ok",
+      "total": 101
+     },
+     "2": {
+      "compressed": 5049568,
+      "exit": 0,
+      "passed": 101,
+      "same": true,
+      "seconds": 2.75,
+      "size": 22154464,
+      "status": "ok",
+      "total": 101
+     },
+     "3": {
+      "compressed": 3410024,
+      "exit": 0,
+      "passed": 101,
+      "same": true,
+      "seconds": 1.69,
+      "size": 14616680,
+      "status": "ok",
+      "total": 101
+     },
+     "4": {
+      "compressed": 3213176,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 101,
+      "same": true,
+      "seconds": 2.07,
+      "size": 13043576,
+      "status": "ok",
+      "total": 101
+     },
+     "5": {
+      "compressed": 2360456,
+      "exit": 0,
+      "passed": 101,
+      "same": true,
+      "seconds": 1.9,
+      "size": 8127624,
+      "status": "ok",
+      "total": 101
+     }
+    },
+    "status": "ok"
+   },
+   "fast-io": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "flexi-streams": {
+    "baseline": {
+     "compressed": 11606688,
+     "exit": 0,
+     "seconds": 8.99,
+     "size": 45226656,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7607432,
+      "exit": 0,
+      "same": true,
+      "seconds": 12.5,
+      "size": 35001480,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5967792,
+      "exit": 0,
+      "same": true,
+      "seconds": 9.83,
+      "size": 26873776,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4393808,
+      "exit": 0,
+      "same": true,
+      "seconds": 9.48,
+      "size": 19532624,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 4196992,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 9.06,
+      "size": 18156160,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 4196992,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 7.88,
+      "size": 18156160,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "float-features": {
+    "baseline": {
+     "compressed": 11213208,
+     "exit": 0,
+     "passed": 33,
+     "seconds": 0.07,
+     "size": 43260280,
+     "status": "ok",
+     "total": 33
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410600,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.1,
+      "size": 33690560,
+      "status": "ok",
+      "total": 33
+     },
+     "2": {
+      "compressed": 5705464,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.12,
+      "size": 25497312,
+      "status": "ok",
+      "total": 33
+     },
+     "3": {
+      "compressed": 4065928,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.02,
+      "size": 18221704,
+      "status": "ok",
+      "total": 33
+     },
+     "4": {
+      "compressed": 3934608,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.03,
+      "size": 16583056,
+      "status": "ok",
+      "total": 33
+     },
+     "5": {
+      "compressed": 3934616,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.02,
+      "size": 16583056,
+      "status": "ok",
+      "total": 33
+     }
+    },
+    "status": "ok"
+   },
+   "global-vars": {
+    "baseline": {
+     "compressed": 11082024,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 42670368,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7345008,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 33166192,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5639856,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 25169584,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4000312,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 17697336,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 3869024,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 16255328,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 3869024,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 16255328,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "hello-world": {
+    "baseline": {
+     "compressed": 9835960,
+     "exit": 0,
+     "passed": 1,
+     "seconds": 0.08,
+     "size": 36967864,
+     "status": "ok",
+     "total": 1
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 6689184,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.07,
+      "size": 30151080,
+      "status": "ok",
+      "total": 1
+     },
+     "2": {
+      "compressed": 4984048,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.08,
+      "size": 22220016,
+      "status": "ok",
+      "total": 1
+     },
+     "3": {
+      "compressed": 3344448,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.09,
+      "size": 14354496,
+      "status": "ok",
+      "total": 1
+     },
+     "4": {
+      "compressed": 2885272,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.08,
+      "size": 11601560,
+      "status": "ok",
+      "total": 1
+     },
+     "5": {
+      "compressed": 2294920,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.04,
+      "size": 8127624,
+      "status": "ok",
+      "total": 1
+     }
+    },
+    "status": "ok"
+   },
+   "ironclad": {
+    "baseline": {
+     "compressed": 12524952,
+     "exit": 0,
+     "passed": 578,
+     "seconds": 4.56,
+     "size": 50208152,
+     "status": "ok",
+     "total": 578
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8263304,
+      "exit": 0,
+      "passed": 578,
+      "same": true,
+      "seconds": 4.48,
+      "size": 38344328,
+      "status": "ok",
+      "total": 578
+     },
+     "2": {
+      "compressed": 6492560,
+      "exit": 0,
+      "passed": 578,
+      "same": true,
+      "seconds": 5.01,
+      "size": 29954440,
+      "status": "ok",
+      "total": 578
+     },
+     "3": {
+      "compressed": 6492560,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 5.17,
+      "size": 30019984,
+      "status": "ok",
+      "total": 578
+     },
+     "4": {
+      "compressed": 6295712,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 5.32,
+      "size": 28446880,
+      "status": "ok",
+      "total": 578
+     },
+     "5": {
+      "compressed": 6295728,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 6.1,
+      "size": 28512432,
+      "status": "ok",
+      "total": 578
+     }
+    },
+    "status": "ok"
+   },
+   "iterate": {
+    "baseline": {
+     "compressed": 11213184,
+     "exit": 0,
+     "passed": 284,
+     "seconds": 0.32,
+     "size": 43325824,
+     "status": "ok",
+     "total": 290
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410624,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.27,
+      "size": 33625016,
+      "status": "ok",
+      "total": 290
+     },
+     "2": {
+      "compressed": 5705464,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.28,
+      "size": 25628408,
+      "status": "ok",
+      "total": 290
+     },
+     "3": {
+      "compressed": 4131480,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.38,
+      "size": 18287256,
+      "status": "ok",
+      "total": 290
+     },
+     "4": {
+      "compressed": 3934632,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.36,
+      "size": 16779696,
+      "status": "ok",
+      "total": 290
+     },
+     "5": {
+      "compressed": 3934640,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.41,
+      "size": 16714152,
+      "status": "ok",
+      "total": 290
+     }
+    },
+    "status": "ok"
+   },
+   "kernel calls": {
+    "baseline": {
+     "compressed": 9901496,
+     "exit": 0,
+     "passed": 14,
+     "seconds": 0.13,
+     "size": 36967864,
+     "status": "ok",
+     "total": 14
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 6885888,
+      "exit": 0,
+      "passed": 14,
+      "same": true,
+      "seconds": 0.16,
+      "size": 30740992,
+      "status": "ok",
+      "total": 14
+     },
+     "2": {
+      "compressed": 5180720,
+      "exit": 0,
+      "passed": 14,
+      "same": true,
+      "seconds": 0.08,
+      "size": 22678832,
+      "status": "ok",
+      "total": 14
+     },
+     "3": {
+      "compressed": 3541176,
+      "exit": 0,
+      "passed": 14,
+      "same": true,
+      "seconds": 0.08,
+      "size": 15141048,
+      "status": "ok",
+      "total": 14
+     },
+     "4": {
+      "compressed": 2950888,
+      "exit": 0,
+      "passed": 14,
+      "same": true,
+      "seconds": 0.12,
+      "size": 12125928,
+      "status": "ok",
+      "total": 14
+     },
+     "5": {
+      "compressed": 2426080,
+      "exit": 0,
+      "passed": 14,
+      "same": true,
+      "seconds": 0.1,
+      "size": 8717536,
+      "status": "ok",
+      "total": 14
+     }
+    },
+    "status": "ok"
+   },
+   "local-time": {
+    "baseline": {
+     "compressed": 11738056,
+     "exit": 0,
+     "seconds": 1.25,
+     "size": 47127496,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7738800,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.08,
+      "size": 36902320,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 6033640,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.02,
+      "size": 28971248,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4459648,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.99,
+      "size": 21499008,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 4262808,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.05,
+      "size": 19925904,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 4262800,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.16,
+      "size": 19925904,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "metabang-bind": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "named-readtables": {
+    "baseline": {
+     "compressed": 12000240,
+     "exit": 0,
+     "seconds": 0.04,
+     "size": 47389680,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7607416,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 34870392,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5902248,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26808232,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5902248,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.04,
+      "size": 26808232,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5705440,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.03,
+      "size": 25497312,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5705440,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.04,
+      "size": 25366224,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "nibbles": {
+    "baseline": {
+     "compressed": 11213208,
+     "exit": 0,
+     "passed": 134,
+     "seconds": 1.19,
+     "size": 43456920,
+     "status": "ok",
+     "total": 134
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410640,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 1.14,
+      "size": 33625016,
+      "status": "ok",
+      "total": 134
+     },
+     "2": {
+      "compressed": 5639928,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 1.13,
+      "size": 25628408,
+      "status": "ok",
+      "total": 134
+     },
+     "3": {
+      "compressed": 5639912,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.17,
+      "size": 25628408,
+      "status": "ok",
+      "total": 134
+     },
+     "4": {
+      "compressed": 5508632,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.17,
+      "size": 24186392,
+      "status": "ok",
+      "total": 134
+     },
+     "5": {
+      "compressed": 5508632,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.24,
+      "size": 24186392,
+      "status": "ok",
+      "total": 134
+     }
+    },
+    "status": "ok"
+   },
+   "parse-float": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "parse-number": {
+    "baseline": {
+     "compressed": 11082016,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 42867000,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7345024,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 33231744,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5639832,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.05,
+      "size": 25169584,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4000312,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 17697336,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 3869024,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 16255328,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 3869024,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 16255328,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "run-time definitions": {
+    "baseline": {
+     "compressed": 9901496,
+     "exit": 0,
+     "passed": 5,
+     "seconds": 0.09,
+     "size": 36967864,
+     "status": "ok",
+     "total": 5
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 6820336,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.06,
+      "size": 30675448,
+      "status": "ok",
+      "total": 5
+     },
+     "2": {
+      "compressed": 5180744,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.05,
+      "size": 22809928,
+      "status": "ok",
+      "total": 5
+     },
+     "3": {
+      "compressed": 5180736,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.07,
+      "size": 22744384,
+      "status": "ok",
+      "total": 5
+     },
+     "4": {
+      "compressed": 4983904,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.06,
+      "size": 21302368,
+      "status": "ok",
+      "total": 5
+     },
+     "5": {
+      "compressed": 4983904,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.08,
+      "size": 21302368,
+      "status": "ok",
+      "total": 5
+     }
+    },
+    "status": "ok"
+   },
+   "salza2": {
+    "baseline": {
+     "compressed": 11934584,
+     "exit": 0,
+     "passed": 21,
+     "seconds": 0.13,
+     "size": 46603128,
+     "status": "ok",
+     "total": 21
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7607368,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.13,
+      "size": 34608208,
+      "status": "ok",
+      "total": 21
+     },
+     "2": {
+      "compressed": 5902216,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.12,
+      "size": 26611592,
+      "status": "ok",
+      "total": 21
+     },
+     "3": {
+      "compressed": 4328224,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.06,
+      "size": 19204896,
+      "status": "ok",
+      "total": 21
+     },
+     "4": {
+      "compressed": 4131368,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.05,
+      "size": 17566248,
+      "status": "ok",
+      "total": 21
+     },
+     "5": {
+      "compressed": 4131368,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.06,
+      "size": 17566248,
+      "status": "ok",
+      "total": 21
+     }
+    },
+    "status": "ok"
+   },
+   "split-sequence": {
+    "baseline": {
+     "compressed": 11344400,
+     "exit": 0,
+     "passed": 141,
+     "seconds": 2.33,
+     "size": 44112376,
+     "status": "ok",
+     "total": 141
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410640,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.3,
+      "size": 33756112,
+      "status": "ok",
+      "total": 141
+     },
+     "2": {
+      "compressed": 5705480,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.38,
+      "size": 25693952,
+      "status": "ok",
+      "total": 141
+     },
+     "3": {
+      "compressed": 4065944,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.28,
+      "size": 18221704,
+      "status": "ok",
+      "total": 141
+     },
+     "4": {
+      "compressed": 3934640,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 2.29,
+      "size": 16714152,
+      "status": "ok",
+      "total": 141
+     },
+     "5": {
+      "compressed": 3934640,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 2.17,
+      "size": 16779696,
+      "status": "ok",
+      "total": 141
+     }
+    },
+    "status": "ok"
+   },
+   "trivia": {
+    "baseline": {
+     "compressed": 14623808,
+     "exit": 0,
+     "passed": 490,
+     "seconds": 0.37,
+     "size": 61350976,
+     "status": "ok",
+     "total": 490
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8394600,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.35,
+      "size": 39786344,
+      "status": "ok",
+      "total": 490
+     },
+     "2": {
+      "compressed": 6623776,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.33,
+      "size": 30937632,
+      "status": "ok",
+      "total": 490
+     },
+     "3": {
+      "compressed": 6623752,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.34,
+      "size": 30806536,
+      "status": "ok",
+      "total": 490
+     },
+     "4": {
+      "compressed": 6623784,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.35,
+      "size": 30937632,
+      "status": "ok",
+      "total": 490
+     },
+     "5": {
+      "compressed": 6623784,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.35,
+      "size": 31003176,
+      "status": "ok",
+      "total": 490
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-garbage": {
+    "baseline": {
+     "compressed": 11082032,
+     "exit": 0,
+     "passed": 11,
+     "seconds": 0.05,
+     "size": 42801456,
+     "status": "ok",
+     "total": 11
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7345032,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.04,
+      "size": 33297288,
+      "status": "ok",
+      "total": 11
+     },
+     "2": {
+      "compressed": 5639864,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.04,
+      "size": 25235128,
+      "status": "ok",
+      "total": 11
+     },
+     "3": {
+      "compressed": 5639856,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.04,
+      "size": 25169584,
+      "status": "ok",
+      "total": 11
+     },
+     "4": {
+      "compressed": 5443048,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 23858664,
+      "status": "ok",
+      "total": 11
+     },
+     "5": {
+      "compressed": 5443048,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 23858664,
+      "status": "ok",
+      "total": 11
+     }
+    },
+    "status": "ok"
+   },
+   "uuid": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "yason": {
+    "baseline": {
+     "compressed": 11278752,
+     "exit": 0,
+     "seconds": 0.11,
+     "size": 43522464,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 7410648,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.09,
+      "size": 33625016,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 5705480,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.1,
+      "size": 25628408,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 4065952,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 18352800,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 3934656,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 16910784,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 3934656,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 16910784,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   }
+  },
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "platform": {
+   "arch": "arm64",
+   "date": "2026-12-31",
+   "os": "macOS",
+   "polaroid": "ce365db",
+   "sbcl": "2.7.0"
+  }
+ },
+ {
+  "entries": {
+   "alexandria": {
+    "baseline": {
+     "compressed": 12522552,
+     "exit": 0,
+     "passed": 504,
+     "seconds": 0.46,
+     "size": 44307512,
+     "status": "ok",
+     "total": 504
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720624,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.41,
+      "size": 34672896,
+      "status": "ok",
+      "total": 504
+     },
+     "2": {
+      "compressed": 7015880,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.42,
+      "size": 27004360,
+      "status": "ok",
+      "total": 504
+     },
+     "3": {
+      "compressed": 5441936,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.05,
+      "size": 19663248,
+      "status": "ok",
+      "total": 504
+     },
+     "4": {
+      "compressed": 5245096,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 504,
+      "same": true,
+      "seconds": 0.05,
+      "size": 18024608,
+      "status": "ok",
+      "total": 504
+     },
+     "5": {
+      "compressed": 5245088,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 504,
+      "same": true,
+      "seconds": 0.05,
+      "size": 18090152,
+      "status": "ok",
+      "total": 504
+     }
+    },
+    "status": "ok"
+   },
+   "anaphora": {
+    "baseline": {
+     "compressed": 12456960,
+     "exit": 0,
+     "passed": 60,
+     "seconds": 0.03,
+     "size": 43914256,
+     "status": "ok",
+     "total": 60
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720600,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 34410712,
+      "status": "ok",
+      "total": 60
+     },
+     "2": {
+      "compressed": 7015864,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 26807736,
+      "status": "ok",
+      "total": 60
+     },
+     "3": {
+      "compressed": 7015848,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 26742184,
+      "status": "ok",
+      "total": 60
+     },
+     "4": {
+      "compressed": 6819040,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 25365720,
+      "status": "ok",
+      "total": 60
+     },
+     "5": {
+      "compressed": 6819040,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 25431264,
+      "status": "ok",
+      "total": 60
+     }
+    },
+    "status": "ok"
+   },
+   "arrow-macros": {
+    "baseline": {
+     "compressed": 12653656,
+     "exit": 0,
+     "passed": 82,
+     "seconds": 0.01,
+     "size": 44569688,
+     "status": "ok",
+     "total": 82
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655072,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 34541800,
+      "status": "ok",
+      "total": 82
+     },
+     "2": {
+      "compressed": 7015872,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26873280,
+      "status": "ok",
+      "total": 82
+     },
+     "3": {
+      "compressed": 5376392,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19532168,
+      "status": "ok",
+      "total": 82
+     },
+     "4": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17959064,
+      "status": "ok",
+      "total": 82
+     },
+     "5": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17959064,
+      "status": "ok",
+      "total": 82
+     }
+    },
+    "status": "ok"
+   },
+   "babel": {
+    "baseline": {
+     "compressed": 13375312,
+     "exit": 0,
+     "passed": 500,
+     "seconds": 0.1,
+     "size": 49813328,
+     "status": "ok",
+     "total": 502
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9311000,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.12,
+      "size": 38605616,
+      "status": "ok",
+      "total": 502
+     },
+     "2": {
+      "compressed": 7606232,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.12,
+      "size": 30674904,
+      "status": "ok",
+      "total": 502
+     },
+     "3": {
+      "compressed": 7606232,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.13,
+      "size": 30674904,
+      "status": "ok",
+      "total": 502
+     },
+     "4": {
+      "compressed": 7409424,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.13,
+      "size": 29232896,
+      "status": "ok",
+      "total": 502
+     },
+     "5": {
+      "compressed": 7343872,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.12,
+      "size": 29232896,
+      "status": "ok",
+      "total": 502
+     }
+    },
+    "status": "ok"
+   },
+   "bordeaux-threads": {
+    "baseline": {
+     "compressed": 12784816,
+     "exit": 0,
+     "passed": 125,
+     "seconds": 54.64,
+     "size": 45225136,
+     "status": "ok",
+     "total": 127
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8786216,
+      "exit": 0,
+      "passed": 126,
+      "same": true,
+      "seconds": 52.9,
+      "size": 34869528,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     },
+     "2": {
+      "compressed": 7081448,
+      "exit": 0,
+      "passed": 126,
+      "same": true,
+      "seconds": 51.77,
+      "size": 27135456,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     },
+     "3": {
+      "compressed": 5441944,
+      "exit": 0,
+      "passed": 126,
+      "same": true,
+      "seconds": 53.59,
+      "size": 19728792,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     },
+     "4": {
+      "compressed": 5310656,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 126,
+      "same": true,
+      "seconds": 56.47,
+      "size": 18221248,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     },
+     "5": {
+      "compressed": 5310656,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 126,
+      "same": true,
+      "seconds": 54.83,
+      "size": 18221248,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     }
+    },
+    "status": "ok"
+   },
+   "cffi": {
+    "baseline": {
+     "compressed": 13768808,
+     "exit": 0,
+     "passed": 694,
+     "seconds": 5.08,
+     "size": 51910760,
+     "status": "ok",
+     "total": 704
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9442240,
+      "diff": [
+       "@@ -156,2 +156,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -160 +162 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #XFFFFD08B07C0)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #XFFFFE8FEC120)>.",
+       "@@ -348,2 +350,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "passed": 694,
+      "same": false,
+      "seconds": 5.27,
+      "size": 39719872,
+      "status": "ok",
+      "total": 704
+     },
+     "2": {
+      "compressed": 7803000,
+      "diff": [
+       "@@ -156,2 +156,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -160 +162 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #XFFFFD08B07C0)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #XFFFFEB4F45A0)>.",
+       "@@ -348,2 +350,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "passed": 694,
+      "same": false,
+      "seconds": 5.02,
+      "size": 31920264,
+      "status": "ok",
+      "total": 704
+     },
+     "3": {
+      "compressed": 7737480,
+      "diff": [
+       "@@ -156,2 +156,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -160 +162 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #XFFFFD08B07C0)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #XFFFFE5A090A0)>.",
+       "@@ -348,2 +350,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 694,
+      "same": false,
+      "seconds": 5.45,
+      "size": 31854712,
+      "status": "ok",
+      "total": 704
+     },
+     "4": {
+      "compressed": 7606216,
+      "diff": [
+       "@@ -156,2 +156,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -160 +162 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #XFFFFD08B07C0)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #XFFFFF94450B0)>.",
+       "@@ -348,2 +350,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 694,
+      "same": false,
+      "seconds": 5.71,
+      "size": 30740432,
+      "status": "ok",
+      "total": 704
+     },
+     "5": {
+      "compressed": 7606224,
+      "diff": [
+       "@@ -156,2 +156,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -160 +162 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #XFFFFD08B07C0)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #XFFFFF3973A30)>.",
+       "@@ -348,2 +350,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 694,
+      "same": false,
+      "seconds": 5.55,
+      "size": 30740432,
+      "status": "ok",
+      "total": 704
+     }
+    },
+    "status": "ok"
+   },
+   "chipz": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "chunga": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-base64": {
+    "baseline": {
+     "compressed": 12653696,
+     "exit": 0,
+     "seconds": 0.07,
+     "size": 44897416,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720608,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.07,
+      "size": 34476256,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7015864,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.06,
+      "size": 26807736,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5376352,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.06,
+      "size": 19269984,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5245072,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.07,
+      "size": 17959064,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5245072,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.07,
+      "size": 17959064,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-change-case": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-csv": {
+    "baseline": {
+     "compressed": 15473528,
+     "exit": 0,
+     "passed": 127,
+     "seconds": 0.23,
+     "size": 65608568,
+     "status": "ok",
+     "total": 128
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9704240,
+      "exit": 0,
+      "passed": 127,
+      "same": true,
+      "seconds": 0.23,
+      "size": 42472240,
+      "status": "ok",
+      "total": 128
+     },
+     "2": {
+      "compressed": 7999472,
+      "exit": 0,
+      "passed": 127,
+      "same": true,
+      "seconds": 0.23,
+      "size": 34738160,
+      "status": "ok",
+      "total": 128
+     },
+     "3": {
+      "compressed": 7999472,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.22,
+      "size": 34672616,
+      "status": "ok",
+      "total": 128
+     },
+     "4": {
+      "compressed": 7802632,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.23,
+      "size": 33165064,
+      "status": "ok",
+      "total": 128
+     },
+     "5": {
+      "compressed": 7802632,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.22,
+      "size": 33165064,
+      "status": "ok",
+      "total": 128
+     }
+    },
+    "status": "ok"
+   },
+   "cl-fad": {
+    "baseline": {
+     "compressed": 12915960,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 45815032,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8786240,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 35197248,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7147040,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 27594272,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5507544,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 20122072,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5376232,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 18614512,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5376232,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 18548968,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-interpol": {
+    "baseline": {
+     "compressed": 15473576,
+     "exit": 0,
+     "seconds": 13.88,
+     "size": 65805224,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10228784,
+      "exit": 0,
+      "same": true,
+      "seconds": 14.01,
+      "size": 48370736,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 8458480,
+      "exit": 0,
+      "same": true,
+      "seconds": 13.95,
+      "size": 40505576,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6950064,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.18,
+      "size": 33164464,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 6687704,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.17,
+      "size": 31722456,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 6687712,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.18,
+      "size": 31722456,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-json": {
+    "baseline": {
+     "compressed": 12850368,
+     "exit": 0,
+     "passed": 160,
+     "seconds": 0.16,
+     "size": 45356224,
+     "status": "ok",
+     "total": 166
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8786224,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.16,
+      "size": 35066160,
+      "status": "ok",
+      "total": 166
+     },
+     "2": {
+      "compressed": 7081456,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.17,
+      "size": 27266544,
+      "status": "ok",
+      "total": 166
+     },
+     "3": {
+      "compressed": 5507520,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "passed": 170,
+      "same": false,
+      "seconds": 0.14,
+      "size": 19990976,
+      "status": "ok",
+      "total": 173
+     },
+     "4": {
+      "compressed": 5441968,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.14,
+      "size": 19859888,
+      "status": "ok",
+      "total": 173
+     },
+     "5": {
+      "compressed": 5507512,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.14,
+      "size": 19925432,
+      "status": "ok",
+      "total": 173
+     }
+    },
+    "status": "ok"
+   },
+   "cl-ppcre": {
+    "baseline": {
+     "compressed": 13112768,
+     "exit": 0,
+     "seconds": 1.99,
+     "size": 47191488,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9048544,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.05,
+      "size": 36311520,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7409336,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.03,
+      "size": 28643000,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5769864,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.92,
+      "size": 21301888,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5638568,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.94,
+      "size": 19859880,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5638568,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.91,
+      "size": 19859880,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-unicode": {
+    "baseline": {
+     "compressed": 14883384,
+     "exit": 0,
+     "seconds": 0.28,
+     "size": 62986808,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10753552,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.28,
+      "size": 51779088,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 9048784,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.28,
+      "size": 44045008,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7409320,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.28,
+      "size": 36703912,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7278032,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.28,
+      "size": 35327440,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7278032,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.28,
+      "size": 35130808,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-who": {
+    "baseline": {
+     "compressed": 12915992,
+     "exit": 0,
+     "seconds": 0.2,
+     "size": 46011688,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8917416,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.19,
+      "size": 35656072,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7278168,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.19,
+      "size": 28053096,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5638704,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 20646440,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5507384,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 19073336,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5507384,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 19073336,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "closer-mop": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "com.inuoe.jzon": {
+    "baseline": {
+     "compressed": 13440616,
+     "exit": 0,
+     "passed": 593,
+     "seconds": 0.18,
+     "size": 48502376,
+     "status": "ok",
+     "total": 593
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9179752,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.18,
+      "size": 37229160,
+      "status": "ok",
+      "total": 593
+     },
+     "2": {
+      "compressed": 7474952,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.17,
+      "size": 29232904,
+      "status": "ok",
+      "total": 593
+     },
+     "3": {
+      "compressed": 7474960,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.17,
+      "size": 29298448,
+      "status": "ok",
+      "total": 593
+     },
+     "4": {
+      "compressed": 7474960,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.17,
+      "size": 29298448,
+      "status": "ok",
+      "total": 593
+     },
+     "5": {
+      "compressed": 7474960,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.17,
+      "size": 29298448,
+      "status": "ok",
+      "total": 593
+     }
+    },
+    "status": "ok"
+   },
+   "core utilities": {
+    "baseline": {
+     "compressed": 11276544,
+     "exit": 1,
+     "passed": 84,
+     "seconds": 0.84,
+     "size": 37949696,
+     "status": "ok",
+     "total": 101
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8064808,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 1.06,
+      "size": 31067944,
+      "status": "ok",
+      "total": 101
+     },
+     "2": {
+      "compressed": 6360072,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 1.02,
+      "size": 23464968,
+      "status": "ok",
+      "total": 101
+     },
+     "3": {
+      "compressed": 4720552,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 0.86,
+      "size": 15861672,
+      "status": "ok",
+      "total": 101
+     },
+     "4": {
+      "compressed": 4523712,
+      "exit": 1,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 84,
+      "same": true,
+      "seconds": 0.81,
+      "size": 14354112,
+      "status": "ok",
+      "total": 101
+     },
+     "5": {
+      "compressed": 3671032,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 0.77,
+      "size": 9503736,
+      "status": "ok",
+      "total": 101
+     }
+    },
+    "status": "ok"
+   },
+   "esrap": {
+    "baseline": {
+     "compressed": 12915992,
+     "exit": 0,
+     "passed": 6089,
+     "seconds": 0.42,
+     "size": 45880576,
+     "status": "ok",
+     "total": 6089
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8851816,
+      "exit": 0,
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.41,
+      "size": 35590520,
+      "status": "ok",
+      "total": 6089
+     },
+     "2": {
+      "compressed": 7147056,
+      "exit": 0,
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.4,
+      "size": 27725360,
+      "status": "ok",
+      "total": 6089
+     },
+     "3": {
+      "compressed": 7147056,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.41,
+      "size": 27659808,
+      "status": "ok",
+      "total": 6089
+     },
+     "4": {
+      "compressed": 6950232,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.4,
+      "size": 26283352,
+      "status": "ok",
+      "total": 6089
+     },
+     "5": {
+      "compressed": 7015760,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.4,
+      "size": 26217808,
+      "status": "ok",
+      "total": 6089
+     }
+    },
+    "status": "ok"
+   },
+   "fast-io": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "fiveam": {
+    "baseline": {
+     "compressed": 12653680,
+     "exit": 0,
+     "passed": 57,
+     "seconds": 0.02,
+     "size": 44635232,
+     "status": "ok",
+     "total": 57
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720624,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.02,
+      "size": 34672896,
+      "status": "ok",
+      "total": 57
+     },
+     "2": {
+      "compressed": 7015888,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.02,
+      "size": 26873280,
+      "status": "ok",
+      "total": 57
+     },
+     "3": {
+      "compressed": 5376392,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19532168,
+      "status": "ok",
+      "total": 57
+     },
+     "4": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17959064,
+      "status": "ok",
+      "total": 57
+     },
+     "5": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17959064,
+      "status": "ok",
+      "total": 57
+     }
+    },
+    "status": "ok"
+   },
+   "flexi-streams": {
+    "baseline": {
+     "compressed": 12981560,
+     "exit": 0,
+     "seconds": 6.05,
+     "size": 46077240,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8982968,
+      "exit": 0,
+      "same": true,
+      "seconds": 6.17,
+      "size": 35983800,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7343744,
+      "exit": 0,
+      "same": true,
+      "seconds": 6.22,
+      "size": 28249728,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5704272,
+      "exit": 0,
+      "same": true,
+      "seconds": 5.81,
+      "size": 20908624,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5572968,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 5.81,
+      "size": 19401064,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5572968,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 5.88,
+      "size": 19401064,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "float-features": {
+    "baseline": {
+     "compressed": 12588104,
+     "exit": 0,
+     "passed": 33,
+     "seconds": 0.09,
+     "size": 44307528,
+     "status": "ok",
+     "total": 33
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720624,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.09,
+      "size": 34607344,
+      "status": "ok",
+      "total": 33
+     },
+     "2": {
+      "compressed": 7015880,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.09,
+      "size": 26938824,
+      "status": "ok",
+      "total": 33
+     },
+     "3": {
+      "compressed": 5441928,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19532168,
+      "status": "ok",
+      "total": 33
+     },
+     "4": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893528,
+      "status": "ok",
+      "total": 33
+     },
+     "5": {
+      "compressed": 5245080,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893528,
+      "status": "ok",
+      "total": 33
+     }
+    },
+    "status": "ok"
+   },
+   "fset": {
+    "baseline": {
+     "compressed": 14817608,
+     "exit": 0,
+     "seconds": 4.19,
+     "size": 54466896,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9770160,
+      "exit": 0,
+      "same": true,
+      "seconds": 4.31,
+      "size": 41424048,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7999752,
+      "exit": 0,
+      "same": true,
+      "seconds": 4.21,
+      "size": 32903432,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7999752,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 4.34,
+      "size": 32903432,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7868432,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 4.34,
+      "size": 31199248,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7868432,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 4.26,
+      "size": 31199248,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "global-vars": {
+    "baseline": {
+     "compressed": 12456952,
+     "exit": 0,
+     "seconds": 0.0,
+     "size": 43717624,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655008,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 34017440,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 6950264,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26414456,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5376328,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 19073352,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5179496,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17565800,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5179504,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17565800,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "hello-world": {
+    "baseline": {
+     "compressed": 11145472,
+     "exit": 0,
+     "passed": 1,
+     "seconds": 0.03,
+     "size": 37949696,
+     "status": "ok",
+     "total": 1
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8064800,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.03,
+      "size": 31133488,
+      "status": "ok",
+      "total": 1
+     },
+     "2": {
+      "compressed": 6360064,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.03,
+      "size": 23464968,
+      "status": "ok",
+      "total": 1
+     },
+     "3": {
+      "compressed": 4720560,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.03,
+      "size": 15796128,
+      "status": "ok",
+      "total": 1
+     },
+     "4": {
+      "compressed": 4261368,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.03,
+      "size": 12977656,
+      "status": "ok",
+      "total": 1
+     },
+     "5": {
+      "compressed": 3671048,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.03,
+      "size": 9569288,
+      "status": "ok",
+      "total": 1
+     }
+    },
+    "status": "ok"
+   },
+   "ieee-floats": {
+    "baseline": {
+     "compressed": 12653656,
+     "exit": 0,
+     "passed": 50,
+     "seconds": 0.01,
+     "size": 44569688,
+     "status": "ok",
+     "total": 50
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655064,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 34410712,
+      "status": "ok",
+      "total": 50
+     },
+     "2": {
+      "compressed": 7015872,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26873280,
+      "status": "ok",
+      "total": 50
+     },
+     "3": {
+      "compressed": 5376368,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19401072,
+      "status": "ok",
+      "total": 50
+     },
+     "4": {
+      "compressed": 5245056,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17827968,
+      "status": "ok",
+      "total": 50
+     },
+     "5": {
+      "compressed": 5245056,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 50,
+      "same": true,
+      "seconds": 0.0,
+      "size": 17827968,
+      "status": "ok",
+      "total": 50
+     }
+    },
+    "status": "ok"
+   },
+   "ironclad": {
+    "baseline": {
+     "compressed": 13899752,
+     "exit": 0,
+     "passed": 578,
+     "seconds": 4.38,
+     "size": 51058656,
+     "status": "ok",
+     "total": 578
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9573288,
+      "exit": 0,
+      "passed": 578,
+      "same": true,
+      "seconds": 4.37,
+      "size": 39392168,
+      "status": "ok",
+      "total": 578
+     },
+     "2": {
+      "compressed": 7868488,
+      "exit": 0,
+      "passed": 578,
+      "same": true,
+      "seconds": 4.36,
+      "size": 31395912,
+      "status": "ok",
+      "total": 578
+     },
+     "3": {
+      "compressed": 7868480,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 4.35,
+      "size": 31330368,
+      "status": "ok",
+      "total": 578
+     },
+     "4": {
+      "compressed": 7671624,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 4.33,
+      "size": 29822808,
+      "status": "ok",
+      "total": 578
+     },
+     "5": {
+      "compressed": 7671624,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 578,
+      "same": true,
+      "seconds": 4.35,
+      "size": 29822808,
+      "status": "ok",
+      "total": 578
+     }
+    },
+    "status": "ok"
+   },
+   "iterate": {
+    "baseline": {
+     "compressed": 12588080,
+     "exit": 0,
+     "passed": 284,
+     "seconds": 0.4,
+     "size": 44241968,
+     "status": "ok",
+     "total": 290
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720640,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.38,
+      "size": 34672896,
+      "status": "ok",
+      "total": 290
+     },
+     "2": {
+      "compressed": 7081424,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.38,
+      "size": 27069904,
+      "status": "ok",
+      "total": 290
+     },
+     "3": {
+      "compressed": 5441928,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.5,
+      "size": 19663248,
+      "status": "ok",
+      "total": 290
+     },
+     "4": {
+      "compressed": 5310624,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.5,
+      "size": 18024608,
+      "status": "ok",
+      "total": 290
+     },
+     "5": {
+      "compressed": 5310624,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.5,
+      "size": 18024608,
+      "status": "ok",
+      "total": 290
+     }
+    },
+    "status": "ok"
+   },
+   "kernel calls": {
+    "baseline": {
+     "compressed": 11210992,
+     "exit": 0,
+     "passed": 14,
+     "seconds": 0.04,
+     "size": 37884144,
+     "status": "ok",
+     "total": 14
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8195968,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-1\"",
+       "@@ -17 +17 @@",
+       "-INFO: Control stack guard page reprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page reprotected \"kernel-calls-1\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 31657848,
+      "status": "ok",
+      "total": 14
+     },
+     "2": {
+      "compressed": 6491224,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-2\"",
+       "@@ -17 +17 @@",
+       "-INFO: Control stack guard page reprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page reprotected \"kernel-calls-2\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 24054872,
+      "status": "ok",
+      "total": 14
+     },
+     "3": {
+      "compressed": 4851720,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-3\"",
+       "@@ -17 +17 @@",
+       "-INFO: Control stack guard page reprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page reprotected \"kernel-calls-3\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 16582664,
+      "status": "ok",
+      "total": 14
+     },
+     "4": {
+      "compressed": 4326968,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-4\"",
+       "@@ -17 +17 @@",
+       "-INFO: Control stack guard page reprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page reprotected \"kernel-calls-4\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 13370936,
+      "status": "ok",
+      "total": 14
+     },
+     "5": {
+      "compressed": 3802208,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-5\"",
+       "@@ -17 +17 @@",
+       "-INFO: Control stack guard page reprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page reprotected \"kernel-calls-5\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 10224736,
+      "status": "ok",
+      "total": 14
+     }
+    },
+    "status": "ok"
+   },
+   "let-plus": {
+    "baseline": {
+     "compressed": 12915968,
+     "exit": 0,
+     "seconds": 0.05,
+     "size": 45815040,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8786272,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.05,
+      "size": 35393888,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7147032,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.05,
+      "size": 27528728,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7147024,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.05,
+      "size": 27463184,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 6950224,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.05,
+      "size": 26217808,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 6950224,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.05,
+      "size": 26217808,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "local-time": {
+    "baseline": {
+     "compressed": 13112912,
+     "exit": 0,
+     "seconds": 0.82,
+     "size": 48109136,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9048784,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.83,
+      "size": 37950160,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7409584,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.83,
+      "size": 30347184,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5770096,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.8,
+      "size": 22940528,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5573248,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.82,
+      "size": 21367424,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5573248,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.82,
+      "size": 21367424,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "lparallel": {
+    "baseline": {
+     "compressed": 13112688,
+     "exit": 0,
+     "passed": 119190,
+     "seconds": 144.86,
+     "size": 46798200,
+     "status": "ok",
+     "total": 119190
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8917432,
+      "diff": [
+       "@@ -0,0 +1,2 @@",
+       "+LPARALLEL-TEST::ABORTED-WORKER-TEST....",
+       "+LPARALLEL-TEST::PMAPLIST-TEST....",
+       "@@ -1,0 +4,62 @@",
+       "+LPARALLEL-TEST::QUEUE-TIMEOUT-TEST....",
+       "+LPARALLEL-TEST::DECLAIM-DEFPUN-TEST....",
+       "+LPARALLEL-TEST::PTREE-NODE-ID-TEST....",
+       "+LPARALLEL-TEST::GRIND-FIXED-CAPACITY-QUEUE-TIMEOUT-TEST....",
+       "+LPARALLEL-TEST::PTREE-BASIC-RESTART-TEST....",
+       "+LPARALLEL-TEST::MULTI-FUTURE-STORE-VALUE-TEST....",
+       "+LPARALLEL-TEST::SIGNALING-AFTER-SIGNAL-TEST....",
+       "+LPARALLEL-TEST::KERNEL-READER-TEST...."
+      ],
+      "exit": 0,
+      "passed": 119190,
+      "same": false,
+      "seconds": 139.1,
+      "size": 35983800,
+      "status": "ok",
+      "total": 119190
+     },
+     "2": {
+      "compressed": 7278208,
+      "diff": [
+       "@@ -0,0 +1,93 @@",
+       "+LPARALLEL-TEST::KERNEL-CLIENT-ERROR-TEST....",
+       "+LPARALLEL-TEST::FUTURE-RESTART-TEST....",
+       "+LPARALLEL-TEST::SPECULATE-FORCE-TEST....",
+       "+LPARALLEL-TEST::WORKER-CONTEXT-TEST....",
+       "+LPARALLEL-TEST::CHANNEL-CAPACITY-TEST....",
+       "+LPARALLEL-TEST::MULTIPLE-VALUE-TEST....",
+       "+LPARALLEL-TEST::PLET-IF-TEST..",
+       "+LPARALLEL-TEST::CONTEXT-ERROR-TEST....",
+       "+LPARALLEL-TEST::SIGNALING-AFTER-SIGNAL-TEST....",
+       "+LPARALLEL-TEST::FIXED-CAPACITY-QUEUE-TEST....",
+       "+LPARALLEL-TEST::CANCELING-TEST.."
+      ],
+      "exit": 0,
+      "passed": 119190,
+      "same": false,
+      "seconds": 138.3,
+      "size": 28184192,
+      "status": "ok",
+      "total": 119190
+     },
+     "3": {
+      "compressed": 7278208,
+      "diff": [
+       "@@ -0,0 +1,7 @@",
+       "+LPARALLEL-TEST::COMPLEX-HANDLER-TEST..",
+       "+LPARALLEL-TEST::DEGENERATE-PMAPS-TEST....",
+       "+LPARALLEL-TEST::DECLAIM-DEFPUN-TEST....",
+       "+LPARALLEL-TEST::PTREE-MISSING-NODE-TEST....",
+       "+LPARALLEL-TEST::FUTURE-STORE-VALUE-TEST....",
+       "+LPARALLEL-TEST::NON-PROMISE-TEST....",
+       "+LPARALLEL-TEST::PMAP-NIL-TEST....",
+       "@@ -2,52 +9,2 @@",
+       "-LPARALLEL-TEST::PTREE-UNKNOWN-NODE-TEST....",
+       "-LPARALLEL-TEST::SPECULATION-RESTART-TEST....",
+       "-LPARALLEL-TEST::PMAP-INTO-TEST...."
+      ],
+      "exit": 70,
+      "kept": [
+       "the compiler"
+      ],
+      "same": false,
+      "seconds": 87.04,
+      "size": 28184192,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7081376,
+      "diff": [
+       "@@ -1,3 +1,30 @@",
+       "-LPARALLEL-TEST::GRIND-PREDUCE-TEST....",
+       "-LPARALLEL-TEST::PTREE-UNKNOWN-NODE-TEST....",
+       "-LPARALLEL-TEST::SPECULATION-RESTART-TEST....",
+       "+LPARALLEL-TEST::DEFPUN-MV-PLET-TEST....",
+       "+LPARALLEL-TEST::PMAP-INTO-BOUNDS-TEST....",
+       "+LPARALLEL-TEST::FORCE-CHAIN-TEST....",
+       "+LPARALLEL-TEST::NON-FUNCALLING-CONTEXT-TEST....",
+       "+LPARALLEL-TEST::ACTIVE-WORKER-REPLACEMENT-TEST....",
+       "+LPARALLEL-TEST::PREMOVE-TEST....",
+       "+LPARALLEL-TEST::PTREE-RESTART-TEST....",
+       "+LPARALLEL-TEST::FUTURE-FORCE-TEST...."
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 119190,
+      "same": false,
+      "seconds": 144.52,
+      "size": 26742176,
+      "status": "ok",
+      "total": 119190
+     },
+     "5": {
+      "compressed": 7081376,
+      "diff": [
+       "@@ -0,0 +1,113 @@",
+       "+LPARALLEL-TEST::GRIND-FIXED-CAPACITY-QUEUE-TIMEOUT-TEST....",
+       "+LPARALLEL-TEST::NON-PROMISE-TEST....",
+       "+LPARALLEL-TEST::PLET-TYPE-DECLARATION-TEST....",
+       "+LPARALLEL-TEST::USER-RESTART-TEST....",
+       "+LPARALLEL-TEST::DEFPUN-HANDLING-TEST....",
+       "+LPARALLEL-TEST::PMAP-INTO-TEST....",
+       "+LPARALLEL-TEST::FUTURES-TEST....",
+       "+LPARALLEL-TEST::DEFAULT-KILL-TASK-TEST...",
+       "+LPARALLEL-TEST::CLEAR-PTREE-TEST....",
+       "+LPARALLEL-TEST::THIRD-PTREE-KILL-TEST....",
+       "+LPARALLEL-TEST::KERNEL-CLIENT-ERROR-TEST...."
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 119190,
+      "same": false,
+      "seconds": 139.54,
+      "size": 26742176,
+      "status": "ok",
+      "total": 119190
+     }
+    },
+    "status": "ok"
+   },
+   "metabang-bind": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "named-readtables": {
+    "baseline": {
+     "compressed": 13440512,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 48371208,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8917392,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 35852688,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7212656,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 28118624,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7212640,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 28184168,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7015808,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 26676608,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7015808,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 26742160,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "netaddr": {
+    "baseline": {
+     "compressed": 12719296,
+     "exit": 0,
+     "passed": 566531,
+     "seconds": 0.81,
+     "size": 45225136,
+     "status": "ok",
+     "total": 566531
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8786200,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.8,
+      "size": 34935064,
+      "status": "ok",
+      "total": 566531
+     },
+     "2": {
+      "compressed": 7081480,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.81,
+      "size": 27397640,
+      "status": "ok",
+      "total": 566531
+     },
+     "3": {
+      "compressed": 5441960,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.87,
+      "size": 19794344,
+      "status": "ok",
+      "total": 566531
+     },
+     "4": {
+      "compressed": 5310656,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.87,
+      "size": 18221248,
+      "status": "ok",
+      "total": 566531
+     },
+     "5": {
+      "compressed": 5310656,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.87,
+      "size": 18221248,
+      "status": "ok",
+      "total": 566531
+     }
+    },
+    "status": "ok"
+   },
+   "nibbles": {
+    "baseline": {
+     "compressed": 12522576,
+     "exit": 0,
+     "passed": 134,
+     "seconds": 0.82,
+     "size": 44504152,
+     "status": "ok",
+     "total": 134
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720616,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 0.81,
+      "size": 34672896,
+      "status": "ok",
+      "total": 134
+     },
+     "2": {
+      "compressed": 7015880,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 0.82,
+      "size": 26873280,
+      "status": "ok",
+      "total": 134
+     },
+     "3": {
+      "compressed": 7015880,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 0.8,
+      "size": 26938824,
+      "status": "ok",
+      "total": 134
+     },
+     "4": {
+      "compressed": 6819056,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 0.79,
+      "size": 25431264,
+      "status": "ok",
+      "total": 134
+     },
+     "5": {
+      "compressed": 6819032,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.03,
+      "size": 25496816,
+      "status": "ok",
+      "total": 134
+     }
+    },
+    "status": "ok"
+   },
+   "parachute": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "parse-float": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "parse-number": {
+    "baseline": {
+     "compressed": 12456952,
+     "exit": 0,
+     "seconds": 0.01,
+     "size": 43717624,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655032,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 34148536,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 6950288,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 26611096,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5376328,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 19138888,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5179504,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17631344,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5179504,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 17631344,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "puri": {
+    "baseline": {
+     "compressed": 12522528,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 44045344,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655072,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 34476256,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7015848,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 26742184,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5376360,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19335528,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5245072,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893520,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5245056,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893520,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "run-time definitions": {
+    "baseline": {
+     "compressed": 11210992,
+     "exit": 0,
+     "passed": 5,
+     "seconds": 0.04,
+     "size": 37884144,
+     "status": "ok",
+     "total": 5
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8195968,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.05,
+      "size": 31723392,
+      "status": "ok",
+      "total": 5
+     },
+     "2": {
+      "compressed": 6491232,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.04,
+      "size": 24120416,
+      "status": "ok",
+      "total": 5
+     },
+     "3": {
+      "compressed": 6491240,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.04,
+      "size": 24185960,
+      "status": "ok",
+      "total": 5
+     },
+     "4": {
+      "compressed": 6359944,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.04,
+      "size": 22678408,
+      "status": "ok",
+      "total": 5
+     },
+     "5": {
+      "compressed": 6359944,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.04,
+      "size": 22678408,
+      "status": "ok",
+      "total": 5
+     }
+    },
+    "status": "ok"
+   },
+   "salza2": {
+    "baseline": {
+     "compressed": 13243904,
+     "exit": 0,
+     "passed": 21,
+     "seconds": 0.12,
+     "size": 47650312,
+     "status": "ok",
+     "total": 21
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8917392,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.11,
+      "size": 35590536,
+      "status": "ok",
+      "total": 21
+     },
+     "2": {
+      "compressed": 7212632,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.12,
+      "size": 27922008,
+      "status": "ok",
+      "total": 21
+     },
+     "3": {
+      "compressed": 5638672,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.04,
+      "size": 20449808,
+      "status": "ok",
+      "total": 21
+     },
+     "4": {
+      "compressed": 5441824,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.04,
+      "size": 18876704,
+      "status": "ok",
+      "total": 21
+     },
+     "5": {
+      "compressed": 5441824,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.04,
+      "size": 18876704,
+      "status": "ok",
+      "total": 21
+     }
+    },
+    "status": "ok"
+   },
+   "serapeum": {
+    "baseline": {
+     "compressed": 14424056,
+     "exit": 0,
+     "passed": 1931,
+     "seconds": 0.48,
+     "size": 51910648,
+     "status": "ok",
+     "total": 1931
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9704360,
+      "exit": 0,
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.48,
+      "size": 39588760,
+      "status": "ok",
+      "total": 1931
+     },
+     "2": {
+      "compressed": 7868456,
+      "exit": 0,
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.48,
+      "size": 31461416,
+      "status": "ok",
+      "total": 1931
+     },
+     "3": {
+      "compressed": 7868472,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.47,
+      "size": 31526968,
+      "status": "ok",
+      "total": 1931
+     },
+     "4": {
+      "compressed": 7868448,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.48,
+      "size": 31395872,
+      "status": "ok",
+      "total": 1931
+     },
+     "5": {
+      "compressed": 7868448,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.48,
+      "size": 31330328,
+      "status": "ok",
+      "total": 1931
+     }
+    },
+    "status": "ok"
+   },
+   "split-sequence": {
+    "baseline": {
+     "compressed": 12719256,
+     "exit": 0,
+     "passed": 141,
+     "seconds": 2.14,
+     "size": 45028504,
+     "status": "ok",
+     "total": 141
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720640,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.14,
+      "size": 34672896,
+      "status": "ok",
+      "total": 141
+     },
+     "2": {
+      "compressed": 7015904,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.13,
+      "size": 27004368,
+      "status": "ok",
+      "total": 141
+     },
+     "3": {
+      "compressed": 5441936,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 2.06,
+      "size": 19597712,
+      "status": "ok",
+      "total": 141
+     },
+     "4": {
+      "compressed": 5245088,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 2.07,
+      "size": 18090152,
+      "status": "ok",
+      "total": 141
+     },
+     "5": {
+      "compressed": 5245088,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 2.06,
+      "size": 18024608,
+      "status": "ok",
+      "total": 141
+     }
+    },
+    "status": "ok"
+   },
+   "str": {
+    "baseline": {
+     "compressed": 15276808,
+     "exit": 0,
+     "passed": 437,
+     "seconds": 0.01,
+     "size": 64559856,
+     "status": "ok",
+     "total": 438
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9638880,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.05,
+      "size": 39785440,
+      "status": "ok",
+      "total": 438
+     },
+     "2": {
+      "compressed": 7868600,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.05,
+      "size": 32116920,
+      "status": "ok",
+      "total": 438
+     },
+     "3": {
+      "compressed": 6360160,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 24644712,
+      "status": "ok",
+      "total": 438
+     },
+     "4": {
+      "compressed": 6163336,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 23202704,
+      "status": "ok",
+      "total": 438
+     },
+     "5": {
+      "compressed": 6228880,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 23202704,
+      "status": "ok",
+      "total": 438
+     }
+    },
+    "status": "ok"
+   },
+   "trivia": {
+    "baseline": {
+     "compressed": 16063848,
+     "exit": 0,
+     "passed": 490,
+     "seconds": 0.43,
+     "size": 62201192,
+     "status": "ok",
+     "total": 490
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9704520,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.43,
+      "size": 40834120,
+      "status": "ok",
+      "total": 490
+     },
+     "2": {
+      "compressed": 7934112,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.43,
+      "size": 32313504,
+      "status": "ok",
+      "total": 490
+     },
+     "3": {
+      "compressed": 7934112,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.43,
+      "size": 32313504,
+      "status": "ok",
+      "total": 490
+     },
+     "4": {
+      "compressed": 7934112,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.46,
+      "size": 32313504,
+      "status": "ok",
+      "total": 490
+     },
+     "5": {
+      "compressed": 7934112,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.44,
+      "size": 32313504,
+      "status": "ok",
+      "total": 490
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-features": {
+    "baseline": {
+     "compressed": 13572040,
+     "exit": 0,
+     "passed": 10,
+     "seconds": 0.05,
+     "size": 50730952,
+     "status": "ok",
+     "total": 10
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9573472,
+      "exit": 0,
+      "passed": 10,
+      "same": true,
+      "seconds": 0.09,
+      "size": 40834160,
+      "status": "ok",
+      "total": 10
+     },
+     "2": {
+      "compressed": 7868696,
+      "exit": 0,
+      "passed": 10,
+      "same": true,
+      "seconds": 0.09,
+      "size": 32903448,
+      "status": "ok",
+      "total": 10
+     },
+     "3": {
+      "compressed": 7934248,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.09,
+      "size": 33034544,
+      "status": "ok",
+      "total": 10
+     },
+     "4": {
+      "compressed": 7737448,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.08,
+      "size": 31658080,
+      "status": "ok",
+      "total": 10
+     },
+     "5": {
+      "compressed": 7737440,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.08,
+      "size": 31658080,
+      "status": "ok",
+      "total": 10
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-garbage": {
+    "baseline": {
+     "compressed": 12456952,
+     "exit": 0,
+     "passed": 11,
+     "seconds": 0.03,
+     "size": 43717624,
+     "status": "ok",
+     "total": 11
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8655032,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 34082992,
+      "status": "ok",
+      "total": 11
+     },
+     "2": {
+      "compressed": 6950288,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26611096,
+      "status": "ok",
+      "total": 11
+     },
+     "3": {
+      "compressed": 6950288,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26545552,
+      "status": "ok",
+      "total": 11
+     },
+     "4": {
+      "compressed": 6818992,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 25169080,
+      "status": "ok",
+      "total": 11
+     },
+     "5": {
+      "compressed": 6819000,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 25169080,
+      "status": "ok",
+      "total": 11
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-gray-streams": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "uuid": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "yason": {
+    "baseline": {
+     "compressed": 12653680,
+     "exit": 0,
+     "seconds": 0.13,
+     "size": 44569688,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 8720656,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.13,
+      "size": 34738440,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7015888,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.12,
+      "size": 27069920,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5441944,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19663256,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5245112,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 18155704,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5245112,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 18155704,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   }
+  },
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "platform": {
+   "arch": "arm64",
+   "date": "2026-12-31",
+   "os": "Linux",
+   "polaroid": "ce365db",
+   "sbcl": "2.7.0"
+  }
+ },
+ {
+  "entries": {
+   "alexandria": {
+    "baseline": {
+     "compressed": 13112392,
+     "exit": 0,
+     "passed": 504,
+     "seconds": 0.28,
+     "size": 43390024,
+     "status": "ok",
+     "total": 504
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9277480,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.24,
+      "size": 33951800,
+      "status": "ok",
+      "total": 504
+     },
+     "2": {
+      "compressed": 7572464,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.24,
+      "size": 26577904,
+      "status": "ok",
+      "total": 504
+     },
+     "3": {
+      "compressed": 5966208,
+      "exit": 0,
+      "passed": 504,
+      "same": true,
+      "seconds": 0.04,
+      "size": 19270016,
+      "status": "ok",
+      "total": 504
+     },
+     "4": {
+      "compressed": 5769240,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 504,
+      "same": true,
+      "seconds": 0.05,
+      "size": 17860632,
+      "status": "ok",
+      "total": 504
+     },
+     "5": {
+      "compressed": 5769240,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 504,
+      "same": true,
+      "seconds": 0.04,
+      "size": 17860632,
+      "status": "ok",
+      "total": 504
+     }
+    },
+    "status": "ok"
+   },
+   "anaphora": {
+    "baseline": {
+     "compressed": 13014016,
+     "exit": 0,
+     "passed": 60,
+     "seconds": 0.03,
+     "size": 42931200,
+     "status": "ok",
+     "total": 60
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244688,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 33820696,
+      "status": "ok",
+      "total": 60
+     },
+     "2": {
+      "compressed": 7539656,
+      "exit": 0,
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 26414024,
+      "status": "ok",
+      "total": 60
+     },
+     "3": {
+      "compressed": 7539680,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 26479584,
+      "status": "ok",
+      "total": 60
+     },
+     "4": {
+      "compressed": 7408248,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 25201272,
+      "status": "ok",
+      "total": 60
+     },
+     "5": {
+      "compressed": 7408248,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 60,
+      "same": true,
+      "seconds": 0.05,
+      "size": 25201272,
+      "status": "ok",
+      "total": 60
+     }
+    },
+    "status": "ok"
+   },
+   "arrow-macros": {
+    "baseline": {
+     "compressed": 13210712,
+     "exit": 0,
+     "passed": 82,
+     "seconds": 0.01,
+     "size": 43652184,
+     "status": "ok",
+     "total": 82
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244704,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 33820704,
+      "status": "ok",
+      "total": 82
+     },
+     "2": {
+      "compressed": 7539672,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26414040,
+      "status": "ok",
+      "total": 82
+     },
+     "3": {
+      "compressed": 5900656,
+      "exit": 0,
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19138920,
+      "status": "ok",
+      "total": 82
+     },
+     "4": {
+      "compressed": 5736488,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893416,
+      "status": "ok",
+      "total": 82
+     },
+     "5": {
+      "compressed": 5736488,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 82,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17893416,
+      "status": "ok",
+      "total": 82
+     }
+    },
+    "status": "ok"
+   },
+   "babel": {
+    "baseline": {
+     "compressed": 13900112,
+     "exit": 0,
+     "passed": 500,
+     "seconds": 0.08,
+     "size": 48732504,
+     "status": "ok",
+     "total": 502
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9802704,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.11,
+      "size": 37622752,
+      "status": "ok",
+      "total": 502
+     },
+     "2": {
+      "compressed": 8097672,
+      "exit": 0,
+      "passed": 500,
+      "same": true,
+      "seconds": 0.1,
+      "size": 30216072,
+      "status": "ok",
+      "total": 502
+     },
+     "3": {
+      "compressed": 8097664,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.11,
+      "size": 30183296,
+      "status": "ok",
+      "total": 502
+     },
+     "4": {
+      "compressed": 7966240,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.1,
+      "size": 29003296,
+      "status": "ok",
+      "total": 502
+     },
+     "5": {
+      "compressed": 7966240,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 500,
+      "same": true,
+      "seconds": 0.1,
+      "size": 29003296,
+      "status": "ok",
+      "total": 502
+     }
+    },
+    "status": "ok"
+   },
+   "bordeaux-threads": {
+    "baseline": {
+     "compressed": 13309144,
+     "exit": 0,
+     "passed": 125,
+     "seconds": 56.18,
+     "size": 44274904,
+     "status": "ok",
+     "total": 127
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9310312,
+      "exit": 0,
+      "passed": 125,
+      "same": true,
+      "seconds": 53.64,
+      "size": 34279544,
+      "status": "ok",
+      "total": 127
+     },
+     "2": {
+      "compressed": 7572504,
+      "exit": 0,
+      "passed": 126,
+      "same": true,
+      "seconds": 52.5,
+      "size": 26807320,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     },
+     "3": {
+      "compressed": 5966248,
+      "exit": 0,
+      "passed": 125,
+      "same": true,
+      "seconds": 54.12,
+      "size": 19499432,
+      "status": "ok",
+      "total": 127,
+      "unsteady": true
+     },
+     "4": {
+      "compressed": 5802064,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 125,
+      "same": true,
+      "seconds": 55.39,
+      "size": 18188368,
+      "status": "ok",
+      "total": 127,
+      "unsteady": true
+     },
+     "5": {
+      "compressed": 5802064,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 126,
+      "same": true,
+      "seconds": 50.66,
+      "size": 18188368,
+      "status": "ok",
+      "total": 128,
+      "unsteady": true
+     }
+    },
+    "status": "ok"
+   },
+   "cffi": {
+    "baseline": {
+     "compressed": 14228248,
+     "exit": 0,
+     "passed": 698,
+     "seconds": 3.76,
+     "size": 50764568,
+     "status": "ok",
+     "total": 704
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10065112,
+      "diff": [
+       "@@ -100,2 +100,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -104 +106 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #X7FAFDF3AEFF8)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #X7FDDDD771FF8)>.",
+       "@@ -235,2 +237,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "passed": 698,
+      "same": false,
+      "seconds": 3.87,
+      "size": 38802648,
+      "status": "ok",
+      "total": 704
+     },
+     "2": {
+      "compressed": 8360080,
+      "diff": [
+       "@@ -100,2 +100,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -104 +106 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #X7FAFDF3AEFF8)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #X7F3FDE7AEFF8)>.",
+       "@@ -235,2 +237,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "passed": 698,
+      "same": false,
+      "seconds": 3.87,
+      "size": 31428760,
+      "status": "ok",
+      "total": 704
+     },
+     "3": {
+      "compressed": 8327288,
+      "diff": [
+       "@@ -100,2 +100,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -104 +106 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #X7FAFDF3AEFF8)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #X7F8F5F1AEFF8)>.",
+       "@@ -235,2 +237,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 698,
+      "same": false,
+      "seconds": 3.88,
+      "size": 31363208,
+      "status": "ok",
+      "total": 704
+     },
+     "4": {
+      "compressed": 8195896,
+      "diff": [
+       "@@ -100,2 +100,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -104 +106 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #X7FAFDF3AEFF8)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #X7F9BFBDAEFF8)>.",
+       "@@ -235,2 +237,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 698,
+      "same": false,
+      "seconds": 3.84,
+      "size": 30215992,
+      "status": "ok",
+      "total": 704
+     },
+     "5": {
+      "compressed": 8195896,
+      "diff": [
+       "@@ -100,2 +100,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)",
+       "-        (SUMPAIR ARG))",
+       "+                           (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2)",
+       "+                                                        '(:STRUCT STRUCT-PAIR)",
+       "+                                                        ARG)",
+       "+                           (SUMPAIR ARG))",
+       "@@ -104 +106 @@",
+       "-                           datum: #.(SB-SYS:INT-SAP #X7FAFDF3AEFF8)>.",
+       "+                           datum: #.(SB-SYS:INT-SAP #X7F86E2D4BFF8)>.",
+       "@@ -235,2 +237,4 @@",
+       "-        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)"
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 698,
+      "same": false,
+      "seconds": 3.91,
+      "size": 30215992,
+      "status": "ok",
+      "total": 704
+     }
+    },
+    "status": "ok"
+   },
+   "chipz": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "chunga": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-base64": {
+    "baseline": {
+     "compressed": 13177984,
+     "exit": 0,
+     "seconds": 0.06,
+     "size": 43816056,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244688,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.05,
+      "size": 33689600,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7539656,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.06,
+      "size": 26348488,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5900640,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.06,
+      "size": 19073376,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5736456,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.05,
+      "size": 17696768,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5736456,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.06,
+      "size": 17696768,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-change-case": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "cl-csv": {
+    "baseline": {
+     "compressed": 16032104,
+     "exit": 0,
+     "passed": 127,
+     "seconds": 0.14,
+     "size": 64594280,
+     "status": "ok",
+     "total": 128
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10195928,
+      "exit": 0,
+      "passed": 127,
+      "same": true,
+      "seconds": 0.14,
+      "size": 41751520,
+      "status": "ok",
+      "total": 128
+     },
+     "2": {
+      "compressed": 8589168,
+      "exit": 0,
+      "passed": 127,
+      "same": true,
+      "seconds": 0.14,
+      "size": 34246512,
+      "status": "ok",
+      "total": 128
+     },
+     "3": {
+      "compressed": 8589176,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.14,
+      "size": 34279288,
+      "status": "ok",
+      "total": 128
+     },
+     "4": {
+      "compressed": 8424984,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.14,
+      "size": 33066520,
+      "status": "ok",
+      "total": 128
+     },
+     "5": {
+      "compressed": 8424984,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 127,
+      "same": true,
+      "seconds": 0.15,
+      "size": 33066520,
+      "status": "ok",
+      "total": 128
+     }
+    },
+    "status": "ok"
+   },
+   "cl-fad": {
+    "baseline": {
+     "compressed": 13440328,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 44930368,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9375904,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 34607264,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7703648,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 27266152,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6097400,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 20023808,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5933216,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 18647200,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5933216,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 18647200,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-interpol": {
+    "baseline": {
+     "compressed": 15966664,
+     "exit": 0,
+     "seconds": 13.04,
+     "size": 64561616,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10720688,
+      "exit": 0,
+      "same": true,
+      "seconds": 12.99,
+      "size": 47420848,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 9048408,
+      "exit": 0,
+      "same": true,
+      "seconds": 12.93,
+      "size": 39981400,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7409400,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.17,
+      "size": 32771832,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7245240,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.18,
+      "size": 31460792,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7245240,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.19,
+      "size": 31460792,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-json": {
+    "baseline": {
+     "compressed": 13341944,
+     "exit": 0,
+     "passed": 160,
+     "seconds": 0.13,
+     "size": 44537072,
+     "status": "ok",
+     "total": 166
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9310312,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.14,
+      "size": 34377840,
+      "status": "ok",
+      "total": 166
+     },
+     "2": {
+      "compressed": 7638064,
+      "exit": 0,
+      "passed": 160,
+      "same": true,
+      "seconds": 0.15,
+      "size": 27003952,
+      "status": "ok",
+      "total": 166
+     },
+     "3": {
+      "compressed": 5999032,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "passed": 170,
+      "same": false,
+      "seconds": 0.12,
+      "size": 19663280,
+      "status": "ok",
+      "total": 173
+     },
+     "4": {
+      "compressed": 5999024,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.12,
+      "size": 19663280,
+      "status": "ok",
+      "total": 173
+     },
+     "5": {
+      "compressed": 5999024,
+      "diff": [
+       "@@ -5,2 +5,2 @@",
+       "- Running test JSON-OBJECT ...X",
+       "- Running test JSON-OBJECT-WITH-PROTOTYPE ..X",
+       "+ Running test JSON-OBJECT ....",
+       "+ Running test JSON-OBJECT-WITH-PROTOTYPE ...X",
+       "@@ -21 +21 @@",
+       "- Running test TEST*JSON-SYMBOLS-PACKAGE* .X",
+       "+ Running test TEST*JSON-SYMBOLS-PACKAGE* ....X",
+       "@@ -33,2 +33,2 @@",
+       "- Running test TEST-ENCODE-JSON-CLOS X",
+       "- Running test TEST-ENCODE-JSON-CLOS-MAX-PACKAGE X",
+       "+ Running test TEST-ENCODE-JSON-CLOS ."
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 170,
+      "same": false,
+      "seconds": 0.12,
+      "size": 19663280,
+      "status": "ok",
+      "total": 173
+     }
+    },
+    "status": "ok"
+   },
+   "cl-ppcre": {
+    "baseline": {
+     "compressed": 13669968,
+     "exit": 0,
+     "seconds": 1.2,
+     "size": 45979200,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9605496,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.2,
+      "size": 35590520,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7933192,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.15,
+      "size": 28118280,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6294216,
+      "exit": 0,
+      "same": true,
+      "seconds": 1.09,
+      "size": 20974280,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 6162792,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.09,
+      "size": 19630440,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 6162792,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 1.11,
+      "size": 19630440,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-unicode": {
+    "baseline": {
+     "compressed": 15376320,
+     "exit": 0,
+     "seconds": 0.26,
+     "size": 61906880,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 11213312,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.24,
+      "size": 50960896,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 9508296,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.26,
+      "size": 43619784,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7869288,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.24,
+      "size": 36410216,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7737888,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.24,
+      "size": 35099168,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7737888,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.25,
+      "size": 35099168,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "cl-who": {
+    "baseline": {
+     "compressed": 13440416,
+     "exit": 0,
+     "seconds": 0.19,
+     "size": 44930456,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9474288,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.18,
+      "size": 34836720,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7802040,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.18,
+      "size": 27528376,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6195800,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 20286040,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5998872,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 19040536,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5998872,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.01,
+      "size": 19040536,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "closer-mop": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "com.inuoe.jzon": {
+    "baseline": {
+     "compressed": 13997872,
+     "exit": 0,
+     "passed": 593,
+     "seconds": 0.13,
+     "size": 47486768,
+     "status": "ok",
+     "total": 593
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9769464,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.13,
+      "size": 36442616,
+      "status": "ok",
+      "total": 593
+     },
+     "2": {
+      "compressed": 8064400,
+      "exit": 0,
+      "passed": 593,
+      "same": true,
+      "seconds": 0.13,
+      "size": 28937600,
+      "status": "ok",
+      "total": 593
+     },
+     "3": {
+      "compressed": 8064384,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.12,
+      "size": 28937600,
+      "status": "ok",
+      "total": 593
+     },
+     "4": {
+      "compressed": 8064376,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.12,
+      "size": 28872056,
+      "status": "ok",
+      "total": 593
+     },
+     "5": {
+      "compressed": 8064384,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 593,
+      "same": true,
+      "seconds": 0.13,
+      "size": 28872056,
+      "status": "ok",
+      "total": 593
+     }
+    },
+    "status": "ok"
+   },
+   "core utilities": {
+    "baseline": {
+     "compressed": 11767800,
+     "exit": 1,
+     "passed": 84,
+     "seconds": 0.79,
+     "size": 37556216,
+     "status": "ok",
+     "total": 101
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8588784,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 1.07,
+      "size": 30608880,
+      "status": "ok",
+      "total": 101
+     },
+     "2": {
+      "compressed": 6916568,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 1.03,
+      "size": 23398872,
+      "status": "ok",
+      "total": 101
+     },
+     "3": {
+      "compressed": 5212032,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 0.74,
+      "size": 15894400,
+      "status": "ok",
+      "total": 101
+     },
+     "4": {
+      "compressed": 5080632,
+      "exit": 1,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 84,
+      "same": true,
+      "seconds": 0.77,
+      "size": 14583352,
+      "status": "ok",
+      "total": 101
+     },
+     "5": {
+      "compressed": 4195072,
+      "exit": 1,
+      "passed": 84,
+      "same": true,
+      "seconds": 0.72,
+      "size": 10027776,
+      "status": "ok",
+      "total": 101
+     }
+    },
+    "status": "ok"
+   },
+   "esrap": {
+    "baseline": {
+     "compressed": 13440312,
+     "exit": 0,
+     "passed": 6089,
+     "seconds": 0.25,
+     "size": 44930344,
+     "status": "ok",
+     "total": 6089
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9408704,
+      "exit": 0,
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.25,
+      "size": 34836672,
+      "status": "ok",
+      "total": 6089
+     },
+     "2": {
+      "compressed": 7736416,
+      "exit": 0,
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.25,
+      "size": 27397216,
+      "status": "ok",
+      "total": 6089
+     },
+     "3": {
+      "compressed": 7736416,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.26,
+      "size": 27397216,
+      "status": "ok",
+      "total": 6089
+     },
+     "4": {
+      "compressed": 7604984,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.33,
+      "size": 26184440,
+      "status": "ok",
+      "total": 6089
+     },
+     "5": {
+      "compressed": 7604984,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 6089,
+      "same": true,
+      "seconds": 0.25,
+      "size": 26184440,
+      "status": "ok",
+      "total": 6089
+     }
+    },
+    "status": "ok"
+   },
+   "fast-io": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "fiveam": {
+    "baseline": {
+     "compressed": 13210744,
+     "exit": 0,
+     "passed": 57,
+     "seconds": 0.03,
+     "size": 43750520,
+     "status": "ok",
+     "total": 57
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244712,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.02,
+      "size": 33886248,
+      "status": "ok",
+      "total": 57
+     },
+     "2": {
+      "compressed": 7539688,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.02,
+      "size": 26512360,
+      "status": "ok",
+      "total": 57
+     },
+     "3": {
+      "compressed": 5900632,
+      "exit": 0,
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19138912,
+      "status": "ok",
+      "total": 57
+     },
+     "4": {
+      "compressed": 5736488,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17926184,
+      "status": "ok",
+      "total": 57
+     },
+     "5": {
+      "compressed": 5736488,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 57,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17926184,
+      "status": "ok",
+      "total": 57
+     }
+    },
+    "status": "ok"
+   },
+   "flexi-streams": {
+    "baseline": {
+     "compressed": 13473176,
+     "exit": 0,
+     "seconds": 4.3,
+     "size": 45028760,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9539856,
+      "exit": 0,
+      "same": true,
+      "seconds": 4.28,
+      "size": 35164432,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7867592,
+      "exit": 0,
+      "same": true,
+      "seconds": 4.32,
+      "size": 27790536,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6261384,
+      "exit": 0,
+      "same": true,
+      "seconds": 4.27,
+      "size": 20679304,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 6097208,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 4.2,
+      "size": 19335480,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 6097208,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 4.17,
+      "size": 19335480,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "float-features": {
+    "baseline": {
+     "compressed": 13145176,
+     "exit": 0,
+     "passed": 33,
+     "seconds": 0.08,
+     "size": 43390032,
+     "status": "ok",
+     "total": 33
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244728,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.08,
+      "size": 33853496,
+      "status": "ok",
+      "total": 33
+     },
+     "2": {
+      "compressed": 7572480,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.08,
+      "size": 26512384,
+      "status": "ok",
+      "total": 33
+     },
+     "3": {
+      "compressed": 5900672,
+      "exit": 0,
+      "passed": 33,
+      "same": true,
+      "seconds": 0.02,
+      "size": 19204480,
+      "status": "ok",
+      "total": 33
+     },
+     "4": {
+      "compressed": 5769256,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.02,
+      "size": 17860648,
+      "status": "ok",
+      "total": 33
+     },
+     "5": {
+      "compressed": 5769256,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 33,
+      "same": true,
+      "seconds": 0.02,
+      "size": 17860648,
+      "status": "ok",
+      "total": 33
+     }
+    },
+    "status": "ok"
+   },
+   "fset": {
+    "baseline": {
+     "compressed": 15440296,
+     "exit": 0,
+     "seconds": 2.19,
+     "size": 53057960,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10392512,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.24,
+      "size": 40473536,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 8621672,
+      "exit": 0,
+      "same": true,
+      "seconds": 2.19,
+      "size": 32181864,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 8621680,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 2.23,
+      "size": 32214640,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 8424696,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 2.22,
+      "size": 30870776,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 8424696,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 2.25,
+      "size": 30870776,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "global-vars": {
+    "baseline": {
+     "compressed": 12948448,
+     "exit": 0,
+     "seconds": 0.0,
+     "size": 42767320,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9211856,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 33427408,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7474104,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26217400,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5835072,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 18876736,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5670896,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17532912,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5670896,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17532912,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "hello-world": {
+    "baseline": {
+     "compressed": 11735000,
+     "exit": 0,
+     "passed": 1,
+     "seconds": 0.02,
+     "size": 37359576,
+     "status": "ok",
+     "total": 1
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8556016,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.02,
+      "size": 30641672,
+      "status": "ok",
+      "total": 1
+     },
+     "2": {
+      "compressed": 6916560,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.02,
+      "size": 23333328,
+      "status": "ok",
+      "total": 1
+     },
+     "3": {
+      "compressed": 5179232,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.02,
+      "size": 15763296,
+      "status": "ok",
+      "total": 1
+     },
+     "4": {
+      "compressed": 4720040,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.02,
+      "size": 13141416,
+      "status": "ok",
+      "total": 1
+     },
+     "5": {
+      "compressed": 4195072,
+      "exit": 0,
+      "passed": 1,
+      "same": true,
+      "seconds": 0.02,
+      "size": 9995008,
+      "status": "ok",
+      "total": 1
+     }
+    },
+    "status": "ok"
+   },
+   "ieee-floats": {
+    "baseline": {
+     "compressed": 13210736,
+     "exit": 0,
+     "passed": 50,
+     "seconds": 0.01,
+     "size": 43750520,
+     "status": "ok",
+     "total": 50
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244696,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 33787928,
+      "status": "ok",
+      "total": 50
+     },
+     "2": {
+      "compressed": 7539696,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26479600,
+      "status": "ok",
+      "total": 50
+     },
+     "3": {
+      "compressed": 5900656,
+      "exit": 0,
+      "passed": 50,
+      "same": true,
+      "seconds": 0.0,
+      "size": 19171696,
+      "status": "ok",
+      "total": 50
+     },
+     "4": {
+      "compressed": 5736480,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 50,
+      "same": true,
+      "seconds": 0.0,
+      "size": 17827872,
+      "status": "ok",
+      "total": 50
+     },
+     "5": {
+      "compressed": 5736480,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 50,
+      "same": true,
+      "seconds": 0.01,
+      "size": 17827872,
+      "status": "ok",
+      "total": 50
+     }
+    },
+    "status": "ok"
+   },
+   "ironclad": {
+    "baseline": {
+     "compressed": 14489808,
+     "exit": 0,
+     "passed": 580,
+     "seconds": 3.16,
+     "size": 50075856,
+     "status": "ok",
+     "total": 580
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10130304,
+      "exit": 0,
+      "passed": 580,
+      "same": true,
+      "seconds": 3.14,
+      "size": 38572912,
+      "status": "ok",
+      "total": 580
+     },
+     "2": {
+      "compressed": 8425152,
+      "exit": 0,
+      "passed": 580,
+      "same": true,
+      "seconds": 3.2,
+      "size": 30805688,
+      "status": "ok",
+      "total": 580
+     },
+     "3": {
+      "compressed": 8425152,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 580,
+      "same": true,
+      "seconds": 3.17,
+      "size": 30838464,
+      "status": "ok",
+      "total": 580
+     },
+     "4": {
+      "compressed": 8293712,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 580,
+      "same": true,
+      "seconds": 3.29,
+      "size": 29560144,
+      "status": "ok",
+      "total": 580
+     },
+     "5": {
+      "compressed": 8293712,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 580,
+      "same": true,
+      "seconds": 3.19,
+      "size": 29560144,
+      "status": "ok",
+      "total": 580
+     }
+    },
+    "status": "ok"
+   },
+   "iterate": {
+    "baseline": {
+     "compressed": 13112392,
+     "exit": 0,
+     "passed": 284,
+     "seconds": 0.28,
+     "size": 43390000,
+     "status": "ok",
+     "total": 290
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9277480,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.26,
+      "size": 33984552,
+      "status": "ok",
+      "total": 290
+     },
+     "2": {
+      "compressed": 7572488,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.27,
+      "size": 26741768,
+      "status": "ok",
+      "total": 290
+     },
+     "3": {
+      "compressed": 5933440,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "passed": 284,
+      "same": false,
+      "seconds": 0.43,
+      "size": 19335552,
+      "status": "ok",
+      "total": 290
+     },
+     "4": {
+      "compressed": 5802032,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.48,
+      "size": 18057264,
+      "status": "ok",
+      "total": 290
+     },
+     "5": {
+      "compressed": 5802032,
+      "diff": [
+       "@@ -13,4 +13,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:ALWAYS NIL)",
+       "-          (ITERATE:FINALLY (PRINC 42))))",
+       "+        (ITERATE:ITER (ITERATE:REPEAT 1) (ITERATE:ALWAYS NIL)",
+       "+                      (ITERATE:FINALLY (PRINC 42))))",
+       "@@ -21,4 +19,2 @@",
+       "-        (ITERATE:ITER",
+       "-          (ITERATE:REPEAT 1)",
+       "-          (ITERATE:NEVER T)",
+       "-          (ITERATE:FINALLY (PRINC 42))))"
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 284,
+      "same": false,
+      "seconds": 0.44,
+      "size": 18057264,
+      "status": "ok",
+      "total": 290
+     }
+    },
+    "status": "ok"
+   },
+   "kernel calls": {
+    "baseline": {
+     "compressed": 11735016,
+     "exit": 0,
+     "passed": 14,
+     "seconds": 0.03,
+     "size": 37425128,
+     "status": "ok",
+     "total": 14
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8752704,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-1\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 31166016,
+      "status": "ok",
+      "total": 14
+     },
+     "2": {
+      "compressed": 7047720,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-2\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 23923240,
+      "status": "ok",
+      "total": 14
+     },
+     "3": {
+      "compressed": 5343120,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-3\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.03,
+      "size": 16484240,
+      "status": "ok",
+      "total": 14
+     },
+     "4": {
+      "compressed": 4818376,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-4\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.04,
+      "size": 13632968,
+      "status": "ok",
+      "total": 14
+     },
+     "5": {
+      "compressed": 4260640,
+      "diff": [
+       "@@ -15 +15 @@",
+       "-INFO: Control stack guard page unprotected \"kernel-calls-0\"",
+       "+INFO: Control stack guard page unprotected \"kernel-calls-5\""
+      ],
+      "exit": 0,
+      "passed": 14,
+      "same": false,
+      "seconds": 0.03,
+      "size": 10486560,
+      "status": "ok",
+      "total": 14
+     }
+    },
+    "status": "ok"
+   },
+   "let-plus": {
+    "baseline": {
+     "compressed": 13407520,
+     "exit": 0,
+     "seconds": 0.03,
+     "size": 44864800,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9375920,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 34640048,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7670888,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.03,
+      "size": 27233384,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7670888,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.03,
+      "size": 27233384,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7506688,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.03,
+      "size": 26020608,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7506688,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.03,
+      "size": 26020608,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "local-time": {
+    "baseline": {
+     "compressed": 13637424,
+     "exit": 0,
+     "seconds": 0.66,
+     "size": 47126320,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9605872,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.68,
+      "size": 37262064,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7933608,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.67,
+      "size": 29855400,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 6294592,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.67,
+      "size": 22613056,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 6130408,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.65,
+      "size": 21269224,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 6130408,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.64,
+      "size": 21269224,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "lparallel": {
+    "baseline": {
+     "compressed": 13669768,
+     "exit": 0,
+     "passed": 119190,
+     "seconds": 145.82,
+     "size": 45880720,
+     "status": "ok",
+     "total": 119190
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9539776,
+      "diff": [
+       "@@ -0,0 +1,120 @@",
+       "+LPARALLEL-TEST::SPECULATIONS-TEST..",
+       "+LPARALLEL-TEST::FUTURE-RECURSION-TEST....",
+       "+LPARALLEL-TEST::FIXED-CAPACITY-QUEUE-TEST....",
+       "+LPARALLEL-TEST::CLEAR-PTREE-ERRORS-TEST....",
+       "+LPARALLEL-TEST::PLET-MULTIPLE-VALUE-TEST....",
+       "+LPARALLEL-TEST::PMAP-INTO-CLOSED-EDGE-TEST....",
+       "+LPARALLEL-TEST::STEAL-WORK-TEST....",
+       "+LPARALLEL-TEST::DEFPUN-PRIORITY-TEST....",
+       "+LPARALLEL-TEST::PMAP-INTO-BOUNDS-TEST....",
+       "+LPARALLEL-TEST::DEFPUN-FIB-TEST....",
+       "+LPARALLEL-TEST::PTREE-REDEFINITION-TEST...."
+      ],
+      "exit": 0,
+      "passed": 119190,
+      "same": false,
+      "seconds": 148.35,
+      "size": 35262656,
+      "status": "ok",
+      "total": 119190
+     },
+     "2": {
+      "compressed": 7867512,
+      "diff": [
+       "@@ -1 +1,17 @@",
+       "-LPARALLEL-TEST::KERNEL-CLIENT-ERROR-TEST....",
+       "+LPARALLEL-TEST::WORKER-INDEX-TEST....",
+       "+LPARALLEL-TEST::CLEAR-PTREE-ERRORS-TEST....",
+       "+LPARALLEL-TEST::NO-KERNEL-RESTART-TEST...",
+       "+LPARALLEL-TEST::FUTURES-TEST....",
+       "+LPARALLEL-TEST::DEFPUN/TYPE-FIB-TEST....",
+       "+LPARALLEL-TEST::TRY-RECEIVE-TEST....",
+       "+LPARALLEL-TEST::PCOUNT-TEST....",
+       "+LPARALLEL-TEST::GRIND-PTREE-TEST....",
+       "+LPARALLEL-TEST::BIG-SEQUENTIAL-TEST....",
+       "+LPARALLEL-TEST::MULTI-FUTURE-STORE-VALUE-TEST...."
+      ],
+      "exit": 0,
+      "passed": 119190,
+      "same": false,
+      "seconds": 148.74,
+      "size": 27855992,
+      "status": "ok",
+      "total": 119190
+     },
+     "3": {
+      "compressed": 6195704,
+      "diff": [
+       "@@ -1,17 +1,7 @@",
+       "-LPARALLEL-TEST::KERNEL-CLIENT-ERROR-TEST....",
+       "-LPARALLEL-TEST::PMAP-INTO-DEGENERATE-INPUT-TEST....",
+       "-LPARALLEL-TEST::TRY-RECEIVE-TEST....",
+       "-LPARALLEL-TEST::PRINT-KERNEL-TEST....",
+       "-LPARALLEL-TEST::PLET-MULTIPLE-VALUE-TEST....",
+       "-LPARALLEL-TEST::KILL-TIMEOUT-TEST.",
+       "-LPARALLEL-TEST::FUNCTION-DESIGNATORS-TEST....",
+       "-LPARALLEL-TEST::GRIND-PMAPLIST-TEST....",
+       "-LPARALLEL-TEST::PTREE-NO-DOUBLE-COMPUTE-TEST....",
+       "-LPARALLEL-TEST::LAMBDA-LIST-KEYWORDS-IN-PTREE-TEST....",
+       "-LPARALLEL-TEST::USER-RESTART-TEST...."
+      ],
+      "exit": 0,
+      "passed": 119190,
+      "same": false,
+      "seconds": 145.42,
+      "size": 20515320,
+      "status": "ok",
+      "total": 119190
+     },
+     "4": {
+      "compressed": 6031504,
+      "diff": [
+       "@@ -0,0 +1,56 @@",
+       "+LPARALLEL-TEST::SIGNALING-AFTER-SIGNAL-TEST....",
+       "+LPARALLEL-TEST::PLET-MULTIPLE-VALUE-TEST....",
+       "+LPARALLEL-TEST::SEQUENTIAL-FORCE-TEST....",
+       "+LPARALLEL-TEST::PTREE-LONE-FN-TEST....",
+       "+LPARALLEL-TEST::WORKER-CONTEXT-TEST....",
+       "+LPARALLEL-TEST::NON-ERROR-CONDITION-TEST....",
+       "+LPARALLEL-TEST::BROADCAST-TEST....",
+       "+LPARALLEL-TEST::FIXED-CAPACITY-QUEUE-TEST....",
+       "+LPARALLEL-TEST::HANDLER-BIND-TEST....",
+       "+LPARALLEL-TEST::PCOUNT-IF-TEST....",
+       "+LPARALLEL-TEST::PTREE-REDEFINITION-TEST...."
+      ],
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 119190,
+      "same": false,
+      "seconds": 148.9,
+      "size": 19138712,
+      "status": "ok",
+      "total": 119190
+     },
+     "5": {
+      "compressed": 6031504,
+      "diff": [
+       "@@ -0,0 +1,67 @@",
+       "+LPARALLEL-TEST::DEFPUN-MV-PLET-TEST....",
+       "+LPARALLEL-TEST::PTREE-RESTART-TEST....",
+       "+LPARALLEL-TEST::THIRD-PTREE-KILL-TEST....",
+       "+LPARALLEL-TEST::KILL-TIMEOUT-TEST.",
+       "+LPARALLEL-TEST::SLET-TEST....",
+       "+LPARALLEL-TEST::KERNEL-WORKER-CONTEXT-TEST..",
+       "+LPARALLEL-TEST::DEFPUN-MV-TEST....",
+       "+LPARALLEL-TEST::END-KERNEL-TEST....",
+       "+LPARALLEL-TEST::GRIND-FIXED-CAPACITY-QUEUE-NO-TIMEOUT-TEST....",
+       "+LPARALLEL-TEST::BASIC-THREADING-TEST..",
+       "+LPARALLEL-TEST::PMAP-INTO-BOUNDS-TEST...."
+      ],
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 119190,
+      "same": false,
+      "seconds": 145.33,
+      "size": 19105936,
+      "status": "ok",
+      "total": 119190
+     }
+    },
+    "status": "ok"
+   },
+   "metabang-bind": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "named-readtables": {
+    "baseline": {
+     "compressed": 13964928,
+     "exit": 0,
+     "seconds": 0.02,
+     "size": 47388288,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9507088,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 35262736,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7802056,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.02,
+      "size": 27856072,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 7802056,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 27856072,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 7637864,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 26741624,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 7637864,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "same": true,
+      "seconds": 0.02,
+      "size": 26676072,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "netaddr": {
+    "baseline": {
+     "compressed": 13309136,
+     "exit": 0,
+     "passed": 566531,
+     "seconds": 0.47,
+     "size": 44209344,
+     "status": "ok",
+     "total": 566531
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9310304,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.47,
+      "size": 34213984,
+      "status": "ok",
+      "total": 566531
+     },
+     "2": {
+      "compressed": 7605272,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.49,
+      "size": 26872856,
+      "status": "ok",
+      "total": 566531
+     },
+     "3": {
+      "compressed": 5966232,
+      "exit": 0,
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.5,
+      "size": 19532184,
+      "status": "ok",
+      "total": 566531
+     },
+     "4": {
+      "compressed": 5802072,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.49,
+      "size": 18253912,
+      "status": "ok",
+      "total": 566531
+     },
+     "5": {
+      "compressed": 5802072,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 566531,
+      "same": true,
+      "seconds": 0.52,
+      "size": 18253912,
+      "status": "ok",
+      "total": 566531
+     }
+    },
+    "status": "ok"
+   },
+   "nibbles": {
+    "baseline": {
+     "compressed": 13112416,
+     "exit": 0,
+     "passed": 134,
+     "seconds": 0.99,
+     "size": 43488352,
+     "status": "ok",
+     "total": 134
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244688,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 1.0,
+      "size": 33820688,
+      "status": "ok",
+      "total": 134
+     },
+     "2": {
+      "compressed": 7539696,
+      "exit": 0,
+      "passed": 134,
+      "same": true,
+      "seconds": 1.01,
+      "size": 26545136,
+      "status": "ok",
+      "total": 134
+     },
+     "3": {
+      "compressed": 7539680,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.0,
+      "size": 26479584,
+      "status": "ok",
+      "total": 134
+     },
+     "4": {
+      "compressed": 7375496,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.02,
+      "size": 25332360,
+      "status": "ok",
+      "total": 134
+     },
+     "5": {
+      "compressed": 7375496,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 134,
+      "same": true,
+      "seconds": 1.01,
+      "size": 25332360,
+      "status": "ok",
+      "total": 134
+     }
+    },
+    "status": "ok"
+   },
+   "parachute": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "parse-float": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "parse-number": {
+    "baseline": {
+     "compressed": 12948456,
+     "exit": 0,
+     "seconds": 0.0,
+     "size": 42832872,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9211864,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 33460184,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7506872,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 26217400,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5835072,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 18909504,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5703680,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17631232,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5703680,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17631232,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "puri": {
+    "baseline": {
+     "compressed": 13046792,
+     "exit": 0,
+     "seconds": 0.01,
+     "size": 43127824,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9211896,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 33656824,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7539656,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 26381256,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5900632,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.0,
+      "size": 19040600,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5736456,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17762312,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5736456,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 17762312,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   },
+   "run-time definitions": {
+    "baseline": {
+     "compressed": 11735032,
+     "exit": 0,
+     "passed": 5,
+     "seconds": 0.03,
+     "size": 37490680,
+     "status": "ok",
+     "total": 5
+    },
+    "kind": "program",
+    "levels": {
+     "1": {
+      "compressed": 8687168,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.03,
+      "size": 31166016,
+      "status": "ok",
+      "total": 5
+     },
+     "2": {
+      "compressed": 7047712,
+      "exit": 0,
+      "passed": 5,
+      "same": true,
+      "seconds": 0.03,
+      "size": 23890464,
+      "status": "ok",
+      "total": 5
+     },
+     "3": {
+      "compressed": 7047720,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.03,
+      "size": 23923240,
+      "status": "ok",
+      "total": 5
+     },
+     "4": {
+      "compressed": 6916296,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.03,
+      "size": 22743240,
+      "status": "ok",
+      "total": 5
+     },
+     "5": {
+      "compressed": 6916296,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 5,
+      "same": true,
+      "seconds": 0.04,
+      "size": 22743240,
+      "status": "ok",
+      "total": 5
+     }
+    },
+    "status": "ok"
+   },
+   "salza2": {
+    "baseline": {
+     "compressed": 13801216,
+     "exit": 0,
+     "passed": 21,
+     "seconds": 0.1,
+     "size": 46634752,
+     "status": "ok",
+     "total": 21
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9474344,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.1,
+      "size": 34902312,
+      "status": "ok",
+      "total": 21
+     },
+     "2": {
+      "compressed": 7769296,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.11,
+      "size": 27495632,
+      "status": "ok",
+      "total": 21
+     },
+     "3": {
+      "compressed": 6163064,
+      "exit": 0,
+      "passed": 21,
+      "same": true,
+      "seconds": 0.03,
+      "size": 20286072,
+      "status": "ok",
+      "total": 21
+     },
+     "4": {
+      "compressed": 5998880,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.03,
+      "size": 18942240,
+      "status": "ok",
+      "total": 21
+     },
+     "5": {
+      "compressed": 5998880,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 21,
+      "same": true,
+      "seconds": 0.03,
+      "size": 18942240,
+      "status": "ok",
+      "total": 21
+     }
+    },
+    "status": "ok"
+   },
+   "serapeum": {
+    "baseline": {
+     "compressed": 14981248,
+     "exit": 0,
+     "passed": 1931,
+     "seconds": 0.41,
+     "size": 50927760,
+     "status": "ok",
+     "total": 1931
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10261216,
+      "exit": 0,
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.41,
+      "size": 38769376,
+      "status": "ok",
+      "total": 1931
+     },
+     "2": {
+      "compressed": 8523280,
+      "exit": 0,
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.42,
+      "size": 30871048,
+      "status": "ok",
+      "total": 1931
+     },
+     "3": {
+      "compressed": 8523288,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.42,
+      "size": 30936600,
+      "status": "ok",
+      "total": 1931
+     },
+     "4": {
+      "compressed": 8523296,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.42,
+      "size": 30936600,
+      "status": "ok",
+      "total": 1931
+     },
+     "5": {
+      "compressed": 8523296,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 1931,
+      "same": true,
+      "seconds": 0.42,
+      "size": 30936600,
+      "status": "ok",
+      "total": 1931
+     }
+    },
+    "status": "ok"
+   },
+   "split-sequence": {
+    "baseline": {
+     "compressed": 13243552,
+     "exit": 0,
+     "passed": 141,
+     "seconds": 1.75,
+     "size": 44078232,
+     "status": "ok",
+     "total": 141
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244736,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 1.76,
+      "size": 34050112,
+      "status": "ok",
+      "total": 141
+     },
+     "2": {
+      "compressed": 7572456,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 1.74,
+      "size": 26577896,
+      "status": "ok",
+      "total": 141
+     },
+     "3": {
+      "compressed": 5900680,
+      "exit": 0,
+      "passed": 141,
+      "same": true,
+      "seconds": 1.71,
+      "size": 19368328,
+      "status": "ok",
+      "total": 141
+     },
+     "4": {
+      "compressed": 5769256,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 1.72,
+      "size": 17991720,
+      "status": "ok",
+      "total": 141
+     },
+     "5": {
+      "compressed": 5769256,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 141,
+      "same": true,
+      "seconds": 1.72,
+      "size": 17991720,
+      "status": "ok",
+      "total": 141
+     }
+    },
+    "status": "ok"
+   },
+   "str": {
+    "baseline": {
+     "compressed": 15737048,
+     "exit": 0,
+     "passed": 437,
+     "seconds": 0.01,
+     "size": 63545560,
+     "status": "ok",
+     "total": 438
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10196400,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.03,
+      "size": 39163296,
+      "status": "ok",
+      "total": 438
+     },
+     "2": {
+      "compressed": 8491344,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.03,
+      "size": 31756624,
+      "status": "ok",
+      "total": 438
+     },
+     "3": {
+      "compressed": 6885080,
+      "exit": 0,
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 24448728,
+      "status": "ok",
+      "total": 438
+     },
+     "4": {
+      "compressed": 6688160,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 23203232,
+      "status": "ok",
+      "total": 438
+     },
+     "5": {
+      "compressed": 6688160,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "passed": 437,
+      "same": true,
+      "seconds": 0.01,
+      "size": 23203232,
+      "status": "ok",
+      "total": 438
+     }
+    },
+    "status": "ok"
+   },
+   "trivia": {
+    "baseline": {
+     "compressed": 16654496,
+     "exit": 0,
+     "passed": 490,
+     "seconds": 0.26,
+     "size": 60727456,
+     "status": "ok",
+     "total": 490
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10359904,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.27,
+      "size": 40408160,
+      "status": "ok",
+      "total": 490
+     },
+     "2": {
+      "compressed": 8589088,
+      "exit": 0,
+      "passed": 490,
+      "same": true,
+      "seconds": 0.27,
+      "size": 32149280,
+      "status": "ok",
+      "total": 490
+     },
+     "3": {
+      "compressed": 8589088,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.26,
+      "size": 32149280,
+      "status": "ok",
+      "total": 490
+     },
+     "4": {
+      "compressed": 8589072,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.27,
+      "size": 32116496,
+      "status": "ok",
+      "total": 490
+     },
+     "5": {
+      "compressed": 8589072,
+      "exit": 0,
+      "kept": [
+       "the compiler",
+       "what CLOS knows of structures' slots"
+      ],
+      "passed": 490,
+      "same": true,
+      "seconds": 0.26,
+      "size": 32116496,
+      "status": "ok",
+      "total": 490
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-features": {
+    "baseline": {
+     "compressed": 14031392,
+     "exit": 0,
+     "passed": 10,
+     "seconds": 0.03,
+     "size": 49584664,
+     "status": "ok",
+     "total": 10
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 10163640,
+      "exit": 0,
+      "passed": 10,
+      "same": true,
+      "seconds": 0.06,
+      "size": 39916984,
+      "status": "ok",
+      "total": 10
+     },
+     "2": {
+      "compressed": 8491344,
+      "exit": 0,
+      "passed": 10,
+      "same": true,
+      "seconds": 0.06,
+      "size": 32411984,
+      "status": "ok",
+      "total": 10
+     },
+     "3": {
+      "compressed": 8524096,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.06,
+      "size": 32379200,
+      "status": "ok",
+      "total": 10
+     },
+     "4": {
+      "compressed": 8359896,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.06,
+      "size": 31166424,
+      "status": "ok",
+      "total": 10
+     },
+     "5": {
+      "compressed": 8359896,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": true,
+      "seconds": 0.06,
+      "size": 31166424,
+      "status": "ok",
+      "total": 10
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-garbage": {
+    "baseline": {
+     "compressed": 12981224,
+     "exit": 0,
+     "passed": 10,
+     "seconds": 0.03,
+     "size": 42898424,
+     "status": "ok",
+     "total": 11
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9211864,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.05,
+      "size": 33460184,
+      "status": "ok",
+      "total": 11,
+      "unsteady": true
+     },
+     "2": {
+      "compressed": 7506864,
+      "exit": 0,
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26184624,
+      "status": "ok",
+      "total": 11,
+      "unsteady": true
+     },
+     "3": {
+      "compressed": 7506880,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.03,
+      "size": 26250176,
+      "status": "ok",
+      "total": 11,
+      "unsteady": true
+     },
+     "4": {
+      "compressed": 7342672,
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 11,
+      "same": true,
+      "seconds": 0.04,
+      "size": 25004624,
+      "status": "ok",
+      "total": 11,
+      "unsteady": true
+     },
+     "5": {
+      "compressed": 7342672,
+      "diff": [
+       "@@ -8,3 +8,2 @@",
+       "- TRIVIAL-GARBAGE-TESTS::FINALIZERS.3 TRIVIAL-GARBAGE-TESTS::FINALIZERS.4",
+       "-Test TRIVIAL-GARBAGE-TESTS::FINALIZERS.5 failed",
+       "-Form: (TRIVIAL-GARBAGE-TESTS::TEST-FINALIZERS 5 :ADD-AGAIN)",
+       "+Test TRIVIAL-GARBAGE-TESTS::FINALIZERS.3 failed",
+       "+Form: (TRIVIAL-GARBAGE-TESTS::TEST-FINALIZERS 5)",
+       "@@ -13 +12,2 @@",
+       "-1 out of 11 total tests failed: TRIVIAL-GARBAGE-TESTS::FINALIZERS.5.",
+       "+ TRIVIAL-GARBAGE-TESTS::FINALIZERS.4 TRIVIAL-GARBAGE-TESTS::FINALIZERS.5",
+       "+1 out of 11 total tests failed: TRIVIAL-GARBAGE-TESTS::FINALIZERS.3."
+      ],
+      "exit": 0,
+      "kept": [
+       "the compiler"
+      ],
+      "passed": 10,
+      "same": false,
+      "seconds": 0.03,
+      "size": 25004624,
+      "status": "ok",
+      "total": 11
+     }
+    },
+    "status": "ok"
+   },
+   "trivial-gray-streams": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "uuid": {
+    "kind": "library",
+    "reason": "its system definition has no tests to run",
+    "status": "untested"
+   },
+   "yason": {
+    "baseline": {
+     "compressed": 13177976,
+     "exit": 0,
+     "seconds": 0.08,
+     "size": 43717752,
+     "status": "ok"
+    },
+    "kind": "library",
+    "levels": {
+     "1": {
+      "compressed": 9244736,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.09,
+      "size": 33984576,
+      "status": "ok"
+     },
+     "2": {
+      "compressed": 7572488,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.08,
+      "size": 26643464,
+      "status": "ok"
+     },
+     "3": {
+      "compressed": 5933464,
+      "exit": 0,
+      "same": true,
+      "seconds": 0.01,
+      "size": 19499416,
+      "status": "ok"
+     },
+     "4": {
+      "compressed": 5769280,
+      "exit": 0,
+      "kept": [
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 18122816,
+      "status": "ok"
+     },
+     "5": {
+      "compressed": 5769280,
+      "exit": 0,
+      "kept": [
+       "CLOS",
+       "the evaluator"
+      ],
+      "same": true,
+      "seconds": 0.0,
+      "size": 18122816,
+      "status": "ok"
+     }
+    },
+    "status": "ok"
+   }
+  },
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "platform": {
+   "arch": "x86-64",
+   "date": "2026-12-31",
+   "os": "Linux",
+   "polaroid": "ce365db",
+   "sbcl": "2.7.0"
+  }
+ }
+]

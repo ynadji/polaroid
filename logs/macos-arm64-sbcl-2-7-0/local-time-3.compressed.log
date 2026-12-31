@@ -1,0 +1,61 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+WARNING: System definition file #P"/Users/runner/quicklisp/dists/quicklisp/software/fiasco-20200610-git/fiasco.asd" contains definition for system "fiasco-self-tests". Please only define "fiasco" and secondary systems with a name starting with "fiasco/" (e.g. "fiasco/test") in that file.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/local-time-3.stage:
+writing 2048 bytes from the static space at 0x7000200000
+writing 0 bytes from the fixedobj space at 0x7000300000
+writing 47316992 bytes from the dynamic space at 0x8003000000
+writing 3600 bytes from the read-only space at 0x7000000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: stripped the debug info of 23432 components
+; polaroid: 21332 of them now share one saying nothing
+; polaroid: pass 1: 500 generic functions and 774 classes alive, 1063 more methods
+; polaroid: pass 2: 563 generic functions and 800 classes alive, 127 more methods
+; polaroid: pass 3: 622 generic functions and 840 classes alive, 138 more methods
+; polaroid: pass 4: 630 generic functions and 842 classes alive, 17 more methods
+; polaroid: pass 5: 677 generic functions and 844 classes alive, 71 more methods
+; polaroid: pass 6: 707 generic functions and 847 classes alive, 57 more methods
+; polaroid: pass 7: 729 generic functions and 850 classes alive, 26 more methods
+; polaroid: pass 8: 829 generic functions and 870 classes alive, 131 more methods
+; polaroid: pass 9: 841 generic functions and 888 classes alive, 31 more methods
+; polaroid: pass 10: 843 generic functions and 888 classes alive, 2 more methods
+; polaroid: pass 11: 844 generic functions and 888 classes alive, 1 more methods
+; polaroid: pass 12: 844 generic functions and 888 classes alive, 0 more methods
+; polaroid: removed 484 methods
+; polaroid: round 1 dropped 13399 symbols and 3053 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: worked out dispatch for 273776 cases and 40 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3688 of its functions
+; polaroid: stripped the debug info of 18959 components
+; polaroid: 17582 of them now share one saying nothing
+; polaroid: pass 1: 550 generic functions and 717 classes alive, 1147 more methods
+; polaroid: pass 2: 644 generic functions and 779 classes alive, 204 more methods
+; polaroid: pass 3: 670 generic functions and 803 classes alive, 52 more methods
+; polaroid: pass 4: 673 generic functions and 803 classes alive, 5 more methods
+; polaroid: pass 5: 714 generic functions and 804 classes alive, 61 more methods
+; polaroid: pass 6: 744 generic functions and 807 classes alive, 57 more methods
+; polaroid: pass 7: 766 generic functions and 810 classes alive, 26 more methods
+; polaroid: pass 8: 836 generic functions and 829 classes alive, 100 more methods
+; polaroid: pass 9: 843 generic functions and 829 classes alive, 7 more methods
+; polaroid: pass 10: 844 generic functions and 829 classes alive, 1 more methods
+; polaroid: pass 11: 844 generic functions and 829 classes alive, 0 more methods
+; polaroid: removed 4 methods
+; polaroid: round 1 dropped 5429 symbols and 262 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 65536 bytes into 584 at level 9
+compressed 0 bytes into 9 at level 9
+compressed 20840448 bytes into 3614397 at level 9
+compressed 65536 bytes into 1319 at level 9
+compressed 0 bytes into 9 at level 9

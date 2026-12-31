@@ -1,0 +1,4 @@
+**********************************
+End cl-base64 tests test
+Errors detected in this test: 0 
+Successes this test:11603

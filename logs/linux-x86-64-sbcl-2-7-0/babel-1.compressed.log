@@ -1,0 +1,37 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1072+24368+25936... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/babel-1.stage:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1406976 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 21364736 bytes from the dynamic space at 0x1200000000
+writing 9464896 bytes from the read-only space at 0x11ff6f8000
+writing 14610432 bytes from the text space at 0xb800000000
+done]
+; polaroid: stripped the debug info of 24370 components
+; polaroid: found 20838 calls that 9071 pieces of code make and the collector was not told of
+; polaroid: pass 1: 658 generic functions and 844 classes alive, 1304 more methods
+; polaroid: pass 2: 722 generic functions and 879 classes alive, 136 more methods
+; polaroid: pass 3: 849 generic functions and 904 classes alive, 190 more methods
+; polaroid: pass 4: 883 generic functions and 928 classes alive, 55 more methods
+; polaroid: pass 5: 885 generic functions and 928 classes alive, 2 more methods
+; polaroid: pass 6: 886 generic functions and 928 classes alive, 1 more methods
+; polaroid: pass 7: 886 generic functions and 928 classes alive, 0 more methods
+; polaroid: removed 479 methods
+; polaroid: round 1 dropped 10974 symbols and 2730 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 1114112 bytes into 276293 at level 9
+compressed 32768 bytes into 442 at level 9
+compressed 16547840 bytes into 2234200 at level 9
+compressed 4882432 bytes into 1728309 at level 9
+compressed 12582912 bytes into 3054172 at level 9

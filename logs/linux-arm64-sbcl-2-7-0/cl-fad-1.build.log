@@ -1,0 +1,33 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/cl-fad-1.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 35520512 bytes from the dynamic space at 0x1000000000
+writing 8849776 bytes from the read-only space at 0xfff780000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: stripped the debug info of 23738 components
+; polaroid: pass 1: 474 generic functions and 776 classes alive, 993 more methods
+; polaroid: pass 2: 555 generic functions and 812 classes alive, 240 more methods
+; polaroid: pass 3: 646 generic functions and 861 classes alive, 280 more methods
+; polaroid: pass 4: 665 generic functions and 864 classes alive, 27 more methods
+; polaroid: pass 5: 706 generic functions and 865 classes alive, 61 more methods
+; polaroid: pass 6: 736 generic functions and 868 classes alive, 57 more methods
+; polaroid: pass 7: 758 generic functions and 871 classes alive, 26 more methods
+; polaroid: pass 8: 858 generic functions and 891 classes alive, 131 more methods
+; polaroid: pass 9: 870 generic functions and 909 classes alive, 31 more methods
+; polaroid: pass 10: 872 generic functions and 909 classes alive, 2 more methods
+; polaroid: pass 11: 873 generic functions and 909 classes alive, 1 more methods
+; polaroid: pass 12: 873 generic functions and 909 classes alive, 0 more methods
+; polaroid: removed 537 methods
+; polaroid: round 1 dropped 10904 symbols and 3182 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
