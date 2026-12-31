@@ -4,8 +4,8 @@ A treeshaker for SBCL. `polaroid:deliver` saves an executable containing only
 what the program can reach, in the manner of LispWorks' `deliver`.
 
 Written against SBCL 2.6.7 on arm64 macOS, and it leans on SBCL's internals.
-It also passes its checks on 2.6.6 and 2.7.0 (see the end); expect to adjust
-it for a release further away. It does not yet run on x86-64; see Status.
+It also passes its checks on 2.6.6 and 2.7.0 (see the end), and on Linux,
+arm64 and x86-64; expect to adjust it for a release further away.
 
 ## Where it stands
 
@@ -494,16 +494,83 @@ the code deals with it:
   collection, through an image whose packages are empty. It is stopped for
   the duration (`process.lisp`).
 
+## On x86-64
+
+On arm64 the collector is told of every reference there is, and shaking can
+go by what it finds. On x86-64 SBCL leaves three kinds out, each safe to
+leave out for as long as packages hold every symbol, which is what shaking
+undoes; and saving an image there needs what removing the compiler would
+take. Each was found by a delivered program crashing.
+
+- **Calls to permanent names** (`cells.lisp`). A symbol there has no cell
+  for its function. Code calls through a table of addresses outside the
+  heap, and lists the entries it calls through, so that the collector keeps
+  their names. It does not list the ones SBCL takes to be permanent: every
+  function of `COMMON-LISP` and the exported ones of sixteen of its own
+  packages, 19,000 of the 54,000 calls in a fresh image. So before a shake
+  the machine code of every function is read for the calls it makes, and
+  the lists are completed. What SBCL does list is the check: the first time
+  through, every call it records has to be among those found, or delivery
+  stops rather than guess.
+- **Calls from C.** The runtime calls thirteen functions through entries
+  whose numbers it was built knowing: the one that signals an error a trap
+  has found, the two around a collection, the ones for running out of stack
+  or heap. A name dropped gives its entry up to the next function defined,
+  and the runtime calls that. They are kept by name.
+- **Jumps from assembly.** The routines for arithmetic on numbers of any
+  kind jump straight to the function that does the work, `%negate` or
+  `two-arg-<`, by its address. With the compiler in the image something
+  else mentions those names; without, nothing does. The routines' code is
+  read for where it jumps, and what is there is kept.
+- **The disassembler.** SBCL packs code down as it saves an image, and to
+  move a function it reads its machine code for what moving changes. So
+  delivery needs the disassembler to its last step, and removing the
+  compiler spares it. Up to SBCL 2.5 what the disassembler knows of an
+  instruction hangs off the symbol that names it, and those symbols are
+  kept too. In a program delivered without the compiler, what it knows of
+  the instructions, most of a megabyte, is forgotten the moment saving has
+  read the code; its functions stay. Such a program cannot save an image of
+  itself, and says so if it tries.
+
+Two things are kept differently:
+
+- A class's layout lives in a space of its own, and a store into one has to
+  be reported to the collector the way SBCL's own are, or what was stored is
+  collected.
+- A function's debug information also lists the instructions in it that may
+  fault and are meant to: code that reads through a pointer without asking
+  first whether anything is there, and leaves the runtime to see that the
+  fault was provided for. Some nine hundred pieces of code have such a
+  list, and the function a new thread starts in is among them. From level
+  2, code shares one debug information that says nothing; those nine
+  hundred keep their own.
+
+`examples/kernel.lisp` is a program that goes to all of these places.
+
+Sizes there, SBCL 2.7.0 on Linux, each program behaving at every level as it
+does saved without delivery:
+
+| program | as saved | level 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| hello-world | 37.3 MB | 30.5 | 23.3 | 15.7 | 13.1 | 10.0 |
+| kernel calls | 37.4 MB | 31.1 | 23.9 | 16.5 | 13.6 | 10.5 |
+| core utilities | 37.5 MB | 30.6 | 23.3 | 15.9 | 14.6 | 10.0 |
+
+cleek, delivered with its compiler, is 36.4 MB of 76.3 and passes its 212
+cases. The same programs pass on SBCL 2.5.10 and on `master`.
+
+All of this is for SBCL as it is built for Linux, with code in a space of
+its own. Built otherwise, x86-64 code calls through the table in another
+form, which polaroid does not read; the check stops such a delivery before
+it shakes anything.
+
 ## Open
 
-- SBCL 2.5.10 at level 4. hello-world delivered there does not start when
-  it has no terminal to open: eleven nested errors before the first line of
-  the program. Levels 3 and 5 are well, and so is 2.7.0 at every level. The
-  first run of the full matrix found it; the cause is not known.
-- x86-64. SBCL there has no cell between a symbol and its function
-  (`:linkage-space`), and polaroid does not load. The cell is used in some
-  twenty-five places of seven files: the shake, the census, the walk that
-  finds who calls the compiler, and the removal of CLOS.
+- x86-64 keeps the disassembler's functions in a program delivered without
+  the compiler, because saving needs them; only its tables go. Drawing up
+  early the lists that saving makes with it, so that the last rounds could
+  drop it whole, gave a program that crashed printing a float: the lists
+  were out of date by the time they were used.
 - Wiping the stack in the forked child between the fork and the call it was
   forked for makes the child crash on return. It is not done there, and why
   it fails is not understood (`call-in-child` in `process.lisp`).
@@ -553,8 +620,10 @@ Continuous integration makes it for Linux and macOS and puts it on the
 
 A row is a program or a library:
 
-- hello-world, the core utilities, and `examples/dynamic.lisp`, a program
-  that defines classes, methods and functions as it runs;
+- hello-world, the core utilities, `examples/dynamic.lisp`, a program that
+  defines classes, methods and functions as it runs, and
+  `examples/kernel.lisp`, one that goes where only SBCL's runtime and
+  assembly routines call;
 - the test suites of the libraries in `conformance/status/libraries.txt`,
   fifty of the most used of Quicklisp.
 
@@ -584,14 +653,22 @@ Where it works:
 
 - **macOS, arm64**: what polaroid is written on.
 - **Linux, arm64**: as macOS; images are about a tenth larger.
-- **Linux, x86-64**: not yet; polaroid does not load. SBCL there keeps a
-  symbol's function in the symbol and calls it through a table of its own
-  (`:linkage-space`), where on arm64 a cell stands between the two, and
-  polaroid is written around the cell.
+- **Linux, x86-64**: since the changes described under "On x86-64".
 
 Suites that start threads or watch the clock do not behave the same twice.
 One that differs from itself undelivered is run again, and so is the
 undelivered one, before the difference is believed.
+
+The first run of the full matrix found that hello-world on SBCL 2.5.10 at
+level 4 did not start with no terminal to open. CLOS chooses, for a generic
+function with few methods on few classes, to dispatch through a decision
+tree generated for just those methods. The trees are generated while there
+is a compiler, but the last shake takes more methods away, and the tree for
+what is left is another tree. Starting with no terminal, 2.5.10 calls
+`output-stream-p`, which is generic there; two of its three methods had
+gone with the classes they were for, and a program without an evaluator
+cannot generate anything. Without an evaluator CLOS is now given a tree
+only where the tree is to be had, and a table otherwise.
 
 What the page found in its first day, all of it since fixed, came of one
 cause: stripping debug information changes what a function answers when
