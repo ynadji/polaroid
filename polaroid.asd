@@ -7,6 +7,7 @@
   :components ((:file "package")
                (:file "census")
                (:file "collect")
+               (:file "cells")
                (:file "process")
                (:file "debug-info")
                (:file "symbols")

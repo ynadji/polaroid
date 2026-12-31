@@ -74,6 +74,11 @@ as the key lives, which comes to the key holding the value."
         (all (sb-impl::symtbl-cells (sb-impl::package-external-symbols package))))
       ;; One table lists every function cell with a list for a name.
       (all (car sb-impl::*fdefns*))
+      ;; Where calls go through a table, another lists whose each entry is.
+      #+#.(polaroid::built-with :linkage-space)
+      (sb-int:dovector (names sb-vm::*linkage-name-map*)
+        (unless (eql names 0)
+          (all names)))
       ;; CLOS interns its tables of slot names.
       (when (clos-present-p)
         (all (sb-impl::hash-table-pairs sb-pcl::*pv-tables*))
@@ -126,7 +131,7 @@ or (:MACROS) for every macro's expander."
                     (when home
                       (do-symbols (symbol home)
                         (when (eq (symbol-package symbol) home)
-                          (let ((cell (sb-int:find-fdefn symbol)))
+                          (let ((cell (symbol-function-holder symbol)))
                             (when cell (push cell cells))))))
                     cells))
                  (:macros
@@ -139,7 +144,7 @@ or (:MACROS) for every macro's expander."
                   (let ((object (and symbol
                                      (ecase kind
                                        (:symbol symbol)
-                                       (:function (sb-int:find-fdefn symbol))
+                                       (:function (symbol-function-holder symbol))
                                        (:value (and (boundp symbol) (symbol-value symbol)))
                                        (:class (and (clos-present-p)
                                                     (find-class symbol nil)))))))
@@ -189,7 +194,9 @@ a function is reached only from what calls it or holds it as an object."
               (setf (aref sizes node) (object-size object)
                     (aref start node) (fill-pointer edges))
               (when (or (< sb-vm:static-space-start address *static-space-end*)
-                        (< sb-vm:static-code-space-start address sb-vm:static-code-space-end))
+                        #+#.(polaroid::built-having "STATIC-CODE-SPACE-START" "SB-VM")
+                        (< sb-vm:static-code-space-start address
+                           sb-vm:static-code-space-end))
                 (push node root-nodes))
               (cond ((eq ignored :all))
                     ((and (sb-kernel:funcallable-instance-p object)
@@ -209,10 +216,16 @@ a function is reached only from what calls it or holds it as an object."
                     (t
                      (dolist (referent (referenced-objects object))
                        (edge referent ignored))
-                     ;; A symbol names a function through a cell of its own.
+                     ;; A symbol names a function through a cell of its
+                     ;; own, or holds it.
                      (when (and symbols-hold-functions (symbolp object) object)
-                       (let ((cell (sb-int:find-fdefn object)))
-                         (when cell (edge cell ignored))))))
+                       (let ((holder (symbol-function-holder object)))
+                         (when holder (edge holder ignored))))
+                     ;; Code holds the names it calls through the table.
+                     #+#.(polaroid::built-with :linkage-space)
+                     (when (typep object 'sb-kernel:code-component)
+                       (dolist (cell (called-cells object))
+                         (edge cell ignored)))))
               (dolist (referent (gethash object behalf))
                 (edge referent ignored)))))
         (dolist (root roots)

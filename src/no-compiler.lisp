@@ -590,13 +590,31 @@ info that says so is stripped."
 ever compiles: the global database, lambda list parsing, policies, lexical
 environments, and the tables the debugger reads.")
 
+(defparameter *what-saving-needs-of-the-compiler*
+  (or #+#.(polaroid::built-with :immobile-space)
+      '("DISASSEM" "TARGET-INSTS" ";INSTS")
+      '())
+  "Files under src/compiler/ that SAVE-LISP-AND-DIE needs, and so delivery
+itself, to its last step.  Where SBCL keeps code in a space of its own and
+packs it down as it saves, on x86-64, it reads the machine code of every
+function for the instructions that refer to something by its distance, which
+moving the code changes: that is the disassembler, and the tables that tell
+it one instruction from another.  What is still wanted when the image is
+saved is delivered, so there a program without the compiler carries these
+functions all the same; the tables are forgotten once saving has used them
+(FORGET-INSTRUCTIONS-ONCE-READ).  Drawing the lists up before the last
+rounds, so as to let all of it go in them, was tried: the lists were out of
+date by the time they were used.")
+
 (defun compiler-file-p (namestring)
   (search "SRC;COMPILER;" namestring))
 
 (defun compiler-proper-file-p (namestring)
   (and (compiler-file-p namestring)
        (notany (lambda (name) (search name namestring))
-               *runtime-support-in-the-compiler*)))
+               *runtime-support-in-the-compiler*)
+       (notany (lambda (name) (search name namestring))
+               *what-saving-needs-of-the-compiler*)))
 
 (defun function-code (function)
   (let ((function (sb-kernel:%fun-fun function)))
@@ -605,17 +623,9 @@ environments, and the tables the debugger reads.")
 
 (defun cell-origin (cell)
   "The source file of the function in the function cell CELL, if known."
-  (let* ((function (sb-kernel:fdefn-fun cell))
+  (let* ((function (cell-function cell))
          (code (and function (function-code function))))
     (car (and code (gethash code *code-origins*)))))
-
-(defun called-cells (code)
-  "The function cells CODE refers to: what it calls by name."
-  (loop for index from sb-vm:code-constants-offset
-          below (sb-kernel:code-header-words code)
-        for constant = (sb-kernel:code-header-ref code index)
-        when (sb-kernel:fdefn-p constant)
-          collect constant))
 
 (defun symbols-in-data (code)
   "The symbols that appear as data in CODE's constants, alone or inside list
@@ -705,19 +715,22 @@ of each node's component number and the number of components."
                (setf (gethash (car cons) *code-origins*) (cons "?" "?")))
              (setf (car cons) nil))))
 
-(defun node-symbol (node)
-  "The symbol a node of the call graph is named for: itself for a macro, and
-for a function cell the symbol in its name, as FOO is in (SETF FOO)."
-  (if (symbolp node)
-      node
-      (let ((name (sb-kernel:fdefn-name node)))
+(defun node-symbol (macro name)
+  "The symbol a node of the call graph is named for: NAME itself if the node
+is a MACRO, and for a function cell the symbol in its name, as FOO is in
+(SETF FOO)."
+  (if macro
+      name
+      (let ((name (cell-name name)))
         (if (consp name) (second name) name))))
 
 (defun undefine-compiler-proper (kept &key verbose (calls-by-name t))
   "Undefine each function and macro from the compiler's own files that no
 kept code calls or names; see above for what is kept.  Those named by a
 symbol in the table KEPT are left alone.  Returns the number undefined."
-  (let ((nodes '())                     ; (function-cell-or-macro-symbol . code)
+  ;; A node is (MACRO NAME . CODE): for a macro its symbol and its expander's
+  ;; code, for a function its cell, which may itself be a symbol, and its code.
+  (let ((nodes '())
         (cell-node (make-hash-table :test 'eq))
         (macro-node (make-hash-table :test 'eq)))
     ;; The nodes: function cells and macros whose code comes from the
@@ -725,30 +738,23 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
     (flet ((proper-code (code)
              (let ((origin (and code (car (gethash code *code-origins*)))))
                (and origin (compiler-proper-file-p origin) code))))
-      (let ((cells '()))
-        (sb-vm:map-allocated-objects
-         (lambda (object widetag size)
-           (declare (ignore size))
-           (when (= widetag sb-vm:fdefn-widetag)
-             (push object cells)))
-         :all)
-        (loop for cons on cells
-              do (let* ((cell (car cons))
-                        (function (sb-kernel:fdefn-fun cell))
-                        (code (proper-code (and function (function-code function)))))
-                   (when code
-                     (push (cons cell code) nodes))
-                   (setf (car cons) nil))))
+      (loop for cons on (all-cells)
+            do (let* ((cell (car cons))
+                      (function (cell-function cell))
+                      (code (proper-code (and function (function-code function)))))
+                 (when code
+                   (push (list* nil cell code) nodes))
+                 (setf (car cons) nil)))
       (do-all-symbols (symbol)
         (let ((code (proper-code (macro-expander-code symbol))))
           (when (and code (not (gethash symbol macro-node)))
             (setf (gethash symbol macro-node) t)
-            (push (cons symbol code) nodes)))))
+            (push (list* t symbol code) nodes)))))
     (setf nodes (coerce nodes 'vector))
     (clrhash macro-node)
-    (loop for (name . nil) across nodes
+    (loop for (macro name . nil) across nodes
           for index from 0
-          do (setf (gethash name (if (symbolp name) macro-node cell-node)) index))
+          do (setf (gethash name (if macro macro-node cell-node)) index))
     (let* ((count (length nodes))
            (successors (make-array count :initial-element '()))
            (predecessors (make-array count :initial-element '()))
@@ -764,7 +770,7 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
                  (let ((index (gethash symbol macro-node)))
                    (when index (funcall function index)))
                  (when by-name
-                   (let* ((cell (sb-int:find-fdefn symbol))
+                   (let* ((cell (name-cell symbol))
                           (index (and cell (gethash cell cell-node))))
                      (when index (funcall function index)))))))
         ;; The doors: nodes that code from anywhere else refers to, and
@@ -779,11 +785,11 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
                      (map-references (lambda (index) (setf (sbit door index) 1))
                                      code calls-by-name)))
                  *code-origins*)
-        (loop for (name . nil) across nodes
+        (loop for (macro name . nil) across nodes
               for index from 0
-              do (when (nth-value 1 (gethash (node-symbol name) kept))
+              do (when (nth-value 1 (gethash (node-symbol macro name) kept))
                    (setf (sbit door index) 1)))
-        (loop for (nil . code) across nodes
+        (loop for (nil nil . code) across nodes
               for index from 0
               do (map-references (lambda (target)
                                    (unless (or (= target index)
@@ -834,20 +840,20 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
                          (setf (sbit reached callee) 1)
                          (push callee frontier)))))
           (loop for entry across nodes
-                for (name . nil) = entry
+                for (macro name . nil) = entry
                 for index from 0
                 do (when (zerop (sbit reached index))
                      (when verbose
                        (format t "~&;   undefining ~s~%"
-                               (if (symbolp name) name (sb-kernel:fdefn-name name))))
-                     (if (symbolp name)
+                               (if macro name (cell-name name))))
+                     (if macro
                          (sb-ext:without-package-locks (fmakunbound name))
-                         (sb-kernel:fdefn-makunbound name))
+                         (cell-makunbound name))
                      (incf undefined))
                    ;; Leave nothing lying about that holds these: what is
                    ;; not undefined is for the collector to judge, and it
                    ;; would find every one of them referenced from here.
-                   (setf (car entry) nil (cdr entry) nil))
+                   (setf (cadr entry) nil (cddr entry) nil))
           (clrhash cell-node)
           (clrhash macro-node)
           undefined)))))

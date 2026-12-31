@@ -56,7 +56,7 @@ whose directory is OWN, and not unknown."
 *CODE-ORIGINS*, and means most after a shake, when what is in it is alive."
   (let ((cells (loop for (package name) in names
                      for symbol = (and (find-package package) (find-symbol name package))
-                     for cell = (and symbol (sb-int:find-fdefn symbol))
+                     for cell = (and symbol (name-cell symbol))
                      when cell collect cell))
         (own (own-source-directory))
         (found '()))
@@ -65,7 +65,7 @@ whose directory is OWN, and not unknown."
                  (when (program-origin-p origin own)
                    (dolist (cell (called-cells code))
                      (when (member cell cells :test #'eq)
-                       (pushnew (list (sb-kernel:fdefn-name cell) (cdr origin))
+                       (pushnew (list (cell-name cell) (cdr origin))
                                 found :test #'equal)))))
                *code-origins*))
     found))

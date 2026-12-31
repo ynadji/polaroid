@@ -10,6 +10,54 @@
   "SBCL's C runtime looks these up by name when saving an image.  Nothing in
 Lisp need refer to them, so nothing would keep them.")
 
+(defparameter *functions-the-runtime-calls*
+  '("SUB-GC" "POST-GC" "INTERNAL-ERROR" "CONTROL-STACK-EXHAUSTED-ERROR"
+    "BINDING-STACK-EXHAUSTED-ERROR" "ALIEN-STACK-EXHAUSTED-ERROR"
+    "HEAP-EXHAUSTED-ERROR" "UNDEFINED-ALIEN-VARIABLE-ERROR"
+    "MEMORY-FAULT-ERROR" "UNHANDLED-TRAP-ERROR" "HANDLE-BREAKPOINT"
+    "HANDLE-SINGLE-STEP-TRAP" "ENTER-ALIEN-CALLBACK" "ENTER-FOREIGN-CALLBACK")
+  "SBCL's C runtime calls the functions of SBCL's with these names: to
+collect, to signal an error a trap has found, to run a callback.  Where a
+name has a cell, the runtime finds the function through a list of symbols
+that nothing collects.  On x86-64 it calls through an entry of the table of
+entries, at an index it was built knowing, and nothing in the heap says so:
+were the name dropped, the entry would be given to the next function
+defined, and the runtime would call that.")
+
+(defun runtime-entry-points ()
+  "The symbols *FUNCTIONS-THE-RUNTIME-CALLS* names, where they have to be
+kept for the runtime to find their functions."
+  (or #+#.(polaroid::built-with :linkage-space)
+      (let ((symbols '()))
+        (dolist (package (list-all-packages) symbols)
+          (when (sbcl-package-p package)
+            (dolist (name *functions-the-runtime-calls*)
+              (multiple-value-bind (symbol found) (find-symbol name package)
+                (when (and found (eq (symbol-package symbol) package)
+                           (fboundp symbol))
+                  (push symbol symbols)))))))
+      '()))
+
+(defun instruction-names ()
+  "The symbols the disassembler's knowledge of each instruction hangs off,
+where SBCL keeps code in a space of its own and so reads machine code as it
+saves; see *WHAT-SAVING-NEEDS-OF-THE-COMPILER*.  Up to SBCL 2.5 that
+knowledge is a property of the symbol that names the instruction, and to
+drop the name of an instruction nothing mentions is to leave saving unable
+to tell where the instruction after one of those starts.  Later SBCLs have
+one list of them all, and there this finds nothing."
+  (or #+#.(polaroid::built-with :immobile-space)
+      (let* ((variable (find-symbol "*BACKEND-INSTRUCTION-SET-PACKAGE*" "SB-ASSEM"))
+             (package (and variable (boundp variable) (symbol-value variable)))
+             (property (find-symbol "INSTRUCTIONS" "SB-DISASSEM"))
+             (names '()))
+        (when (and (packagep package) property)
+          (do-symbols (symbol package)
+            (when (get symbol property)
+              (push symbol names))))
+        names)
+      '()))
+
 (defun kept-symbols (&key packages externals symbols)
   "A table of the symbols to keep whatever happens: every symbol of PACKAGES,
 the external symbols of EXTERNALS, and each of SYMBOLS."
@@ -32,6 +80,13 @@ the external symbols of EXTERNALS, and each of SYMBOLS."
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when found
                  (setf (gethash symbol kept) t))))
+    (dolist (symbol (runtime-entry-points))
+      (setf (gethash symbol kept) t))
+    (dolist (symbol (instruction-names))
+      (setf (gethash symbol kept) t))
+    #+#.(polaroid::built-with :linkage-space)
+    (dolist (symbol (assembly-routine-callees))
+      (setf (gethash symbol kept) t))
     kept))
 
 (defun canaries (designators)
@@ -161,17 +216,30 @@ has had CLOS taken out, and its classes and slot tables are left alone."
 KEPT and from whatever is live when this is called.
 
 Methods that cannot be called go first.  Then come the rounds of
-SHAKE-ROUNDS.
+SHAKE-ROUNDS.  Before either, code is made to say what it calls, where the
+collector is not otherwise told.
 
 EXPLAIN is a list of (PACKAGE-NAME SYMBOL-NAME).  With it, the image is not
 shaken to completion: after one round, a path of references from a root is
 printed for each of those symbols still alive, and SHAKE returns NIL."
   (let ((*detached-error-reporter* #'report-detached-error))
-    (flush-clos-caches :keep-generators keep-generators)
-    (let ((removed (on-a-clean-stack
-                    (drop-dead-methods kept :verbose verbose))))
-      (when verbose
-        (format t "~&; polaroid: removed ~d methods~%" removed)))
+    (flet ((record-calls ()
+             ;; See cells.lisp.  By name, so that this function does not
+             ;; hold what reads machine code through the last collection.
+             (multiple-value-bind (calls pieces)
+                 (on-a-clean-stack (call-named "RECORD-CALLS"))
+               (when (and verbose (plusp calls))
+                 (format t "~&; polaroid: found ~d calls that ~d pieces of code ~
+                            make and the collector was not told of~%"
+                         calls pieces)))))
+      (record-calls)
+      (flush-clos-caches :keep-generators keep-generators)
+      (let ((removed (on-a-clean-stack
+                      (drop-dead-methods kept :verbose verbose))))
+        (when verbose
+          (format t "~&; polaroid: removed ~d methods~%" removed)))
+      ;; Again: taking methods out may have had code to generate.
+      (record-calls))
     (shake-rounds kept :verbose verbose :explain explain)))
 
 (defun shake-alone (kept &key verbose explain keep-generators)

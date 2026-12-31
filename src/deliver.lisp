@@ -271,6 +271,7 @@ With CENSUS, print what the image is made of once it has been shaken."
                                :census census
                                :compression compression
                                :remains remains
+                               :compiler compiler
                                :evaluator eval
                                :clos clos
                                :frozen frozen)))))))))))

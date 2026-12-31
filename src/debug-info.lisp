@@ -248,6 +248,21 @@ anonymous getters left a program unable to define such a structure."
      (and (functionp dispatcher)
           (list (sb-kernel:fun-code-header (sb-kernel:%fun-fun dispatcher)))))))
 
+(defun expected-faults-slot ()
+  "Where a component's debug info lists the instructions that may fault and
+are meant to, or NIL if this SBCL's has no such list.  On x86-64 some code
+reads through a pointer without first asking whether there is anything
+there, and the runtime, handed the fault, looks here to see that it was
+provided for.  The function a new thread starts in does.  This is not debug
+information, for all that it is kept with it: a component that has such a
+list has to keep it, or the first thread started ends the program."
+  (let ((slot (find "EH-LOCS"
+                    (sb-kernel:dd-slots (sb-kernel:find-defstruct-description
+                                         'sb-c::compiled-debug-info))
+                    :key (lambda (slot) (symbol-name (sb-kernel:dsd-name slot)))
+                    :test #'string=)))
+    (and slot (sb-kernel:dsd-index slot))))
+
 (defun share-debug-info (keep-type-p)
   "Give every component none of whose functions has a docstring or a type
 worth keeping one of a handful of shared debug infos, by its number of functions, in place of
@@ -255,13 +270,17 @@ its own.  Returns how many components now share."
   (let ((start (function-slots-start))
         (shared (make-hash-table))
         (named (components-known-by-name))
+        (faults (expected-faults-slot))
         (components '()))
     (sb-vm:map-allocated-objects
      (lambda (object widetag size)
        (declare (ignore size))
        (when (and (= widetag sb-vm:code-header-widetag)
                   (typep (sb-kernel:%code-debug-info object) 'sb-c::compiled-debug-info)
-                  (not (member object named :test #'eq)))
+                  (not (member object named :test #'eq))
+                  (not (and faults
+                            (sb-kernel:%instance-ref (sb-kernel:%code-debug-info object)
+                                                     faults))))
          (push object components)))
      :all)
     (let ((count 0))

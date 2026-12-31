@@ -182,7 +182,16 @@ hold markers rather than objects can look like pointers to nowhere."
          (or (< sb-vm:dynamic-space-start address
                 (+ sb-vm:dynamic-space-start (sb-ext:dynamic-space-size)))
              (< sb-vm:static-space-start address *static-space-end*)
-             (< sb-vm:static-code-space-start address sb-vm:static-code-space-end)))))
+             #+#.(polaroid::built-having "STATIC-CODE-SPACE-START" "SB-VM")
+             (< sb-vm:static-code-space-start address sb-vm:static-code-space-end)
+             ;; Where SBCL keeps code and symbols apart from the rest, in
+             ;; spaces of their own.
+             #+#.(polaroid::built-with :immobile-space)
+             (< sb-vm:fixedobj-space-start address
+                (+ sb-vm:fixedobj-space-start sb-vm:fixedobj-space-size))
+             #+#.(polaroid::built-with :immobile-space)
+             (< sb-vm:text-space-start address
+                (sb-sys:sap-int sb-vm:*text-space-free-pointer*))))))
 
 ;;;; What the bulk data hangs off.  Lists, strings and vectors are not owned
 ;;;; by anything in particular, but each is referred to by something that is:

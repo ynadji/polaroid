@@ -39,7 +39,8 @@ return."
         (before (list (and (not (getf options :evaluator t))
                            (named-function "REMOVE-EVALUATOR"))
                       (and (not (getf options :clos t))
-                           (named-function "REMOVE-CLOS"))))
+                           (named-function "REMOVE-CLOS"))
+                      (named-function "RECORD-CALLS")))
         (reports (append (and (getf options :remains)
                               (list (named-function "REPORT-COMPILER-REMAINS")))
                          (and (sb-ext:posix-getenv "POLAROID_LEFT")
@@ -80,6 +81,11 @@ return."
             (format t "~&; polaroid: took CLOS out: ~d generic functions are now ~
                        ordinary functions, ~d are gone~%"
                     replaced removed)))))
+    ;; Settling CLOS, at the end of the shake above, may have made code,
+    ;; and the collector has to be told what it calls: see cells.lisp.
+    (let ((record-calls (pop before)))
+      (when (getf options :shake)
+        (funcall record-calls)))
     (when (getf options :shake)
       (last-rounds kept verbose (getf options :clos t)))
     (when probe (funcall probe "after the last rounds"))
@@ -90,7 +96,14 @@ return."
     ;; process was started from, so that file has to outlive the save.
     ;; Only this save is compressed: the images in between are run once,
     ;; from here, and deleted.
-    (let ((saved (save-in-child path toplevel #'forget-ourselves
+    (let ((saved (save-in-child path toplevel
+                                ;; See process.lisp.  Not so much as
+                                ;; mentioned where saving reads no code:
+                                ;; what is mentioned here is delivered.
+                                (or #+#.(polaroid::built-with :immobile-space)
+                                    (and (not (getf options :compiler t))
+                                         #'forget-ourselves-and-the-disassembler)
+                                    #'forget-ourselves)
                                 (getf options :compression))))
       (when (and saved census)
         (funcall census path final

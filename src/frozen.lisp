@@ -232,16 +232,6 @@ called while there is a compiler: CLOS generates code to answer."
 names it stores in short, whenever it lists what it knows: saving an image
 does.  Each only makes a list.")
 
-(defun function-cells ()
-  (let ((cells '()))
-    (sb-vm:map-allocated-objects
-     (lambda (object widetag size)
-       (declare (ignore size))
-       (when (= widetag sb-vm:fdefn-widetag)
-         (push object cells)))
-     :all)
-    cells))
-
 (defun forget-method-cells ()
   "A method whose body calls CALL-NEXT-METHOD has, among the constants of its
 code, a list holding the method itself: for the error message, should there
@@ -299,9 +289,9 @@ generic functions were replaced and how many removed."
                  (setf (fdefinition name) function)
                  (incf replaced)))
       (setf (car frozen) nil)
-      (dolist (cell (function-cells))
-        (let* ((function (sb-kernel:fdefn-fun cell))
-               (name (sb-kernel:fdefn-name cell))
+      (dolist (cell (all-cells))
+        (let* ((function (cell-function cell))
+               (name (cell-name cell))
                (symbol (function-name-symbol name)))
           (cond ((null function))
                 ;; A generic function that was not frozen: say what is
@@ -310,7 +300,7 @@ generic functions were replaced and how many removed."
                  (incf removed)
                  (if (and (symbolp name) (member (symbol-package name) public))
                      (setf (fdefinition name) (gone name :clos))
-                     (sb-kernel:fdefn-makunbound cell)))
+                     (cell-makunbound cell)))
                 ;; CLOS's own functions, and the cells it keeps methods in.
                 ((and symbol
                       (member (symbol-package symbol) clos)
@@ -318,7 +308,7 @@ generic functions were replaced and how many removed."
                                 (member (symbol-name name)
                                         *clos-functions-the-kernel-needs*
                                         :test #'string=))))
-                 (sb-kernel:fdefn-makunbound cell)))))
+                 (cell-makunbound cell)))))
       (dolist (name *clos-functions-of-common-lisp*)
         (when (fboundp name)
           (setf (fdefinition name) (gone name :clos)))
@@ -374,11 +364,11 @@ generic functions were replaced and how many removed."
                  (when (sb-kernel:closurep (sb-kernel:%instance-ref object index))
                    (setf (sb-kernel:%instance-ref object index) no-access))))
               (t
-               (setf (sb-kernel:%instance-ref object slot-table) empty)
+               (set-layout-slot object slot-table empty)
                ;; The layout of a class CLOS defined lists its slot
                ;; definitions where a structure's has its description.
                (when (consp (sb-kernel:%instance-ref object layout-info))
-                 (setf (sb-kernel:%instance-ref object layout-info) nil))))))
+                 (set-layout-slot object layout-info nil))))))
     (values replaced removed)))
 
 ;;;; Short of taking CLOS out: what it knows about structures.
@@ -389,6 +379,17 @@ generic functions were replaced and how many removed."
 ;;;; and WITH-SLOTS on a structure, and DESCRIBE; and the table is what keeps
 ;;;; every accessor of every structure alive, called or not.  A program that
 ;;;; reads its structures through their accessors can do without.
+
+(defun set-layout-slot (layout index value)
+  "Store VALUE in slot INDEX of LAYOUT, as SBCL itself does.  Where layouts
+live in a space of their own, on x86-64, a store there has to be reported to
+the collector by a call of its own; one made as into any other structure
+leaves the collector not knowing that VALUE is referred to, and free to drop
+it."
+  (let ((setter (internal "%LAYOUT-SLOT-SET" "SB-KERNEL")))
+    (if (and setter (fboundp setter))
+        (funcall setter layout index value)
+        (setf (sb-kernel:%instance-ref layout index) value))))
 
 (defun forget-structure-slots ()
   "Have CLOS forget the slots of every structure class.  The classes stay,
@@ -404,5 +405,5 @@ by these.  Returns how many classes were treated."
               (slot-value class 'sb-pcl::direct-slots) '())
         (let ((wrapper (ignore-errors (sb-pcl::class-wrapper class))))
           (when (typep wrapper 'sb-kernel:layout)
-            (setf (sb-kernel:%instance-ref wrapper slot-table) empty)))
+            (set-layout-slot wrapper slot-table empty)))
         (incf count)))))

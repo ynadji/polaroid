@@ -154,6 +154,55 @@ does not count the stack as live, so the rest goes."
     (when (and package (null (package-used-by-list package)))
       (ignore-errors (delete-package package)))))
 
+;;;; On x86-64 SAVE-LISP-AND-DIE reads the image's machine code with the
+;;;; disassembler before it saves; see "On x86-64" in the README.  That is
+;;;; the last use anything makes of the disassembler in an image without a
+;;;; compiler, and what it knows of each instruction is most of a megabyte.
+;;;; The reading is the last thing saving does in Lisp, so the function that
+;;;; does it is wrapped in one that forgets the instructions once it has.
+
+(defun forget-instructions ()
+  "Forget what the disassembler knows of each instruction, and leave an
+error where it would be missed."
+  (let ((instructions (internal "*INSTRUCTIONS*" "SB-DISASSEM"))
+        (property (internal "INSTRUCTIONS" "SB-DISASSEM"))
+        (relink (internal "UNBYPASS-LINKAGE" "SB-VM")))
+    ;; One list of them all, or before SBCL 2.6 a property of each name.
+    (when (and instructions (boundp instructions))
+      (set instructions nil))
+    (when property
+      (dolist (symbol (instruction-names))
+        (remprop symbol property)))
+    ;; Redefining a function reads machine code too, in an image whose code
+    ;; was linked into the program's text; an image saved as this one is
+    ;; has none such.
+    (when (and relink (fboundp relink))
+      (set-cell-function (name-cell relink) (gone "The disassembler" :compiler)))))
+
+(defun forget-instructions-once-read ()
+  "Have SAVE-LISP-AND-DIE forget what the disassembler knows of each
+instruction as soon as it has read the image's code with it.  For an image
+delivered without the compiler.  Does nothing where saving reads no code."
+  (let ((read-code (internal "CHOOSE-CODE-COMPONENT-ORDER" "SB-VM")))
+    ;; By way of the cell, and not by defining anything: what defining a
+    ;; function does besides, this must not hold through the last rounds.
+    (when (and read-code (fboundp read-code))
+      (let ((original (cell-function (name-cell read-code))))
+        (set-cell-function
+         (name-cell read-code)
+         (lambda (&rest arguments)
+           (unless original
+             (funcall (gone "What saving an image needs of the disassembler"
+                            :compiler)))
+           (apply original arguments)
+           (setf original nil)
+           (forget-instructions)
+           nil))))))
+
+(defun forget-ourselves-and-the-disassembler ()
+  (forget-ourselves)
+  (forget-instructions-once-read))
+
 (defun continue-in-fresh-image (path function)
   "Save the image to PATH so that starting it calls FUNCTION, then become that
 image.  Does not return."
