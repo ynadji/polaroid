@@ -24,6 +24,18 @@ compiles and loads Lisp at run time, so the compiler, reader and all of
 Start-up and filter throughput of the shaken image match the unshaken one.
 Delivery takes about four seconds.
 
+A branch of cleek that builds its filters out of closures instead of calling
+`compile` can be delivered without the compiler (`:compiler nil`, below):
+
+| build | size | suite |
+| --- | --- | --- |
+| SBCL, shaken, no compiler | 33.4 MB | 211 of 211 |
+| LispWorks level 5, no compiler (binary + heap) | 30.9 MB | 210 of 212 |
+
+The one case left out on SBCL asserts that `compile` returns compiled code.
+That image starts in 11 ms where the others take 30, because what it does
+ahead of time for want of a compiler, the others do at every start.
+
 So this is not yet at parity: the shaken SBCL image is 5 MB (15%) above
 LispWorks with its debugger, 9 MB above without. What is left is no longer
 dead weight that shaking can find. Asked why any of it is alive (see
@@ -62,15 +74,57 @@ code compiled or loaded at run time.
 | `:external-formats` | `:all` (default), or the encodings to keep besides UTF-8, Latin-1 and ASCII |
 | `:base-strings` | packages whose global variables hold read-only text, to store a byte per character |
 | `:undefine` | functions to remove outright |
+| `:compiler` | `nil` to deliver without the compiler; see below |
 | `:require` | true to leave ASDF hooked into `require` |
 | `:census` | print what the shaken image is made of |
 | `:explain` | see below |
 
 `examples/cleek.lisp` is the cleek build. `make check` builds it shaken and
-unshaken and compares the two with `conformance/cleek_suite.py`, which drives
+unshaken and compares the two (`make check-no-compiler` does the same for
+the compiler-free branch) with `conformance/cleek_suite.py`, which drives
 the binaries from outside: every end-to-end case in cleek's own tests and
 README, plus filters that use parts of the language cleek itself never
 touches.
+
+## Without the compiler
+
+`:compiler nil` is for a program that does not compile at run time. `compile`
+and `eval` then hand their argument to SBCL's interpreter, `compile-file` and
+`disassemble` are gone, and so is the compiler: 4.5 MB for cleek. It takes
+three things (`no-compiler.lisp`).
+
+**CLOS is made not to need one.** SBCL's CLOS generates code as it goes:
+effective methods, constructors for `make-instance`, decision trees for some
+generic functions. So before the compiler is removed, every class that can
+be is finalized, and dispatch is worked out for every generic function that
+survived a first shake against every class it could meet, calling nothing.
+The generators that leaves behind are cached by the shape of the method
+combination and reused when the program runs. SBCL keys that cache by
+generic function name as well, which is taken out, so that a generic function
+defined at run time finds a compiled generator too if its methods combine in
+a shape seen before.
+
+**What was missed is interpreted.** The interpreter can run what CLOS
+generates once two operators it lacks are defined and one generated check is
+replaced. Set `POLAROID_REPORT_INTERPRETED` when running the delivered
+program to see each thing it had to interpret; cleek's ordinary runs
+interpret nothing.
+
+**The compiler is cut out by name.** The collector alone will not take it.
+SBCL's runtime calls into the compiler's source files in a hundred places for
+things that are not compiling, and some of those functions carry a
+compile-time branch that leads on into the compiler proper; and a function
+lives as long as the symbol naming it, which may be kept as a slot name. So
+for the compiler's own files, liveness is decided over calls alone, and the
+search stops at the compiler's main loop, found as the largest knot of
+mutually recursive functions in those files. A function that leads into the
+knot survives only if code outside calls it directly. What is not kept is
+undefined: calling it signals `undefined-function`.
+
+That last step is a judgement about SBCL's source and can be wrong for a
+program that takes a path cleek does not. The suite covers `load`, `eval`,
+`defun`, `defmacro`, `macrolet`, `defclass`, `defmethod` and `defstruct` at
+run time.
 
 ## Why is this still here?
 
@@ -146,5 +200,10 @@ the code deals with it:
   with the rest of `COMMON-LISP`.
 - `:undefine` of the development functions (`compile-file`, `disassemble`,
   `describe`, ...) saved nothing measurable for cleek.
-- A program with no run-time compiler should shrink much further; that has
-  not been tried.
+- Without the compiler, 2.1 MB of code from the compiler's source files is
+  still there: instruction emitters for machine operations, held through
+  tables the cut does not reach, and structure definitions held through
+  SBCL's table of type-error messages. `POLAROID_COMPILER_REMAINS=1` at
+  delivery lists it by file.
+- Class finalization and dispatch are worked out ahead only when there is no
+  compiler. Doing it with one should cut start-up time there too.

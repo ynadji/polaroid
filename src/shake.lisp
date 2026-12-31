@@ -98,7 +98,7 @@ package or a class's list of methods; and for that reason it prints nothing."
            (loop for (object . slot) in nodes
                  do (format t ";    ~a [~d]~%" (describe-node object) slot))))
 
-(defun shake (kept &key verbose explain)
+(defun shake (kept &key verbose explain keep-generators)
   "Discard everything the image cannot reach from the symbols in the table
 KEPT and from whatever is live when this is called.
 
@@ -112,7 +112,7 @@ EXPLAIN is a list of (PACKAGE-NAME SYMBOL-NAME).  With it, the image is not
 shaken to completion: after one round, a path of references from a root is
 printed for each of those symbols still alive, and SHAKE returns NIL."
   (let ((canaries (canaries explain)))
-    (flush-clos-caches)
+    (flush-clos-caches :keep-generators keep-generators)
     (let ((removed (on-a-clean-stack
                     (drop-dead-methods kept :verbose verbose))))
       (when verbose

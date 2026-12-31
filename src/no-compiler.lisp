@@ -1,0 +1,715 @@
+(in-package :polaroid)
+
+;;;; A program that never compiles at run time does not need the compiler,
+;;;; and the compiler is the largest single thing in an SBCL image.  It
+;;;; cannot simply be left to the shaker, because parts of SBCL call it for
+;;;; themselves: CLOS generates dispatch code on demand, COERCE turns a
+;;;; lambda expression into a function, EVAL compiles what it is given.
+;;;;
+;;;; Three things are done about that, in the three parts of this file.  The
+;;;; doors into the compiler are rehung to open onto SBCL's interpreter:
+;;;; whatever calls them still gets a function back, an interpreted one, and
+;;;; slow.  CLOS is brought to a state where it has nothing left to generate
+;;;; for the program as it stands.  And the compiler itself is cut out, since
+;;;; with its doors shut it is still referenced from all over.
+;;;;
+;;;; This is what LispWorks does at delivery level 1 and above unless told
+;;;; :REDEFINE-COMPILER-P NIL.
+
+(defun interpreted-function (lambda-expression lexenv)
+  "An interpreted function for LAMBDA-EXPRESSION.  With the environment
+variable POLAROID_REPORT_INTERPRETED set, in the delivered program, each one
+is printed first: that is how to find out what a program has interpreted for
+want of a compiler."
+  (when (sb-ext:posix-getenv "POLAROID_REPORT_INTERPRETED")
+    (let ((*print-pretty* t) (*print-length* 30) (*print-level* 10)
+          (*print-right-margin* 110) (*print-circle* nil))
+      (format *error-output* "~&; interpreting, for want of a compiler:~%~s~%" lambda-expression)))
+  (sb-eval::eval-in-environment
+   lambda-expression
+   (sb-eval::make-env-from-native-environment lexenv)))
+
+(defun interpreting-compile (name &optional (definition nil definition-p))
+  "COMPILE, for an image with no compiler.  A lambda expression becomes an
+interpreted function; a function is left as it is."
+  (let* ((definition (if definition-p
+                         definition
+                         (or (and (symbolp name) (macro-function name))
+                             (fdefinition name))))
+         (function (if (functionp definition)
+                       definition
+                       (interpreted-function definition (sb-kernel:make-null-lexenv)))))
+    (cond ((null name)
+           (values function nil nil))
+          (t
+           (if (and (symbolp name) (macro-function name))
+               (setf (macro-function name) function)
+               (setf (fdefinition name) function))
+           (values name nil nil)))))
+
+(defun interpreting-compile-in-lexenv (form lexenv &rest ignore)
+  "SB-C:COMPILE-IN-LEXENV, which is how CLOS asks for code."
+  (declare (ignore ignore))
+  (values (interpreted-function form lexenv) nil nil))
+
+(defun interpreting-eval-in-lexenv (form lexenv &rest ignore)
+  "SB-C:EVAL-WITH-COMPILE-IN-LEXENV, which is how EVAL compiles."
+  (declare (ignore ignore))
+  (sb-eval::eval-in-environment
+   form (sb-eval::make-env-from-native-environment lexenv)))
+
+(defparameter *compiler-only-metadata*
+  '((:function :info) (:function :ir1-convert) (:function :inlining-data)
+    (:function :inlinep) (:function :type) (:function :where-from)
+    (:function :assumed-type) (:function :predicate-truth-constraint)
+    (:function :specialized-xep))
+  "What the compiler records about a function name for its own use: how to
+transform calls to it, which machine instructions implement it, its type.")
+
+(defparameter *compiler-hooks-in-the-runtime*
+  '(("SB-C" "RECORD-MACROEXPAND-SOURCE-PATH")
+    ("SB-C" "PROCESS-BLOCK-COMPILE-PROCLAMATION"))
+  "Functions of the compiler that code outside it calls, for the compiler's
+benefit and to no effect without one.  Each is replaced by a function that
+does nothing; left alone, each is a thread the whole compiler hangs by.")
+
+(defun remove-compiler (kept)
+  "Replace the entry points into the native compiler by the interpreter,
+forget what only the compiler knew, and undefine what only it used, sparing
+functions named by a symbol in the table KEPT.  Returns the number of
+functions undefined.  NOTE-CODE-ORIGINS must have been called."
+  (setf sb-ext:*evaluator-mode* :interpret)
+  (prepare-clos-for-no-compiler)
+  (sb-ext:without-package-locks
+    (setf (fdefinition 'compile) #'interpreting-compile
+          (fdefinition 'sb-c:compile-in-lexenv) #'interpreting-compile-in-lexenv
+          (fdefinition 'sb-c:eval-with-compile-in-lexenv) #'interpreting-eval-in-lexenv)
+    ;; These are the compiler and nothing else.
+    (fmakunbound 'compile-file)
+    (fmakunbound 'disassemble)
+    (loop for (package name) in *compiler-hooks-in-the-runtime*
+          do (multiple-value-bind (symbol found) (find-symbol name package)
+               (when (and found (fboundp symbol))
+                 (setf (fdefinition symbol) (constantly nil))))))
+  (let ((names (metadata-names)))
+    (dolist (name names)
+      (loop for (category kind) in *compiler-only-metadata*
+            do (sb-int:clear-info category kind name))
+      ;; A source transform is either a function, for the compiler, or a
+      ;; note that the name is a structure slot accessor, which SETF reads.
+      (when (functionp (sb-int:info :function :source-transform name))
+        (sb-int:clear-info :function :source-transform name))))
+  (note-new-code-origins)
+  (undefine-compiler-proper
+   kept :verbose (and (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS") t)))
+
+;;;; CLOS without a compiler.  Its dispatch functions can be built from
+;;;; closures, and PREPARE-CLOS-FOR-NO-COMPILER switches it over to that.
+;;;; Effective methods, MAKE-INSTANCE's optimized constructors and the
+;;;; decision trees of some generic functions cannot: those are generated
+;;;; code.  Three things keep that from mattering much.
+;;;;
+;;;; First, CLOS caches the generators of that code under the form they were
+;;;; made from.  SBCL puts the generic function's name in that form, so that
+;;;; no two generic functions ever share one; the name is taken out here, and
+;;;; a generator then serves every generic function whose methods combine in
+;;;; the same shape.  There are few shapes.
+;;;;
+;;;; Second, before the compiler goes, dispatch is worked out for every
+;;;; generic function that survived shaking, against the classes it could
+;;;; meet, calling nothing.  The generators that leaves behind are compiled.
+;;;;
+;;;; Third, for a shape that was still missed, the interpreter does run what
+;;;; CLOS generates, given three things the generated code uses and only the
+;;;; compiler knows.  Two are operators that get ordinary definitions.  The
+;;;; other is the check that a generic function was given only keywords some
+;;;; applicable method accepts, which is replaced by one written as a
+;;;; function.
+
+(defun check-applicable-keywords (arguments valid-keys start)
+  "Signal what SBCL's own check does when ARGUMENTS, from index START on, are
+not keyword arguments drawn from the vector VALID-KEYS.  VALID-KEYS can be T."
+  (let ((keyword-arguments (nthcdr start arguments)))
+    (when (oddp (length keyword-arguments))
+      (error 'sb-int:simple-program-error
+             :format-control "odd number of &KEY arguments"))
+    (unless (or (eq valid-keys t)
+                (getf keyword-arguments :allow-other-keys))
+      (loop for key in keyword-arguments by #'cddr
+            unless (or (eq key :allow-other-keys) (find key valid-keys))
+              do (restart-case (error 'sb-ext:unknown-keyword-argument :name key)
+                   (continue ()
+                     :report "Ignore all unknown keywords"
+                     (return)))))))
+
+(defun wrap-with-keyword-check-by-list (effective valid-keys keyargs-start)
+  "SB-PCL::WRAP-WITH-APPLICABLE-KEYWORD-CHECK, in code an interpreter can
+run.  The keys go in as a vector because CLOS takes a constant vector out of
+the form before looking for a generator, and a list it leaves in: this way
+one generator serves every set of keys."
+  `(progn
+     (check-applicable-keywords sb-pcl::.rest.
+                                ',(if (eq valid-keys t) t (coerce valid-keys 'vector))
+                                ,keyargs-start)
+     ,effective))
+
+(defparameter *primitives-the-interpreter-lacks*
+  '(("SB-KERNEL" "FAST-&REST-NTH" nth)
+    ("SB-C" "%REST-LIST" identity))
+  "Operators that CLOS writes into the code it generates and that only the
+compiler knows, each with an ordinary function that means the same.")
+
+(defvar *named-effective-method-expander* nil
+  "SBCL's SB-PCL::EXPAND-EFFECTIVE-METHOD-FUNCTION, once it has been replaced.")
+
+(defun expand-effective-method-without-name (generic-function effective-method
+                                             &optional environment)
+  "SB-PCL::EXPAND-EFFECTIVE-METHOD-FUNCTION, but the lambda it returns is not
+named after GENERIC-FUNCTION."
+  (let ((form (funcall *named-effective-method-expander*
+                       generic-function effective-method environment)))
+    (if (and (consp form) (eq (car form) 'sb-int:named-lambda))
+        `(lambda ,@(cddr form))
+        form)))
+
+(defvar *checking-eval-the* nil
+  "The interpreter's SB-EVAL::EVAL-THE, once it has been replaced.")
+
+(defun eval-the-trusting-internal-types (body environment)
+  "SB-EVAL::EVAL-THE, but taking on trust a type given as an object, not as
+a type specifier.  The interpreter checks THE, and TRULY-THE with it.  SBCL's
+own macros write TRULY-THE with a class object for the type, around storage
+freshly allocated and not yet made into an instance of anything; checking
+that against the class reads through a pointer that is not there."
+  (if (typep (first body) '(or symbol cons))
+      (funcall *checking-eval-the* body environment)
+      (sb-eval::%eval (second body) environment)))
+
+(defun prepare-clos-for-no-compiler ()
+  "Have CLOS generate, from now on, only code the interpreter could also
+run.  To be done before PRECOMPUTE-DISPATCH, so that the generators it leaves
+are the ones looked for later."
+  ;; CLOS builds its dispatch functions either by generating and compiling
+  ;; code or, with this off, out of closures.  SBCL ships with it on.
+  (setf (sb-pcl::optimize-cache-functions-p sb-pcl::*codegen-parms*) nil)
+  (sb-ext:without-package-locks
+    (setf (fdefinition 'sb-pcl::wrap-with-applicable-keyword-check)
+          #'wrap-with-keyword-check-by-list)
+    (unless *checking-eval-the*
+      (setf *checking-eval-the* (fdefinition 'sb-eval::eval-the)
+            (fdefinition 'sb-eval::eval-the) #'eval-the-trusting-internal-types))
+    (unless *named-effective-method-expander*
+      (setf *named-effective-method-expander*
+            (fdefinition 'sb-pcl::expand-effective-method-function)
+            (fdefinition 'sb-pcl::expand-effective-method-function)
+            #'expand-effective-method-without-name))
+    (loop for (package name function) in *primitives-the-interpreter-lacks*
+          do (multiple-value-bind (symbol found) (find-symbol name package)
+               (when (and found (not (fboundp symbol)))
+                 (setf (fdefinition symbol) (fdefinition function)))))))
+
+(defun dispatch-wrapper (specializer)
+  "The class and layout of the objects SPECIALIZER stands for exactly, or
+NIL if no such object can exist yet."
+  (handler-case
+      (typecase specializer
+        (sb-mop:eql-specializer
+         (let ((object (sb-mop:eql-specializer-object specializer)))
+           (values (class-of object) (sb-kernel:layout-of object))))
+        (class
+         (when (finalizable-p specializer)
+           (let ((wrapper (sb-pcl::class-wrapper specializer)))
+             (and wrapper (values specializer wrapper))))))
+    (error () nil)))
+
+(defun finalizable-p (class)
+  "True if CLASS is finalized or can be: a class nobody has made an instance
+of yet is still one the program may be about to."
+  (ignore-errors
+   (or (sb-mop:class-finalized-p class)
+       (progn (sb-mop:finalize-inheritance class)
+              (sb-mop:class-finalized-p class)))))
+
+(defun finalized-subclasses (class)
+  "CLASS and every class under it, less those that cannot have instances."
+  (let ((seen (make-hash-table :test 'eq)) (result '()))
+    (labels ((visit (class)
+               (unless (gethash class seen)
+                 (setf (gethash class seen) t)
+                 (when (finalizable-p class)
+                   (push class result))
+                 (mapc #'visit (sb-mop:class-direct-subclasses class)))))
+      (visit class))
+    result))
+
+(defun settle-classes ()
+  "Finalize every class that can be, and bring every class and instance up
+to date with the result.  Returns the number of classes finalized.
+
+A class is finalized when its first instance is made, or the first time an
+object is tested against it, and a class so finalized after its subclasses
+puts theirs out of date: they get new layouts, their instances are updated
+one by one as they are next touched, and constructors compiled for them are
+thrown away.  In a program that is then a burst of compiling the first time
+it runs.  Here it is all done now, so that none of it is left to do when
+there is no compiler."
+  (let ((classes (nth-value 1 (all-metaobjects)))
+        (finalized 0))
+    (dolist (class classes)
+      (when (and (not (ignore-errors (sb-mop:class-finalized-p class)))
+                 (finalizable-p class))
+        (incf finalized)))
+    (loop for changed = nil
+          do (dolist (class classes)
+               (let ((wrapper (ignore-errors (sb-pcl::class-wrapper class))))
+                 (when (and wrapper
+                            (eq (sb-kernel:layout-invalid wrapper) t)
+                            (ignore-errors (sb-mop:class-finalized-p class))
+                            (ignore-errors (sb-pcl::%force-cache-flushes class) t))
+                   (setf changed t))))
+          while changed)
+    (let ((stale '()))
+      (sb-vm:map-allocated-objects
+       (lambda (object widetag size)
+         (declare (ignore size))
+         (let ((layout (cond ((= widetag sb-vm:instance-widetag)
+                              (sb-kernel:%instance-layout object))
+                             ((= widetag sb-vm:funcallable-instance-widetag)
+                              (sb-kernel:%fun-layout object)))))
+           (when (and (typep layout 'sb-kernel:layout)
+                      (sb-kernel:layout-invalid layout))
+             (push object stale))))
+       :all)
+      (loop for cons on stale
+            do (ignore-errors (sb-pcl::check-wrapper-validity (car cons)))
+               (setf (car cons) nil)))
+    finalized))
+
+(defun dispatch-cases (generic-function metatypes limit)
+  "Lists of specializers, one for each argument dispatch looks at, that
+calls of GENERIC-FUNCTION could present: each method's own, and where there
+are not more than LIMIT of them, every combination of their subclasses."
+  (let* ((positions (loop for metatype in metatypes
+                          for index from 0
+                          unless (eq metatype t) collect index))
+         (own (loop for method in (sb-mop:generic-function-methods generic-function)
+                    collect (let ((specializers (sb-mop:method-specializers method)))
+                              (loop for index in positions
+                                    collect (nth index specializers)))))
+         (candidates
+           (loop for index from 0 below (length positions)
+                 collect (let ((classes '()))
+                           (dolist (case own)
+                             (let ((specializer (nth index case)))
+                               (if (typep specializer 'class)
+                                   (setf classes (union classes (finalized-subclasses specializer)))
+                                   (pushnew specializer classes))))
+                           classes)))
+         (combinations (reduce #'* candidates :key #'length)))
+    (if (<= combinations limit)
+        (let ((cases (list '())))
+          (dolist (choices (reverse candidates) cases)
+            (setf cases (loop for choice in choices
+                              nconc (loop for case in cases
+                                          collect (cons choice case))))))
+        own)))
+
+(defun precompute-dispatch (&key (limit 4096))
+  "Generate, while there is a compiler to do it, the effective methods,
+decision trees and constructors the image's generic functions and
+MAKE-INSTANCE calls can be expected to need.  Returns how many cases and
+constructors were covered."
+  (settle-classes)
+  (let ((cases 0) (constructors 0)
+        (generic-functions (all-metaobjects)))
+    ;; An effective method already made is reused, and was made the old way.
+    (dolist (generic-function generic-functions)
+      (unless (dispatch-machinery-p generic-function)
+        (sb-pcl::flush-effective-method-cache generic-function)))
+    (dolist (generic-function generic-functions)
+      (multiple-value-bind (nreq applyp metatypes nkeys arg-info)
+          (sb-pcl::get-generic-fun-info generic-function)
+        (declare (ignore nreq applyp nkeys))
+        ;; A generic function that dispatches mostly on built-in classes or
+        ;; EQL specializers gets a decision tree instead of a cache.
+        (ignore-errors
+         (when (sb-pcl::use-dispatch-dfun-p generic-function)
+           (sb-pcl::get-dispatch-function generic-function)))
+        (dolist (case (dispatch-cases generic-function metatypes limit))
+          (let ((wrappers '()) (classes '()) (types '()) (possible t))
+            (dolist (metatype metatypes)
+              (if (eq metatype t)
+                  (progn (push nil wrappers)
+                         (push (find-class t) classes)
+                         (push t types))
+                  (multiple-value-bind (class wrapper) (dispatch-wrapper (pop case))
+                    (unless class (setf possible nil))
+                    (push wrapper wrappers)
+                    (push class classes)
+                    (push `(sb-pcl::class-eq ,class) types))))
+            (when possible
+              (setf wrappers (nreverse wrappers)
+                    classes (nreverse classes)
+                    types (nreverse types))
+              ;; The effective method made for a cache and the one made for
+              ;; a first call are not the same code.
+              (dolist (state '(sb-pcl::caching sb-pcl::checking))
+                (when (ignore-errors
+                       (sb-pcl::cache-miss-values-internal
+                        generic-function arg-info wrappers classes types state)
+                       t)
+                  (incf cases))))))))
+    (let ((ctors '()))
+      (maphash (lambda (name ctor)
+                 (declare (ignore name))
+                 (push ctor ctors))
+               sb-pcl::*all-ctors*)
+      (dolist (ctor ctors)
+        ;; The table holds two kinds: constructors, for MAKE-INSTANCE, and
+        ;; in newer SBCLs allocators, for ALLOCATE-INSTANCE.
+        (when (ignore-errors
+               (if (and (fboundp 'sb-pcl::ctor-type)
+                        (string= (funcall 'sb-pcl::ctor-type ctor) "ALLOCATOR"))
+                   (funcall 'sb-pcl::install-optimized-allocator ctor)
+                   (sb-pcl::install-optimized-constructor ctor))
+               t)
+          (incf constructors))))
+    (values cases constructors)))
+
+;;;; Cutting it loose.  Replacing the entry points is not enough, for two
+;;;; reasons.
+;;;;
+;;;; SBCL's runtime calls into the compiler's source files in a hundred
+;;;; places, for things that are not compiling at all: parsing a lambda
+;;;; list, looking a name up in the global database, building the
+;;;; environment a macro function is handed.  Those have to stay, and some
+;;;; of them share code with the real thing: a function that only ever notes
+;;;; a declaration at run time has, compiled into it, the branch that at
+;;;; compile time goes on to check types against the code being compiled.
+;;;; The collector sees a reference, and keeps the compiler for a branch
+;;;; that is never taken.
+;;;;
+;;;; And a function hangs off the symbol that names it, so that it lives as
+;;;; long as the symbol does, whatever the symbol is kept for.  IR2-CONVERT
+;;;; is a phase of the compiler and also the name of a slot in one of its
+;;;; structures, and the structure's description is reachable from the table
+;;;; of error messages.
+;;;;
+;;;; So for the compiler's own files the collector's judgement is replaced
+;;;; by a stricter one, made over calls alone.  Every code component still
+;;;; knows the file it was compiled from.  A function or macro from the
+;;;; compiler's own files is kept only if code that is itself kept calls it
+;;;; or names it, starting from the code outside those files.  And the
+;;;; search stops short of the compiler proper: the main loop of the
+;;;; compiler shows as the one large knot of functions that all call each
+;;;; other, directly or not, and a function that can reach the knot is kept
+;;;; only if code from outside calls it, and is not searched from.  Such a
+;;;; door stays; what lies behind it goes.  Everything not kept is
+;;;; undefined: its name stays and its code goes.
+;;;;
+;;;; What this gets wrong is a door whose run-time work passes through a
+;;;; second function that also leads to the knot, and a function known to
+;;;; its callers only through a name stored in some table.  Calling either
+;;;; signals UNDEFINED-FUNCTION, naming it.
+
+(defvar *code-origins* nil
+  "A weak table from code component to (SOURCE-FILE . FUNCTION-NAME), both
+strings.")
+
+(defun note-code-origins ()
+  "Record where each code component came from.  To be done before the debug
+info that says so is stripped."
+  (let ((origins (make-hash-table :test 'eq :weakness :key))
+        (*print-pretty* nil))
+    (sb-vm:map-allocated-objects
+     (lambda (object widetag size)
+       (declare (ignore size))
+       (when (= widetag sb-vm:code-header-widetag)
+         (let ((info (sb-kernel:%code-debug-info object)))
+           (when (and (typep info 'sb-c::compiled-debug-info)
+                      (plusp (sb-kernel:code-n-entries object)))
+             (let ((source (sb-c::compiled-debug-info-source info)))
+               (setf (gethash object origins)
+                     (cons (or (and (typep source 'sb-c::debug-source)
+                                    (sb-c::debug-source-namestring source))
+                               "?")
+                           (prin1-to-string
+                            (sb-kernel:%simple-fun-name
+                             (sb-kernel:%code-entry-point object 0))))))))))
+     :all)
+    (setf *code-origins* origins)))
+
+(defparameter *runtime-support-in-the-compiler*
+  '("GENERIC;" "INFO-VECTOR" "GLOBALDB" "PARSE-LAMBDA-LIST" "POLICY" "POLICIES"
+    "PROCLAIM" "CONSTANTP" "NODE" "EARLY-C" "LEXENV" "DEFCONSTANT"
+    "COMPILER-ERROR" "FUN-INFO" "CALLABLE-ARGS" "SXHASH" "DEBUG-DUMP")
+  "Files under src/compiler/ that the running system needs whether or not it
+ever compiles: the global database, lambda list parsing, policies, lexical
+environments, and the tables the debugger reads.")
+
+(defun compiler-file-p (namestring)
+  (search "SRC;COMPILER;" namestring))
+
+(defun compiler-proper-file-p (namestring)
+  (and (compiler-file-p namestring)
+       (notany (lambda (name) (search name namestring))
+               *runtime-support-in-the-compiler*)))
+
+(defun function-code (function)
+  (let ((function (sb-kernel:%fun-fun function)))
+    (and (sb-kernel:simple-fun-p function)
+         (sb-kernel:fun-code-header function))))
+
+(defun cell-origin (cell)
+  "The source file of the function in the function cell CELL, if known."
+  (let* ((function (sb-kernel:fdefn-fun cell))
+         (code (and function (function-code function))))
+    (car (and code (gethash code *code-origins*)))))
+
+(defun called-cells (code)
+  "The function cells CODE refers to: what it calls by name."
+  (loop for index from sb-vm:code-constants-offset
+          below (sb-kernel:code-header-words code)
+        for constant = (sb-kernel:code-header-ref code index)
+        when (sb-kernel:fdefn-p constant)
+          collect constant))
+
+(defun symbols-in-data (code)
+  "The symbols that appear as data in CODE's constants, alone or inside list
+structure: names it may FUNCALL, or put in a macro expansion for the evaluator
+to find."
+  (let ((symbols '()) (seen (make-hash-table :test 'eq)))
+    (labels ((walk (object depth)
+               (cond ((symbolp object)
+                      (when (and object (not (keywordp object)))
+                        (push object symbols)))
+                     ((and (consp object) (< depth 64) (not (gethash object seen)))
+                      (setf (gethash object seen) t)
+                      (walk (car object) (1+ depth))
+                      (walk (cdr object) (1+ depth))))))
+      (loop for index from sb-vm:code-constants-offset
+              below (sb-kernel:code-header-words code)
+            do (walk (sb-kernel:code-header-ref code index) 0)))
+    symbols))
+
+(defun strongly-connected-components (count successors)
+  "Number the strongly connected components of a graph of COUNT nodes, whose
+edges SUCCESSORS gives as a vector of lists of node indices.  Returns a vector
+of each node's component number and the number of components."
+  (let ((index (make-array count :initial-element nil))
+        (low (make-array count :initial-element 0))
+        (on-stack (make-array count :element-type 'bit :initial-element 0))
+        (component (make-array count :initial-element nil))
+        (stack '())
+        (next-index 0)
+        (components 0))
+    (dotimes (root count)
+      (unless (aref index root)
+        ;; Tarjan's algorithm, with the recursion kept in WORK: each entry
+        ;; is a node and the successors of it still to visit.
+        (let ((work (list (cons root (aref successors root)))))
+          (setf (aref index root) next-index
+                (aref low root) next-index
+                (sbit on-stack root) 1)
+          (incf next-index)
+          (push root stack)
+          (loop while work
+                do (let* ((frame (first work))
+                          (node (car frame)))
+                     (cond ((cdr frame)
+                            (let ((successor (pop (cdr frame))))
+                              (cond ((null (aref index successor))
+                                     (setf (aref index successor) next-index
+                                           (aref low successor) next-index
+                                           (sbit on-stack successor) 1)
+                                     (incf next-index)
+                                     (push successor stack)
+                                     (push (cons successor (aref successors successor)) work))
+                                    ((= 1 (sbit on-stack successor))
+                                     (setf (aref low node)
+                                           (min (aref low node) (aref index successor)))))))
+                           (t
+                            (pop work)
+                            (when work
+                              (let ((parent (car (first work))))
+                                (setf (aref low parent)
+                                      (min (aref low parent) (aref low node)))))
+                            (when (= (aref low node) (aref index node))
+                              (loop for member = (pop stack)
+                                    do (setf (sbit on-stack member) 0
+                                             (aref component member) components)
+                                    until (= member node))
+                              (incf components)))))))))
+    (values component components)))
+
+(defun macro-expander-code (symbol)
+  "The code of SYMBOL's macro function, if it has one."
+  (let ((expander (and (symbolp symbol) (macro-function symbol))))
+    (and expander (function-code expander))))
+
+(defun note-new-code-origins ()
+  "Enter code made since NOTE-CODE-ORIGINS, as coming from no file."
+  (let ((new '()))
+    (sb-vm:map-allocated-objects
+     (lambda (object widetag size)
+       (declare (ignore size))
+       (when (and (= widetag sb-vm:code-header-widetag)
+                  (plusp (sb-kernel:code-n-entries object)))
+         (push object new)))
+     :all)
+    (loop for cons on new
+          do (unless (gethash (car cons) *code-origins*)
+               (setf (gethash (car cons) *code-origins*) (cons "?" "?")))
+             (setf (car cons) nil))))
+
+(defun undefine-compiler-proper (kept &key verbose)
+  "Undefine each function and macro from the compiler's own files that no
+kept code calls or names; see above for what is kept.  Those named by a
+symbol in the table KEPT are left alone.  Returns the number undefined."
+  (let ((nodes '())                     ; (function-cell-or-macro-symbol . code)
+        (cell-node (make-hash-table :test 'eq))
+        (macro-node (make-hash-table :test 'eq)))
+    ;; The nodes: function cells and macros whose code comes from the
+    ;; compiler's own files.
+    (flet ((proper-code (code)
+             (let ((origin (and code (car (gethash code *code-origins*)))))
+               (and origin (compiler-proper-file-p origin) code))))
+      (let ((cells '()))
+        (sb-vm:map-allocated-objects
+         (lambda (object widetag size)
+           (declare (ignore size))
+           (when (= widetag sb-vm:fdefn-widetag)
+             (push object cells)))
+         :all)
+        (loop for cons on cells
+              do (let* ((cell (car cons))
+                        (function (sb-kernel:fdefn-fun cell))
+                        (code (proper-code (and function (function-code function)))))
+                   (when code
+                     (push (cons cell code) nodes))
+                   (setf (car cons) nil))))
+      (do-all-symbols (symbol)
+        (let ((code (proper-code (macro-expander-code symbol))))
+          (when (and code (not (gethash symbol macro-node)))
+            (setf (gethash symbol macro-node) t)
+            (push (cons symbol code) nodes)))))
+    (setf nodes (coerce nodes 'vector))
+    (clrhash macro-node)
+    (loop for (name . nil) across nodes
+          for index from 0
+          do (setf (gethash name (if (symbolp name) macro-node cell-node)) index))
+    (let* ((count (length nodes))
+           (successors (make-array count :initial-element '()))
+           (predecessors (make-array count :initial-element '()))
+           (door (make-array count :element-type 'bit :initial-element 0)))
+      (flet ((map-references (function code)
+               ;; Call FUNCTION on the index of each node CODE refers to.
+               (dolist (cell (called-cells code))
+                 (let ((index (gethash cell cell-node)))
+                   (when index (funcall function index))))
+               (dolist (symbol (symbols-in-data code))
+                 (let ((index (gethash symbol macro-node)))
+                   (when index (funcall function index)))
+                 (let* ((cell (sb-int:find-fdefn symbol))
+                        (index (and cell (gethash cell cell-node))))
+                   (when index (funcall function index))))))
+        ;; The doors: nodes that code from anywhere else refers to.
+        (maphash (lambda (code origin)
+                   (unless (compiler-proper-file-p (car origin))
+                     (map-references (lambda (index) (setf (sbit door index) 1)) code)))
+                 *code-origins*)
+        (loop for (nil . code) across nodes
+              for index from 0
+              do (map-references (lambda (target)
+                                   (unless (or (= target index)
+                                               (member target (aref successors index)))
+                                     (push target (aref successors index))
+                                     (push index (aref predecessors target))))
+                                 code)))
+      (multiple-value-bind (component components)
+          (strongly-connected-components count (map 'vector #'copy-list successors))
+        (let ((sizes (make-array components :initial-element 0))
+              (leads-in (make-array count :element-type 'bit :initial-element 0))
+              (reached (make-array count :element-type 'bit :initial-element 0))
+              (frontier '())
+              (undefined 0))
+          ;; The knot is the largest component; what leads to it is found
+          ;; by walking the calls backwards from there.
+          (loop for number across component do (incf (aref sizes number)))
+          (let ((knot (and (plusp components)
+                           (position (reduce #'max sizes) sizes))))
+            (dotimes (index count)
+              (when (eql (aref component index) knot)
+                (setf (sbit leads-in index) 1)
+                (push index frontier)))
+            (loop while frontier
+                  do (let ((node (pop frontier)))
+                       (dolist (caller (aref predecessors node))
+                         (when (zerop (sbit leads-in caller))
+                           (setf (sbit leads-in caller) 1)
+                           (push caller frontier)))))
+            (when verbose
+              (format t "~&; ~d functions and macros in the compiler's own files: ~
+                         ~d in its main loop, ~d more lead there, ~d are called from outside~%"
+                      count (if knot (aref sizes knot) 0)
+                      (- (count 1 leads-in) (if knot (aref sizes knot) 0))
+                      (count 1 door))))
+          ;; What is kept: the doors, and whatever they reach without
+          ;; passing through something that leads to the knot.
+          (dotimes (index count)
+            (when (= 1 (sbit door index))
+              (setf (sbit reached index) 1)
+              (when (zerop (sbit leads-in index))
+                (push index frontier))))
+          (loop while frontier
+                do (let ((node (pop frontier)))
+                     (dolist (callee (aref successors node))
+                       (when (and (zerop (sbit reached callee))
+                                  (zerop (sbit leads-in callee)))
+                         (setf (sbit reached callee) 1)
+                         (push callee frontier)))))
+          (loop for entry across nodes
+                for (name . nil) = entry
+                for index from 0
+                do (when (and (zerop (sbit reached index))
+                              (not (nth-value
+                                    1 (gethash (if (symbolp name)
+                                                   name
+                                                   (let ((name (sb-kernel:fdefn-name name)))
+                                                     (if (consp name) (second name) name)))
+                                               kept))))
+                     (when verbose
+                       (format t "~&;   undefining ~s~%"
+                               (if (symbolp name) name (sb-kernel:fdefn-name name))))
+                     (if (symbolp name)
+                         (sb-ext:without-package-locks (fmakunbound name))
+                         (sb-kernel:fdefn-makunbound name))
+                     (incf undefined))
+                   ;; Leave nothing lying about that holds these: what is
+                   ;; not undefined is for the collector to judge, and it
+                   ;; would find every one of them referenced from here.
+                   (setf (car entry) nil (cdr entry) nil))
+          (clrhash cell-node)
+          (clrhash macro-node)
+          undefined)))))
+
+(defun report-compiler-remains (&optional (stream *standard-output*) (count 40))
+  "Print how much code from each of the compiler's files is still there.
+Only means something after a shake, and before *CODE-ORIGINS* is dropped."
+  (let ((sizes (make-hash-table :test 'equal)) (total 0) (functions 0))
+    (maphash (lambda (code origin)
+               (when (compiler-file-p (car origin))
+                 (let ((size (object-size code)))
+                   (incf total size)
+                   (incf functions)
+                   (incf (gethash (car origin) sizes 0) size))))
+             *code-origins*)
+    (format stream "~&; ~,2f MB of code in ~d components from the compiler's files remain~%"
+            (/ total 1e6) functions)
+    (let ((rows (sort (loop for file being the hash-keys of sizes using (hash-value size)
+                            collect (cons file size))
+                      #'> :key #'cdr)))
+      (loop for (file . size) in rows
+            repeat count
+            do (format stream ";   ~7,1f KB  ~a~a~%" (/ size 1e3) file
+                       (if (compiler-proper-file-p file) "" "  (runtime support)"))))))

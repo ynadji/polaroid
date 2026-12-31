@@ -31,19 +31,29 @@
            (or (string= name "COMMON-LISP")
                (and (> (length name) 3) (string= name "SB-" :end1 3)))))))
 
+(defun metadata-names ()
+  "Every name the compiler's database holds anything under and will let be
+cleared: symbols, and two-part names such as (SETF FOO) and (CAS FOO).  Method
+bodies are named too, by longer lists, but nothing is recorded under those and
+the database refuses to be asked."
+  (let ((names '()))
+    ;; Clearing changes what is being walked, so gather first.
+    (sb-int:call-with-each-globaldb-name
+     (lambda (name)
+       (when (or (symbolp name)
+                 (and (consp name)
+                      (symbolp (car name))
+                      (consp (cdr name))
+                      (symbolp (cadr name))
+                      (null (cddr name))))
+         (push name names))))
+    names))
+
 (defun forget-definitions-metadata (kept &key documentation source-locations)
   "Drop docstrings unless DOCUMENTATION, where definitions came from unless
 SOURCE-LOCATIONS, and the inline expansions of functions that code compiled at
 run time cannot name.  SBCL's own expansions stay: its compiler leans on them."
-  (let ((names '()))
-    ;; Clearing changes what is being walked, so gather the names first.
-    ;; Method bodies are named too, by lists, but nothing is recorded under
-    ;; such a name and the table refuses to be asked.
-    (sb-int:call-with-each-globaldb-name
-     (lambda (name)
-       (when (or (symbolp name)
-                 (and (consp name) (eq (car name) 'setf)))
-         (push name names))))
+  (let ((names (metadata-names)))
     (dolist (name names)
       (unless documentation
         (loop for (category kind) in *documentation-kinds*

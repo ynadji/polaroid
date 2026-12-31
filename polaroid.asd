@@ -16,5 +16,6 @@
                (:file "metadata")
                (:file "formats")
                (:file "strings")
+               (:file "no-compiler")
                (:file "shake")
                (:file "deliver")))

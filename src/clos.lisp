@@ -139,11 +139,12 @@ all be reset at once, since recomputing any one of them calls the others."
          (member (symbol-package symbol)
                  (load-time-value (list (find-package "SB-PCL") (find-package "SB-MOP")))))))
 
-(defun flush-clos-caches ()
+(defun flush-clos-caches (&key keep-generators)
   "Return generic functions to their undispatched state and empty the caches
 that remember which classes have been seen.  Those caches hold classes and
 method functions for no better reason than that they were used once while the
-image was being built."
+image was being built.  With KEEP-GENERATORS the code generators made while
+it was built stay, for an image that will have no compiler to remake them."
   (let ((flushed 0))
     (dolist (generic-function (all-metaobjects))
       (unless (dispatch-machinery-p generic-function)
@@ -160,7 +161,7 @@ image was being built."
     ;; name nothing; the rest are regenerated on demand.
     (let ((unwanted '()))
       (maphash (lambda (form generator)
-                 (if (sb-pcl::fgen-system generator)
+                 (if (or keep-generators (sb-pcl::fgen-system generator))
                      (setf (sb-pcl::fgen-generator-lambda generator) nil)
                      (push form unwanted)))
                sb-pcl::*fgens*)

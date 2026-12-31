@@ -13,12 +13,20 @@
 ;;;;   CLEEK_KEEP_DEBUGGER=0  an error outside -n exits instead of offering
 ;;;;                          DROP-LINE and KEEP-LINE
 ;;;;   CLEEK_FUNCTION_NAMES=1 keep function names for backtraces (about 3.5MB)
+;;;;   CLEEK_COMPILER=0       leave the compiler out; for the cleek branch that
+;;;;                          builds its filters from closures
 ;;;;   CLEEK_CENSUS=1         print what the shaken image is made of
+;;;;   CLEEK_EXPLAIN=...      a list for DELIVER's :EXPLAIN, instead of saving
 
 (defparameter *out*
   (or (uiop:getenv "OUT") (error "Set OUT to where the executable should go.")))
 
+;;; The cleek in the current directory, which need not be the checkout ASDF
+;;; would find by itself.  The central registry is searched first.
+(when (probe-file "cleek.asd")
+  (push (uiop:getcwd) asdf:*central-registry*))
 (asdf:load-system :cleek)
+(format t "~&; cleek from ~a~%" (asdf:system-source-directory :cleek))
 (asdf:load-asd (merge-pathnames "polaroid.asd"
                                 (uiop:pathname-parent-directory-pathname
                                  (uiop:pathname-directory-pathname *load-truename*))))
@@ -55,5 +63,8 @@
      ;; Unicode character names and the public suffix list: read from data
      ;; files, pure ASCII, and never modified.
      :base-strings '("CL-UNICODE" "CL-TLD")
+     :compiler (not (equal (uiop:getenv "CLEEK_COMPILER") "0"))
      :census (uiop:getenv "CLEEK_CENSUS")
+     :explain (let ((explain (uiop:getenv "CLEEK_EXPLAIN")))
+                (and explain (read-from-string explain)))
      :verbose t))

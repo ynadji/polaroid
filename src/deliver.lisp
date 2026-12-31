@@ -22,6 +22,7 @@ waiting at a debugger prompt."
                                    (external-formats :all)
                                    base-strings
                                    undefine
+                                   (compiler t)
                                    require
                                    verbose
                                    census
@@ -51,6 +52,13 @@ the program is known never to call, such as COMPILE-FILE or DISASSEMBLE,
 which drag in parts of the implementation nothing else uses.  Calling one in
 the delivered image signals UNDEFINED-FUNCTION.
 
+With COMPILER NIL the image is delivered without the compiler: COMPILE and
+EVAL fall back on the interpreter, COMPILE-FILE and DISASSEMBLE are gone.  For
+a program that does not compile at run time.  CLOS generates dispatch code as
+it goes; that is done ahead for every generic function and class left in the
+image, and what a program still needs generated at run time is interpreted.
+Run the delivered program with POLAROID_REPORT_INTERPRETED set to see it.
+
 Unless REQUIRE is true, REQUIRE in the delivered image can no longer load
 systems through ASDF, which is then free to be left out.
 
@@ -77,6 +85,10 @@ With CENSUS, print what the image is made of once it has been shaken."
                       (remove-if-not (lambda (provider)
                                        (eq provider 'sb-impl::module-provide-contrib))
                                      sb-ext:*module-provider-functions*)))
+              (unless compiler
+                ;; Which file each function came from is in the debug info
+                ;; about to be stripped.
+                (note-code-origins))
               (dolist (name undefine)
                 (sb-ext:without-package-locks
                   (fmakunbound name)))
@@ -85,24 +97,58 @@ With CENSUS, print what the image is made of once it has been shaken."
                       (length (keep-external-formats external-formats))))
               (forget-definitions-metadata kept :documentation documentation
                                                 :source-locations source-locations)
-              (unless (eq debug-info :keep)
-                (flet ((keep-type-p (name)
+              (labels ((keep-type-p (name)
+                         ;; Only the compiler reads a function's type.
                          (let ((symbol (name-symbol name)))
-                           (and symbol
-                                (nth-value 1 (gethash symbol kept))))))
-                  (note "stripped the debug info of ~d components"
-                        (strip-debug-info :names debug-info :keep-type-p #'keep-type-p))
-                  (when (eq debug-info :none)
-                    (note "~d of them now share one saying nothing"
-                          (share-debug-info #'keep-type-p)))))
-              (when shake
-                (unless (on-a-clean-stack
-                         (call-with-no-other-thread
-                          (lambda ()
-                            (on-a-clean-stack
-                             (shake kept :verbose verbose :explain explain)))))
-                  (delete-file stage)
-                  (sb-ext:exit :code 2 :abort t)))
+                           (and compiler
+                                symbol
+                                (nth-value 1 (gethash symbol kept)))))
+                       (strip ()
+                         (unless (eq debug-info :keep)
+                           (note "stripped the debug info of ~d components"
+                                 (strip-debug-info :names debug-info
+                                                   :keep-type-p #'keep-type-p))
+                           (when (eq debug-info :none)
+                             (note "~d of them now share one saying nothing"
+                                   (share-debug-info #'keep-type-p)))))
+                       (shake-or-give-up (&key keep-generators)
+                         (unless (on-a-clean-stack
+                                  (call-with-no-other-thread
+                                   (lambda ()
+                                     (on-a-clean-stack
+                                      (shake kept :verbose verbose :explain explain
+                                                  :keep-generators keep-generators)))))
+                           (delete-file stage)
+                           (sb-ext:exit :code 2 :abort t))))
+                (strip)
+                (cond ((not shake)
+                       (unless compiler
+                         (prepare-clos-for-no-compiler)
+                         (precompute-dispatch)
+                         (remove-compiler kept)
+                         (strip)))
+                      (compiler
+                       (shake-or-give-up))
+                      (t
+                       ;; Without a compiler the image is shaken twice.  The
+                       ;; first time says which generic functions are left,
+                       ;; so that dispatch is worked out for those and no
+                       ;; others while there is still a compiler to generate
+                       ;; it; working it out for the rest would keep them.
+                       ;; The second takes the compiler.
+                       (unless explain
+                         (shake-or-give-up))
+                       (prepare-clos-for-no-compiler)
+                       (multiple-value-bind (cases constructors) (precompute-dispatch)
+                         (note "worked out dispatch for ~d cases and ~d constructors"
+                               cases constructors))
+                       (note "replaced the compiler by the interpreter and undefined ~d of its functions"
+                             (remove-compiler kept))
+                       (strip)
+                       (shake-or-give-up :keep-generators t)
+                       (when (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS")
+                         (report-compiler-remains))))
+                (setf *code-origins* nil))
               (when base-strings
                 (multiple-value-bind (count bytes) (compact-strings base-strings)
                   (note "stored ~d strings as base strings, saving ~,2f MB"

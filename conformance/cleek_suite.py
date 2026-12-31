@@ -477,7 +477,17 @@ def bench(binary, env, big):
         results.append(("filter big log (raw column)", best([binary, "-x", '(string= @proto "udp")', big], 3)))
         results.append(("filter big log (typed column)", best([binary, "-x", "(> @@id.resp_p 1024)", big], 3)))
         results.append(("byte-mode filter big log", best([binary, "-B", "-x", '(string= @proto "udp")', big], 3)))
+        results.append(("compound filter", best([binary, "-x", '(and (string= @proto "tcp") (> @@id.resp_p 1024) (or (plusp @@orig_bytes) (plusp @@resp_bytes)))', big], 3)))
+        results.append(("regex filter", best([binary, "-x", r'(~ "^192\\.168\\." @id.orig_h)', big], 3)))
+        # LET binds a variable, which a filter built from closures hands to
+        # the evaluator whole.
+        results.append(("filter with a binding", best([binary, "-x", "(let ((p @@id.resp_p)) (and p (< 1000 p 2000)))", big], 3)))
+        results.append(("mutator", best([binary, "-m", '(setf @label (if (string= @proto "tcp") "t" "u"))', big], 3)))
     return results
+
+
+# Cases that only pass where COMPILE produces compiled code.
+NEEDS_COMPILER = {"breadth/compile-is-real"}
 
 
 def main():
@@ -490,6 +500,9 @@ def main():
     ap.add_argument("-v", dest="verbose", action="store_true")
     ap.add_argument("--bench", action="store_true")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--no-compiler", action="store_true",
+                    help="the candidate was delivered without a compiler: "
+                         "leave out the cases that need a real one")
     args = ap.parse_args()
 
     data = os.path.join(args.cleek_dir, "data", "test-input")
@@ -503,7 +516,8 @@ def main():
             env["via_file"] = "1"
         cases = [c for c in CASES
                  if c.get("impl", args.impl) == args.impl
-                 and (args.only is None or args.only in c["name"])]
+                 and (args.only is None or args.only in c["name"])
+                 and not (args.no_compiler and c["name"] in NEEDS_COMPILER)]
         if args.list:
             for c in cases:
                 print(c["name"])
