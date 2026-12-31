@@ -1,0 +1,107 @@
+# Deliver the example programs and the test suites of libraries on Linux and
+# macOS, and publish a page of what still works: conformance/status.
+#
+# A push tests the newest SBCL release.  The nightly run, a run started by
+# hand, and a push whose commit message says [full ci] also test the oldest
+# SBCL supported and SBCL's master, so that what the next release breaks is
+# known weeks before it is out.
+name: ci
+
+on:
+  push:
+    branches: [main, ci]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OLDEST_SBCL: "2.5.10"
+
+jobs:
+  plan:
+    name: Decide which SBCLs
+    runs-on: ubuntu-latest
+    outputs:
+      sbcl: ${{ steps.plan.outputs.sbcl }}
+      full: ${{ steps.plan.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          latest=$(sh tools/ci-sbcl.sh resolve latest)
+          master=$(sh tools/ci-sbcl.sh resolve master)
+          full=false
+          case "$GITHUB_EVENT_NAME" in schedule|workflow_dispatch) full=true ;; esac
+          case "$MESSAGE" in *"[full ci]"*) full=true ;; esac
+          if [ "$full" = true ]; then
+            echo "sbcl=[\"$OLDEST_SBCL\",\"$latest\",\"$master\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo "sbcl=[\"$latest\"]" >> "$GITHUB_OUTPUT"
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+
+  platform:
+    name: ${{ matrix.os }}, SBCL ${{ matrix.sbcl }}
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        sbcl: ${{ fromJSON(needs.plan.outputs.sbcl) }}
+    uses: ./.github/workflows/platform.yml
+    with:
+      os: ${{ matrix.os }}
+      sbcl: ${{ matrix.sbcl }}
+
+  report:
+    name: Publish the status page
+    needs: [plan, platform]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: artifacts
+      - name: Make the page
+        run: |
+          python3 conformance/status/report.py --out site \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            artifacts/*/results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: status-page
+          path: site
+      - name: Publish it
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FULL: ${{ needs.plan.outputs.full }}
+        run: |
+          # The page everyone sees is the full run's, from main.  Any other
+          # run's goes to a branch of its own.
+          if [ "$GITHUB_REF_NAME" = main ] && [ "$FULL" = true ]; then
+            branch=gh-pages
+          else
+            branch="status/$GITHUB_REF_NAME"
+          fi
+          cd site
+          touch .nojekyll
+          git init -q -b "$branch"
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Status of $GITHUB_SHA"
+          git push -q -f "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"

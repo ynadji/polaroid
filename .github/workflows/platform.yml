@@ -1,0 +1,83 @@
+# One platform's share of ci.yml: build an SBCL, or take it from the cache,
+# then deliver the programs and the libraries' test suites with it.
+name: platform
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+      sbcl:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  sbcl:
+    name: Build SBCL
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/sbcl
+          key: sbcl-${{ runner.os }}-${{ runner.arch }}-${{ inputs.sbcl }}-1
+      - name: Build
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update -q
+            sudo apt-get install -y -q sbcl libzstd-dev
+          else
+            brew install sbcl zstd
+          fi
+          sh tools/ci-sbcl.sh build "${{ inputs.sbcl }}" "$HOME/sbcl"
+
+  test:
+    name: ${{ matrix.part }}
+    needs: sbcl
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [programs, libraries 1/5, libraries 2/5, libraries 3/5, libraries 4/5, libraries 5/5]
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/sbcl
+          key: sbcl-${{ runner.os }}-${{ runner.arch }}-${{ inputs.sbcl }}-1
+          fail-on-cache-miss: true
+      - name: Put SBCL on the path
+        run: |
+          # The runtime is linked against zstd.
+          if [ "$RUNNER_OS" = macOS ]; then brew list zstd > /dev/null 2>&1 || brew install zstd; fi
+          echo "$HOME/sbcl/bin" >> "$GITHUB_PATH"
+          "$HOME/sbcl/bin/sbcl" --version
+      - name: Programs
+        if: matrix.part == 'programs'
+        run: python3 conformance/status/programs.py --out results
+      - name: Quicklisp
+        if: matrix.part != 'programs'
+        run: |
+          curl -fsSLO https://beta.quicklisp.org/quicklisp.lisp
+          sbcl --non-interactive --load quicklisp.lisp --eval '(quicklisp-quickstart:install)' > /dev/null
+      - name: Libraries
+        if: matrix.part != 'programs'
+        env:
+          PART: ${{ matrix.part }}
+        run: python3 conformance/status/libraries.py --out results --install --shard "${PART#libraries }"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ inputs.os }}-${{ inputs.sbcl }}-${{ strategy.job-index }}
+          path: |
+            results/results.json
+            results/logs
+          if-no-files-found: ignore
