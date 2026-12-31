@@ -103,6 +103,33 @@ The shaken images take a third of a second to start listening where the
 unshaken one takes 30 ms: generic functions are delivered undispatched, and
 dispatch again as they are first called.
 
+And a large program: [Maxima](https://maxima.sourceforge.io) 5.49, 134,000
+lines of Lisp before its share library (`make maxima`, `make maxima-lw`).
+Maxima reads what the user types into symbols and calls the functions they
+name, and loads its share library as source, so all of its packages are
+kept, with `COMMON-LISP` and the symbols of SBCL's that the library names.
+Each build is given 22 batches of computations, from arithmetic to loading
+share packages, and compared with the unshaken one:
+
+| build | size | batches | Maxima's own test suite |
+| --- | --- | --- | --- |
+| SBCL, as `save-lisp-and-die` leaves it | 58.0 MB | | 1 of 14,547 fails |
+| SBCL, shaken | 43.3 MB | 22 of 22 | 1 of 14,547 fails, the same one |
+| SBCL, shaken, no compiler | 34.6 MB | 19 of 22 | not run to the end |
+| LispWorks level 5 (binary + heap) | 30.8 MB | 21 of 22 against its own level 0 | |
+| LispWorks level 0 | 65.0 MB | 8 of 22 against SBCL's | |
+
+Maxima does not list LispWorks among the Lisps it supports, and it shows:
+built there it answers 14 of the 22 batches differently from Maxima on
+SBCL before any delivery, so the level 5 build is compared with level 0.
+Neither LispWorks build has `compile-file`, which a delivered LispWorks
+image never has and which three of the share packages tried call as they
+load; SBCL without its compiler fails the same three, and with it passes.
+Its own test suite, which compiles thousands of functions, was stopped
+after ten minutes in the compiler-free build, where they are interpreted.
+The shaken SBCL build computes as fast as the unshaken one and about half
+again as fast as LispWorks'.
+
 On the small programs SBCL is half as large again as LispWorks. What is left is SBCL's
 runtime, which hangs together: of the 13.7 MB of objects in the
 compiler-free image, 12.3 MB are reachable from what the runtime calls even
@@ -151,8 +178,9 @@ code compiled or loaded at run time.
 `examples/hello.lisp` delivers a program that prints a line, and
 `examples/hello.lw.lisp` does the same with LispWorks; `examples/coreutils`
 has a larger one with a suite of its own, `conformance/coreutils_suite.py`,
-and `examples/web` delivers a web application fetched from GitHub, checked
-by `conformance/web_suite.py`.
+`examples/web` delivers a web application fetched from GitHub, checked by
+`conformance/web_suite.py`, and `examples/maxima` delivers Maxima, checked
+by `conformance/maxima_suite.py`.
 `examples/cleek.lisp` is the cleek build. `make check` builds it shaken and
 unshaken and compares the two (`make check-no-compiler` does the same for
 the compiler-free branch) with `conformance/cleek_suite.py`, which drives
@@ -318,6 +346,18 @@ whose two ends both survived.
    everything of SBCL's those call; a symbol kept that way stays interned,
    and its function with it. polaroid's own package is deleted in the
    process that saves, which does not count the stack as live.
+
+What the other programs added to what cleek had found:
+
+- SBCL sometimes goes by a function's name in its debug info. `defstruct`
+  finds the setter for a slot stored raw, a double float for one, from what
+  the getter is called; with every function named "function", Maxima could
+  not define such a structure at run time. Those few keep their names.
+- A class met for the first time after delivery needs a constructor, and
+  SBCL compiles one (see Without the compiler).
+- Source loaded at run time names what it likes. Maxima's share library
+  mentions a dozen of SBCL's internal symbols; each has to be kept by name,
+  or the reader fails on it.
 
 Three things about SBCL that cost the most time to find, each noted where
 the code deals with it:

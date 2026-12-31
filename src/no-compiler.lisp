@@ -16,16 +16,6 @@
 ;;;; This is what LispWorks does at delivery level 1 and above unless told
 ;;;; :REDEFINE-COMPILER-P NIL.
 
-;;; Some of SBCL's internals have changed names between the versions this
-;;; runs on, so a few are looked up by name rather than written out.  When
-;;; matters: by the time most of this file runs the image has been shaken,
-;;; and a symbol nothing else refers to is no longer there to find.
-
-(defmacro internal (name package)
-  "The symbol NAME of PACKAGE, or NIL if this SBCL has none, found when the
-code is loaded and held from then on."
-  `(load-time-value (find-symbol ,name ,package) t))
-
 (defun interpreted-function (lambda-expression lexenv)
   "An interpreted function for LAMBDA-EXPRESSION.  With the environment
 variable POLAROID_REPORT_INTERPRETED set, in the delivered program, each one

@@ -104,6 +104,38 @@ web-lw: $(WEB_APP)
 	@ls -l $(BUILD)/web/web.lw $(BUILD)/web/web.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
 	python3 conformance/web_suite.py $(BUILD)/web/web.lw --ref $(BUILD)/web/web-reference --bench
 
+# Maxima, the computer algebra system: its source fetched into the build
+# directory, configured and compiled by its Lisp-only procedure, delivered
+# and put through a batch of computations and its own test suite.
+# maxima-lw compiles and delivers it with LispWorks; Maxima on LispWorks is
+# not Maxima on SBCL, so that one is compared with its own level 0.
+MAXIMA_VERSION ?= 5.49.0
+MAXIMA ?= $(abspath $(BUILD))/maxima/src-tree
+MAXIMA_DELIVER = $(SBCL) --non-interactive --load $(CURDIR)/examples/maxima/deliver.lisp < /dev/null > /dev/null
+
+.PHONY: maxima maxima-lw
+$(MAXIMA):
+	@mkdir -p $(MAXIMA)
+	curl -fsSL -o $(BUILD)/maxima/maxima.tar.gz "https://sourceforge.net/projects/maxima/files/Maxima-source/$(MAXIMA_VERSION)-source/maxima-$(MAXIMA_VERSION).tar.gz/download"
+	tar -xzf $(BUILD)/maxima/maxima.tar.gz -C $(MAXIMA) --strip-components 1
+	cd $(MAXIMA) && $(SBCL) --non-interactive --load configure.lisp --eval '(configure :interactive nil)' > /dev/null
+	cd $(MAXIMA)/src && $(SBCL) --non-interactive --load maxima-build.lisp --eval '(maxima-compile)' > /dev/null 2>&1
+
+maxima: $(MAXIMA)
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima-reference MAXIMA_SHAKE=0 $(MAXIMA_DELIVER)
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima $(MAXIMA_DELIVER)
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima-no-compiler MAXIMA_COMPILER=0 $(MAXIMA_DELIVER)
+	@ls -l $(BUILD)/maxima/maxima-reference $(BUILD)/maxima/maxima $(BUILD)/maxima/maxima-no-compiler | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
+	python3 conformance/maxima_suite.py $(BUILD)/maxima/maxima --ref $(BUILD)/maxima/maxima-reference --bench --testsuite
+	-python3 conformance/maxima_suite.py $(BUILD)/maxima/maxima-no-compiler --ref $(BUILD)/maxima/maxima-reference
+
+maxima-lw: $(MAXIMA)
+	cd $(MAXIMA)/src && lw-console -build $(CURDIR)/examples/maxima/compile.lw.lisp > /dev/null
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima.lw0 MAXIMA_LEVEL=0 lw-console -build $(CURDIR)/examples/maxima/deliver.lw.lisp > /dev/null
+	cd $(MAXIMA)/src && OUT=$(abspath $(BUILD))/maxima/maxima.lw lw-console -build $(CURDIR)/examples/maxima/deliver.lw.lisp > /dev/null
+	@ls -l $(BUILD)/maxima/maxima.lw $(BUILD)/maxima/maxima.lw.lwheap | awk '{ s += $$5 } END { printf "%6.2f MB  binary + heap\n", s / 1e6 }'
+	-python3 conformance/maxima_suite.py $(BUILD)/maxima/maxima.lw --ref $(BUILD)/maxima/maxima.lw0 --bench
+
 sizes:
 	@ls -l $(BUILD)/cleek $(BUILD)/cleek-reference | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
 

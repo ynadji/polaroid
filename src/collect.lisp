@@ -1,5 +1,15 @@
 (in-package :polaroid)
 
+;;; Some of SBCL's internals have changed names between the versions this
+;;; runs on, so a few are looked up by name rather than written out.  When
+;;; matters: by the time much of polaroid runs the image has been shaken,
+;;; and a symbol nothing else refers to is no longer there to find.
+
+(defmacro internal (name package)
+  "The symbol NAME of PACKAGE, or NIL if this SBCL has none, found when the
+code is loaded and held from then on."
+  `(load-time-value (find-symbol ,name ,package) t))
+
 (defun collect-everything ()
   "A collection that also reclaims objects loaded from the core file.  Those
 live in the pseudo-static generation, which no ordinary collection examines."

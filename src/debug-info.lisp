@@ -213,18 +213,33 @@ function begin."
           do (setf (sb-kernel:%instance-ref info (+ base sb-vm:simple-fun-name-slot)) name))
     info))
 
+(defun components-known-by-name ()
+  "The components of functions SBCL identifies by the name in their debug
+info, which must therefore keep it.  DEFSTRUCT finds the setter for a slot
+stored raw, a double float for one, by looking at what the getter is called;
+anonymous getters left a program unable to define such a structure."
+  (let ((table (internal "*RAW-SLOT-DATA*" "SB-KERNEL"))
+        (accessor (internal "RAW-SLOT-DATA-ACCESSOR-FUN" "SB-KERNEL")))
+    (and table accessor (boundp table) (fboundp accessor)
+         (map 'list (lambda (data)
+                      (sb-kernel:fun-code-header
+                       (sb-kernel:%fun-fun (funcall accessor data))))
+              (symbol-value table)))))
+
 (defun share-debug-info (keep-type-p)
   "Give every component none of whose functions has a type worth keeping one
 of a handful of shared debug infos, by its number of functions, in place of
 its own.  Returns how many components now share."
   (let ((start (function-slots-start))
         (shared (make-hash-table))
+        (named (components-known-by-name))
         (components '()))
     (sb-vm:map-allocated-objects
      (lambda (object widetag size)
        (declare (ignore size))
        (when (and (= widetag sb-vm:code-header-widetag)
-                  (typep (sb-kernel:%code-debug-info object) 'sb-c::compiled-debug-info))
+                  (typep (sb-kernel:%code-debug-info object) 'sb-c::compiled-debug-info)
+                  (not (member object named :test #'eq)))
          (push object components)))
      :all)
     (let ((count 0))
