@@ -97,10 +97,30 @@ condition on *ERROR-OUTPUT*, then exit with status 1."
   "What is recorded about a name for the sake of expanding forms that use
 it.")
 
+(defun decision-tree-if-ready (decide)
+  "A function to put in place of DECIDE, by which CLOS chooses to dispatch a
+generic function through a decision tree, generated for its methods as they
+stand, rather than through a table.  The trees are generated ahead, while
+there is a compiler; but a shake since may have taken methods away, and the
+tree for what is left is another tree.  Without an evaluator none can be
+generated, so there CLOS is to choose a tree only where the tree is to be
+had.  SBCL 2.5.10 calls OUTPUT-STREAM-P, generic there, as it starts with no
+terminal to open; the methods for streams that are classes were gone, the
+tree for the one method left had never been made, and the program ended
+before its first line."
+  (lambda (generic-function &rest more)
+    (and (apply decide generic-function more)
+         (handler-case (progn (sb-pcl::get-dispatch-function generic-function) t)
+           (error () nil)))))
+
 (defun remove-evaluator ()
   "Take out EVAL and what serves it.  Returns the number of macros removed."
   (replace-functions *evaluator-entries*
                      (lambda (symbol) (gone symbol :eval)))
+  (let ((decide (internal "USE-DISPATCH-DFUN-P" "SB-PCL")))
+    (when (and decide (fboundp decide))
+      (sb-ext:without-package-locks
+        (setf (fdefinition decide) (decision-tree-if-ready (fdefinition decide))))))
   ;; The interpreter itself: nothing enters it now.
   (let ((interpreter (find-package "SB-EVAL")))
     (when interpreter
