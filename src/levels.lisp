@@ -22,7 +22,9 @@
 ;;;; against what the program is seen to use, and kept if it is used, with a
 ;;;; line to say so and why.  What was asked for by its own option is done
 ;;;; as asked, with a line to say what was seen; except CLOS, which a program
-;;;; with classes cannot be delivered without at all.
+;;;; with classes cannot be delivered without at all.  What CLOS knows of
+;;;; structures' slots, which level 4 forgets, is kept the same way for a
+;;;; program that asks classes for their slots.
 ;;;;
 ;;;; Seeing is not proof either way.  A library may call EVAL on a path the
 ;;;; program never takes, and is then kept for nothing: say :EVAL NIL.  And a
@@ -75,6 +77,21 @@ whose directory is OWN, and not unknown."
   '(("COMMON-LISP" "EVAL") ("COMMON-LISP" "LOAD")
     ("COMMON-LISP" "MACROEXPAND") ("COMMON-LISP" "MACROEXPAND-1"))
   "Calling these needs the evaluator or the macros that go with it.")
+
+(defparameter *asking-for-slots*
+  '(("SB-MOP" "CLASS-SLOTS") ("SB-MOP" "CLASS-DIRECT-SLOTS"))
+  "Calling these is asking a class what slots it has, and the class may be a
+structure's: pattern matchers and serializers do.")
+
+(defun reconsider-structure-slots ()
+  "True, with a line to say why, if the program is seen to ask classes for
+their slots, and so should be left what CLOS knows of structures'."
+  (let ((asking (program-callers *asking-for-slots*)))
+    (when asking
+      (format t "~&; polaroid: kept what CLOS knows of structures' slots: ~a~%"
+              (calls-phrase asking))
+      (finish-output)
+      t)))
 
 (defun clos-uses ()
   "What the program has of CLOS's: its classes and generic functions that

@@ -28,7 +28,7 @@ waiting at a debugger prompt."
                                    (eval (< level 4) eval-given)
                                    (clos (< level 5) clos-given)
                                    (debugger (< level 4))
-                                   (structure-info (< level 4))
+                                   (structure-info (< level 4) structure-info-given)
                                    require
                                    compression
                                    verbose
@@ -101,7 +101,8 @@ refused.  Structures, conditions and their printing are not affected.
 With STRUCTURE-INFO NIL, CLOS forgets the slots of structures: SLOT-VALUE and
 WITH-SLOTS no longer work on a structure and DESCRIBE shows none, and the
 accessors nothing calls can go.  Accessors, printing and dispatch on
-structure classes are not affected.
+structure classes are not affected.  When it is the level that says so, a
+program seen to ask classes for their slots keeps them after all.
 
 With DEBUGGER NIL an error that nothing handles is reported on
 *ERROR-OUTPUT* and the program exits with status 1; BREAK prints its message
@@ -244,6 +245,10 @@ With CENSUS, print what the image is made of once it has been shaken."
                   (note "replaced the compiler by the interpreter and undefined ~d of its functions"
                         (remove-compiler kept :calls-by-name eval))
                   (strip)))
+              (when (and (not structure-info) (not structure-info-given)
+                         *code-origins*)
+                ;; Second thoughts, as about the compiler: see levels.lisp.
+                (setf structure-info (reconsider-structure-slots)))
               (unless structure-info
                 (note "forgot the slots of ~d structure classes"
                       (forget-structure-slots)))

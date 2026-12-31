@@ -146,7 +146,7 @@ The exception is `:clos nil` for a program with classes, which is refused.
 | `:compiler` | true below level 3 | `nil` to deliver without the compiler |
 | `:eval` | true below level 4 | `nil` to deliver without `eval`, `load` and every macro; needs `:compiler nil` |
 | `:debugger` | true below level 4 | `nil`: an unhandled error prints itself and exits with status 1 |
-| `:structure-info` | true below level 4 | `nil`: CLOS forgets the slots of structures, and accessors nothing calls can go |
+| `:structure-info` | true below level 4 | `nil`: CLOS forgets the slots of structures, and accessors nothing calls can go; kept after all in a program that calls `class-slots` |
 | `:clos` | true below level 5 | `nil` to deliver without CLOS; needs `:compiler nil` |
 | `:compression` | `nil` | true, or a zstd level, to compress the delivered image; see Compression |
 
