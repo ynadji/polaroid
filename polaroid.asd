@@ -24,4 +24,5 @@
                (:file "levels")
                (:file "shake")
                (:file "finish")
-               (:file "deliver")))
+               (:file "deliver")
+               (:file "asdf")))

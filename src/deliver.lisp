@@ -203,8 +203,12 @@ With CENSUS, print what the image is made of once it has been shaken."
                                    (maphash (lambda (symbol value)
                                               (setf (gethash symbol spared) value))
                                             kept)
+                                   ;; But not the part that knows ASDF,
+                                   ;; which would spare ASDF with it.
                                    (do-symbols (symbol (find-package "POLAROID") spared)
-                                     (setf (gethash symbol spared) t)))
+                                     (unless (member (symbol-name symbol) *asdf-glue*
+                                                     :test #'string=)
+                                       (setf (gethash symbol spared) t))))
                                  :verbose verbose)
                     ;; With the image down to what is alive, see whether
                     ;; the program uses what is about to go.

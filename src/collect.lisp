@@ -53,6 +53,11 @@ actually hold."
 ;;;; that collection reaches the rest of polaroid only by name, at the moment
 ;;;; of the call, and what it called is unreferenced again once it returns.
 
+(defparameter *asdf-glue*
+  '("DELIVER-OP" "SYSTEM" "SYSTEM-DELIVER-OPTIONS" "DELIVER-ARGUMENTS"
+    "NAMED-SYMBOLS" "*DELIVER-OPTIONS*")
+  "The names of what asdf.lisp defines.  Kept alive, they would keep ASDF.")
+
 (defun named-function (name)
   "The function of polaroid's called NAME, found now."
   (fdefinition (find-symbol name "POLAROID")))

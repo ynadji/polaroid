@@ -152,6 +152,46 @@ The exception is `:clos nil` for a program with classes, which is refused.
 When a removed thing is used after all, the error says which option would
 have kept it: `EVAL is not in this program: it was delivered with :EVAL NIL.`
 
+### From a system definition
+
+A system that ASDF makes an executable of, with `:build-operation
+"program-op"`, can have polaroid deliver it instead:
+
+```lisp
+(defsystem "my-program"
+  :defsystem-depends-on ("polaroid")
+  :class "polaroid:system"
+  :depends-on (...)
+  :components (...)
+  :build-operation "polaroid:deliver-op"
+  :build-pathname "bin/my-program"
+  :entry-point "my-program:main"
+  :deliver (:level 3
+            :keep-packages ("MY-PROGRAM")
+            :keep-symbols ("IRONCLAD:SHA256")))
+```
+
+`(asdf:make "my-program")` then loads the system and delivers it. `:deliver`
+holds `deliver`'s arguments after the first two; symbols in it are written as
+strings, since the definition is read before the system's packages exist.
+The program starts as one made by `program-op` does: restore hooks run, the
+entry point is called, and its value decides the exit status. Like
+`program-op`, the operation ends the Lisp that performs it, and wants no
+other threads running.
+
+To deliver a system another way for once, bind `polaroid:*deliver-options*`
+around `asdf:make`; what is in it comes first:
+
+```lisp
+(let ((polaroid:*deliver-options* '(:census t)))
+  (asdf:make "my-program"))
+```
+
+ASDF has to be able to find polaroid: put it or a link to it where ASDF
+looks, `~/common-lisp/` or Quicklisp's `local-projects`.
+`examples/coreutils/lcu.asd` is the core utilities defined this way (`make
+coreutils-asdf`).
+
 ### Keeping
 
 Shaking keeps what the top-level function can reach and what you tell it to

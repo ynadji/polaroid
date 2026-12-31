@@ -72,6 +72,15 @@ coreutils:
 	  python3 conformance/coreutils_suite.py $(BUILD)/coreutils/$$f || exit 1; \
 	done
 
+# The same through ASDF: examples/coreutils/lcu.asd names polaroid's
+# operation as the system's build operation, and ASDF:MAKE does the rest.
+.PHONY: coreutils-asdf
+coreutils-asdf:
+	$(SBCL) --non-interactive --eval '(asdf:load-asd "$(CURDIR)/polaroid.asd")' --eval '(asdf:load-asd "$(CURDIR)/examples/coreutils/lcu.asd")' --eval '(asdf:make "lcu")' < /dev/null > /dev/null
+	@mkdir -p $(BUILD)/coreutils && mv examples/coreutils/lcu $(BUILD)/coreutils/lcu-asdf
+	@ls -l $(BUILD)/coreutils/lcu-asdf | awk '{ printf "%6.2f MB  %s\n", $$5 / 1e6, $$9 }'
+	python3 conformance/coreutils_suite.py $(BUILD)/coreutils/lcu-asdf
+
 coreutils-lw:
 	@mkdir -p $(BUILD)/coreutils
 	OUT=$(abspath $(BUILD))/coreutils/lcu.lw lw-console -build examples/coreutils/deliver.lw.lisp > /dev/null

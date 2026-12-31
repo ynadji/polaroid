@@ -2,4 +2,8 @@
   (:use :cl)
   (:export #:deliver
            #:census
-           #:holders))
+           #:holders
+           ;; Delivering from a system definition
+           #:deliver-op
+           #:system
+           #:*deliver-options*))
