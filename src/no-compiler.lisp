@@ -91,14 +91,16 @@ functions undefined.  NOTE-CODE-ORIGINS must have been called."
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when (and found (fboundp symbol))
                  (setf (fdefinition symbol) (constantly nil))))))
-  (let ((names (metadata-names)))
+  (let ((names (metadata-names))
+        (kinds (known-info-kinds *compiler-only-metadata*))
+        (source-transforms (known-info-kinds '((:function :source-transform)))))
     (dolist (name names)
-      (loop for (category kind) in *compiler-only-metadata*
-            do (sb-int:clear-info category kind name))
+      (clear-info-kinds kinds name)
       ;; A source transform is either a function, for the compiler, or a
       ;; note that the name is a structure slot accessor, which SETF reads.
-      (when (functionp (sb-int:info :function :source-transform name))
-        (sb-int:clear-info :function :source-transform name))))
+      (when (and source-transforms
+                 (functionp (sb-int:info :function :source-transform name)))
+        (clear-info-kinds source-transforms name))))
   (note-new-code-origins)
   (undefine-compiler-proper
    kept :verbose (and (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS") t)))
@@ -185,10 +187,21 @@ that against the class reads through a pointer that is not there."
       (funcall *checking-eval-the* body environment)
       (sb-eval::%eval (second body) environment)))
 
+(defun share-effective-method-generators ()
+  "Have CLOS cache the generators of effective methods by the shape of the
+method combination alone, so that generic functions share them."
+  (sb-ext:without-package-locks
+    (unless *named-effective-method-expander*
+      (setf *named-effective-method-expander*
+            (fdefinition 'sb-pcl::expand-effective-method-function)
+            (fdefinition 'sb-pcl::expand-effective-method-function)
+            #'expand-effective-method-without-name))))
+
 (defun prepare-clos-for-no-compiler ()
   "Have CLOS generate, from now on, only code the interpreter could also
 run.  To be done before PRECOMPUTE-DISPATCH, so that the generators it leaves
 are the ones looked for later."
+  (share-effective-method-generators)
   ;; CLOS builds its dispatch functions either by generating and compiling
   ;; code or, with this off, out of closures.  SBCL ships with it on.
   (setf (sb-pcl::optimize-cache-functions-p sb-pcl::*codegen-parms*) nil)
@@ -198,11 +211,6 @@ are the ones looked for later."
     (unless *checking-eval-the*
       (setf *checking-eval-the* (fdefinition 'sb-eval::eval-the)
             (fdefinition 'sb-eval::eval-the) #'eval-the-trusting-internal-types))
-    (unless *named-effective-method-expander*
-      (setf *named-effective-method-expander*
-            (fdefinition 'sb-pcl::expand-effective-method-function)
-            (fdefinition 'sb-pcl::expand-effective-method-function)
-            #'expand-effective-method-without-name))
     (loop for (package name function) in *primitives-the-interpreter-lacks*
           do (multiple-value-bind (symbol found) (find-symbol name package)
                (when (and found (not (fboundp symbol)))

@@ -3,8 +3,9 @@
 A treeshaker for SBCL. `polaroid:deliver` saves an executable containing only
 what the program can reach, in the manner of LispWorks' `deliver`.
 
-Written against SBCL 2.6.7 on arm64 macOS, and it leans on that version's
-internals; expect to adjust it for another.
+Written against SBCL 2.6.7 on arm64 macOS, and it leans on SBCL's internals.
+It also passes its checks on 2.6.6 and 2.7.0 (see the end); expect to adjust
+it for a release further away.
 
 ## Where it stands
 
@@ -15,35 +16,37 @@ compiles and loads Lisp at run time, so the compiler, reader and all of
 | build | size | suite |
 | --- | --- | --- |
 | SBCL, as `save-lisp-and-die` leaves it | 76.9 MB | 212 of 212 |
-| SBCL, shaken | 37.9 MB | 212 of 212 |
-| SBCL, shaken, function names kept for backtraces | 41.6 MB | 212 of 212 |
+| SBCL, shaken | 35.3 MB | 212 of 212 |
 | LispWorks level 5 (binary + heap) | 32.9 MB | 212 of 212 |
 | LispWorks level 5, no debugger | 29.1 MB | 207 of 212 |
 | LispWorks level 0 | 81.9 MB | 212 of 212 |
 
 Start-up and filter throughput of the shaken image match the unshaken one.
-Delivery takes about four seconds.
+Delivery takes about four seconds. Keeping function names for backtraces
+adds 3.7 MB.
 
 A branch of cleek that builds its filters out of closures instead of calling
 `compile` can be delivered without the compiler (`:compiler nil`, below):
 
 | build | size | suite |
 | --- | --- | --- |
-| SBCL, shaken, no compiler | 33.4 MB | 211 of 211 |
+| SBCL, shaken, no compiler | 30.7 MB | 211 of 211 |
 | LispWorks level 5, no compiler (binary + heap) | 30.9 MB | 210 of 212 |
 
 The one case left out on SBCL asserts that `compile` returns compiled code.
 That image starts in 11 ms where the others take 30, because what it does
 ahead of time for want of a compiler, the others do at every start.
 
-So this is not yet at parity: the shaken SBCL image is 5 MB (15%) above
-LispWorks with its debugger, 9 MB above without. What is left is no longer
-dead weight that shaking can find. Asked why any of it is alive (see
-`:explain` below), the answers are the compiler, a kept `COMMON-LISP`
-function, or a kept library function. The largest blocks are compiled code
-(12.9 MB, about 4 MB of it the compiler), cl-unicode's tables (about 7 MB,
-reached through `\p{...}` and `\N{...}` in regexes, which LispWorks keeps
-too) and SBCL's own Unicode tables (about 2 MB).
+So without the compiler the two are level, and with it SBCL is 2.4 MB (7%)
+larger. That difference is the compilers: SBCL's is 5.1 MB of code in the
+shaken image and costs 4.6 MB to keep; LispWorks' costs 2.0 MB. The rest of
+what is left is the same on both sides: the program and its libraries,
+cl-unicode's tables (about 7 MB, reached through `\p{...}` and `\N{...}` in
+regexes) and the Lisp runtime.
+
+Both SBCL figures are with `:character-names nil`, which gives up the Unicode
+name of every character (1.2 MB) for what LispWorks has: names below U+A0
+and code points above.
 
 ## Use
 
@@ -72,6 +75,7 @@ code compiled or loaded at run time.
 | `:debug-info` | `:keep`; `:strings` (default) reduces it to function names; `:none` drops those too |
 | `:documentation`, `:source-locations` | true to keep docstrings, and the record of where definitions came from |
 | `:external-formats` | `:all` (default), or the encodings to keep besides UTF-8, Latin-1 and ASCII |
+| `:character-names` | `nil` to have `char-name` and `name-char` know only the characters below U+A0 by name |
 | `:base-strings` | packages whose global variables hold read-only text, to store a byte per character |
 | `:undefine` | functions to remove outright |
 | `:compiler` | `nil` to deliver without the compiler; see below |
@@ -90,7 +94,7 @@ touches.
 
 `:compiler nil` is for a program that does not compile at run time. `compile`
 and `eval` then hand their argument to SBCL's interpreter, `compile-file` and
-`disassemble` are gone, and so is the compiler: 4.5 MB for cleek. It takes
+`disassemble` are gone, and so is the compiler: 4.6 MB for cleek. It takes
 three things (`no-compiler.lisp`).
 
 **CLOS is made not to need one.** SBCL's CLOS generates code as it goes:
@@ -175,8 +179,10 @@ whose two ends both survived.
    cells and slot-access tables are detached, the heap collected, survivors
    reattached; repeated until a round drops nothing.
 5. **Data** that reachability cannot judge: unused character encodings,
-   docstrings, source locations, and ASCII text stored four bytes a
-   character.
+   Unicode character names, docstrings, source locations, and ASCII text
+   stored four bytes a character.
+6. **polaroid itself** is dropped in the process that saves, by deleting its
+   package: saving does not count the stack as live.
 
 Three things about SBCL that cost the most time to find, each noted where
 the code deals with it:
@@ -199,11 +205,30 @@ the code deals with it:
   debugger removes nothing, because `invoke-debugger` and `break` are kept
   with the rest of `COMMON-LISP`.
 - `:undefine` of the development functions (`compile-file`, `disassemble`,
-  `describe`, ...) saved nothing measurable for cleek.
+  `describe`, ...) saved nothing measurable for cleek: what they call is
+  held by name from elsewhere. Judging those files by calls alone, as is
+  done for the compiler's, should free them.
 - Without the compiler, 2.1 MB of code from the compiler's source files is
   still there: instruction emitters for machine operations, held through
   tables the cut does not reach, and structure definitions held through
   SBCL's table of type-error messages. `POLAROID_COMPILER_REMAINS=1` at
   delivery lists it by file.
 - Class finalization and dispatch are worked out ahead only when there is no
-  compiler. Doing it with one should cut start-up time there too.
+  compiler. Tried with one, start-up went from 30 ms to 21 and the image
+  grew 2 MB; it is not done.
+
+## Other SBCL versions
+
+`make check` and `make check-no-compiler` with `SBCL=` set to another SBCL:
+
+| SBCL | shaken | suite | no compiler | suite |
+| --- | --- | --- | --- | --- |
+| 2.6.6 (Homebrew) | 34.7 MB | 212 of 212 | 30.3 MB | 211 of 211 |
+| 2.6.7 (Roswell, from source) | 35.3 MB | 212 of 212 | 30.7 MB | 211 of 211 |
+| 2.7.0 (Roswell, binary) | 37.0 MB | 212 of 212 | 31.8 MB | 211 of 211 |
+
+2.6.6 needed one change: polaroid now asks the running SBCL which kinds of
+entry its global database has instead of assuming 2.6.7's. Nothing older
+could be tried on the machine this was written on: before 2.6.6, SBCL for
+arm64 macOS maps its static space at an address macOS 27 has taken, and does
+not start.

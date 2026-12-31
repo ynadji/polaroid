@@ -6,6 +6,19 @@
 ;;;; A source location holds a path on the machine that built the image, and
 ;;;; an inline expansion is a form, referring to whatever the function does.
 
+(defun known-info-kinds (kinds)
+  "Those of KINDS, a list of (CATEGORY KIND), that this SBCL's global
+database has.  The set changes from one release to the next."
+  (remove-if-not (lambda (entry)
+                   (sb-int:meta-info (first entry) (second entry) nil))
+                 kinds))
+
+(defun clear-info-kinds (kinds name)
+  "Forget what the global database says about NAME under each of KINDS, a
+list from KNOWN-INFO-KINDS."
+  (loop for (category kind) in kinds
+        do (sb-int:clear-info category kind name)))
+
 (defparameter *documentation-kinds*
   '((:variable :documentation) (:type :documentation)
     (:typed-structure :documentation) (:random-documentation :stuff)
@@ -53,20 +66,21 @@ the database refuses to be asked."
   "Drop docstrings unless DOCUMENTATION, where definitions came from unless
 SOURCE-LOCATIONS, and the inline expansions of functions that code compiled at
 run time cannot name.  SBCL's own expansions stay: its compiler leans on them."
-  (let ((names (metadata-names)))
+  (let ((names (metadata-names))
+        (documentation-kinds (known-info-kinds *documentation-kinds*))
+        (source-location-kinds (known-info-kinds *source-location-kinds*))
+        (inlining-kinds (known-info-kinds '((:function :inlining-data)
+                                            (:function :inlinep)))))
     (dolist (name names)
       (unless documentation
-        (loop for (category kind) in *documentation-kinds*
-              do (sb-int:clear-info category kind name)))
+        (clear-info-kinds documentation-kinds name))
       (unless source-locations
-        (loop for (category kind) in *source-location-kinds*
-              do (sb-int:clear-info category kind name)))
+        (clear-info-kinds source-location-kinds name))
       (let ((symbol (name-symbol name)))
         (when (and symbol
                    (not (nth-value 1 (gethash symbol kept)))
                    (not (implementation-symbol-p symbol)))
-          (sb-int:clear-info :function :inlining-data name)
-          (sb-int:clear-info :function :inlinep name)))))
+          (clear-info-kinds inlining-kinds name)))))
   ;; Classes, generic functions, methods and slots carry both as well, and
   ;; a structure's description its docstring.
   (multiple-value-bind (generic-functions classes) (all-metaobjects)
