@@ -153,7 +153,10 @@ streams and strings and then count those."
          (note (sb-kernel:%funcallable-instance-fun object))
          (cond ((typep object 'standard-generic-function)
                 (note (sb-pcl::fsc-instance-slots object)))
-               ((typep object 'sb-pcl::%method-function)
+               ;; Unless CLOS has been taken out of the image, and the
+               ;; function that reads this with it.
+               ((and (typep object 'sb-pcl::%method-function)
+                     (fboundp 'sb-pcl::%method-function-fast-function))
                 (note (sb-pcl::%method-function-fast-function object)))))
         (t :extend
            (when (= (sb-kernel:widetag-of object) sb-vm:value-cell-widetag)

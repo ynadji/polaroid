@@ -5,8 +5,8 @@
 ;;;; Environment:
 ;;;;   OUT              where to write the executable (required)
 ;;;;   LCU_SHAKE=0      save the image as it is, for a reference
-;;;;   LCU_COMPILER=1   keep the compiler, the evaluator and the debugger,
-;;;;                    none of which the program uses
+;;;;   LCU_COMPILER=1   keep the compiler, the evaluator, the object system
+;;;;                    and the debugger, none of which the program uses
 ;;;;   LCU_CENSUS=1     print what the shaken image is made of
 
 (defparameter *out*
@@ -39,6 +39,7 @@
    :character-names nil
    :compiler (not minimal)
    :eval (not minimal)
+   :clos (not minimal)
    :debugger (not minimal)
    :census (sb-ext:posix-getenv "LCU_CENSUS")
    :verbose t))

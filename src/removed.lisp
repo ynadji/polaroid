@@ -84,7 +84,11 @@ condition on *ERROR-OUTPUT*, then exit with status 1."
     ("SB-C" "EVAL-WITH-COMPILE-IN-LEXENV")
     ("SB-EVAL" "EVAL-IN-ENVIRONMENT")
     ("SB-EVAL" "EVAL-IN-NATIVE-ENVIRONMENT")
-    ("SB-INT" "LOAD-AS-SOURCE"))
+    ("SB-INT" "LOAD-AS-SOURCE")
+    ;; Compiled files could be loaded without an evaluator, but a program
+    ;; that evaluates nothing is not one that loads code.
+    ("COMMON-LISP" "LOAD")
+    ("SB-FASL" "LOAD-AS-FASL"))
   "The ways into evaluation from the rest of the system.")
 
 (defparameter *expansion-metadata*

@@ -25,6 +25,7 @@ waiting at a debugger prompt."
                                    undefine
                                    (compiler t)
                                    (eval t)
+                                   (clos t)
                                    (debugger t)
                                    require
                                    verbose
@@ -72,6 +73,12 @@ gone.  For a program that evaluates nothing at run time and uses CLOS
 lightly: generic functions called on combinations of classes not worked out
 at delivery fail, since CLOS expands macros to work one out.
 
+With CLOS NIL, which needs COMPILER NIL, the program is delivered without
+the object system: each generic function still in use becomes an ordinary
+function that knows what to do for every class in the image, and the rest
+goes.  For a program that defines no classes with DEFCLASS; one that does is
+refused.  Structures, conditions and their printing are not affected.
+
 With DEBUGGER NIL an error that nothing handles is reported on
 *ERROR-OUTPUT* and the program exits with status 1; BREAK prints its message
 and returns.
@@ -85,6 +92,8 @@ With CENSUS, print what the image is made of once it has been shaken."
   (when (and compiler (not eval))
     (error ":EVAL NIL needs :COMPILER NIL: a program that can compile can ~
             evaluate."))
+  (when (and compiler (not clos))
+    (error ":CLOS NIL needs :COMPILER NIL."))
   (let* ((toplevel (coerce toplevel 'function))
          (path (namestring (merge-pathnames path)))
          (stage (format nil "~a.stage" path))
@@ -99,7 +108,9 @@ With CENSUS, print what the image is made of once it has been shaken."
         (lambda ()
           (let ((kept (kept-symbols :packages keep-packages
                                     :externals keep-externals
-                                    :symbols keep-symbols)))
+                                    :symbols keep-symbols))
+                ;; A list of one element, to be emptied once it is used.
+                (frozen (list nil)))
             (flet ((note (control &rest arguments)
                      (when verbose
                        (format t "~&; polaroid: ~?~%" control arguments)
@@ -165,11 +176,19 @@ With CENSUS, print what the image is made of once it has been shaken."
                   (multiple-value-bind (cases constructors) (precompute-dispatch)
                     (note "worked out dispatch for ~d cases and ~d constructors"
                           cases constructors))
+                  (unless clos
+                    (let ((obstacles (clos-obstacles)))
+                      (when obstacles
+                        (error "This program cannot be delivered with :CLOS NIL.  ~
+                                It has~{~%  ~a~}"
+                               obstacles)))
+                    (setf (car frozen) (freeze-generic-functions))
+                    (note "froze ~d generic functions" (length (car frozen))))
                   (when (sb-ext:posix-getenv "POLAROID_PROBE")
                     (call-named (sb-ext:posix-getenv "POLAROID_PROBE")
                                 "once dispatch is worked out"))
                   (note "replaced the compiler by the interpreter and undefined ~d of its functions"
-                        (remove-compiler kept))
+                        (remove-compiler kept :calls-by-name eval))
                   (strip)))
               (when base-strings
                 (multiple-value-bind (count bytes) (compact-strings base-strings)
@@ -189,7 +208,9 @@ With CENSUS, print what the image is made of once it has been shaken."
                                :keep-generators (not compiler)
                                :census census
                                :remains remains
-                               :evaluator eval)))))))))))
+                               :evaluator eval
+                               :clos clos
+                               :frozen frozen)))))))))))
 
 (defun continue-to-census (path final roots)
   "Print what the image just delivered to PATH is made of, and exit.  That

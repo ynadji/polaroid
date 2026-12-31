@@ -16,11 +16,11 @@
 ;;;; and calls the rest by name: once such a call has returned, nothing
 ;;;; refers to what it called, and the rounds that follow drop it.
 
-(defun last-rounds (kept verbose)
+(defun last-rounds (kept verbose clos)
   (on-a-clean-stack
    (call-with-no-other-thread
     (lambda ()
-      (on-a-clean-stack (shake-rounds kept :verbose verbose))))))
+      (on-a-clean-stack (shake-rounds kept :verbose verbose :clos clos))))))
 
 (defun finish-delivery (path toplevel kept stage final options)
   "Shake the image for the last time and save it to PATH, to start in
@@ -37,7 +37,9 @@ return."
         ;; called after the last rounds stays in the image: a report costs
         ;; what it reports on.
         (before (list (and (not (getf options :evaluator t))
-                           (named-function "REMOVE-EVALUATOR"))))
+                           (named-function "REMOVE-EVALUATOR"))
+                      (and (not (getf options :clos t))
+                           (named-function "REMOVE-CLOS"))))
         (reports (append (and (getf options :remains)
                               (list (named-function "REPORT-COMPILER-REMAINS")))
                          (and (sb-ext:posix-getenv "POLAROID_LEFT")
@@ -71,8 +73,15 @@ return."
           (when verbose
             (format t "~&; polaroid: removed the evaluator and ~d macros~%" macros)))))
     (when probe (funcall probe "after the last shake"))
+    (let ((remove-clos (pop before)))
+      (when remove-clos
+        (multiple-value-bind (replaced removed) (funcall remove-clos (getf options :frozen))
+          (when verbose
+            (format t "~&; polaroid: took CLOS out: ~d generic functions are now ~
+                       ordinary functions, ~d are gone~%"
+                    replaced removed)))))
     (when (getf options :shake)
-      (last-rounds kept verbose))
+      (last-rounds kept verbose (getf options :clos t)))
     (when probe (funcall probe "after the last rounds"))
     (dolist (report reports)
       (funcall report))

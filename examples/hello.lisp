@@ -8,6 +8,7 @@
 ;;;;   HELLO_SHAKE=0        save the image as it is, for a reference
 ;;;;   HELLO_COMPILER=0     leave the compiler out
 ;;;;   HELLO_EVAL=0         and the evaluator and every macro with it
+;;;;   HELLO_CLOS=0         and the object system
 ;;;;   HELLO_DEBUGGER=0     and the debugger
 ;;;;   HELLO_DEBUG_INFO=... keep, strings or none (the default)
 ;;;;   HELLO_CENSUS=1       print what the shaken image is made of
@@ -46,6 +47,7 @@
  :character-names nil
  :compiler (not (equal (sb-ext:posix-getenv "HELLO_COMPILER") "0"))
  :eval (not (equal (sb-ext:posix-getenv "HELLO_EVAL") "0"))
+ :clos (not (equal (sb-ext:posix-getenv "HELLO_CLOS") "0"))
  :debugger (not (equal (sb-ext:posix-getenv "HELLO_DEBUGGER") "0"))
  :census (sb-ext:posix-getenv "HELLO_CENSUS")
  :explain (let ((explain (sb-ext:posix-getenv "HELLO_EXPLAIN")))

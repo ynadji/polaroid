@@ -19,6 +19,11 @@
 
 (defconstant +no-node+ #xFFFFFFFF)
 
+(defun clos-present-p ()
+  "False in an image delivered with :CLOS NIL, where this report still has
+to run."
+  (typep (fdefinition 'print-object) 'generic-function))
+
 (defun snapshot-heap ()
   "Every object in the heap, in a vector, and how many there are.  Nothing
 here walks the heap with a function that allocates: the walk and the
@@ -70,8 +75,9 @@ as the key lives, which comes to the key holding the value."
       ;; One table lists every function cell with a list for a name.
       (all (car sb-impl::*fdefns*))
       ;; CLOS interns its tables of slot names.
-      (all (sb-impl::hash-table-pairs sb-pcl::*pv-tables*))
-      (all (sb-impl::hss-cells (sb-impl::hashset-storage sb-pcl::*slot-name-lists*)))
+      (when (clos-present-p)
+        (all (sb-impl::hash-table-pairs sb-pcl::*pv-tables*))
+        (all (sb-impl::hss-cells (sb-impl::hashset-storage sb-pcl::*slot-name-lists*))))
       (dotimes (index count)
         (let ((object (svref objects index)))
           (cond ((sb-ext:weak-pointer-p object)
@@ -92,7 +98,7 @@ as the key lives, which comes to the key holding the value."
                  (some-of object (sb-kernel:classoid-subclasses object)))
                 ;; and a class its subclasses and the methods specialized on
                 ;; it.  Where those slots are depends on the kind of class.
-                ((typep object 'class)
+                ((and (typep object 'class) (clos-present-p))
                  (let* ((metaclass (class-of object))
                         (where (or (gethash metaclass locations)
                                    (setf (gethash metaclass locations)
@@ -135,7 +141,8 @@ or (:MACROS) for every macro's expander."
                                        (:symbol symbol)
                                        (:function (sb-int:find-fdefn symbol))
                                        (:value (and (boundp symbol) (symbol-value symbol)))
-                                       (:class (find-class symbol nil))))))
+                                       (:class (and (clos-present-p)
+                                                    (find-class symbol nil)))))))
                     (cond (object (list object))
                           (t (format t "~&; nothing is designated by ~s~%" designator)
                              '())))))))
@@ -186,7 +193,7 @@ a function is reached only from what calls it or holds it as an object."
                 (push node root-nodes))
               (cond ((eq ignored :all))
                     ((and (sb-kernel:funcallable-instance-p object)
-                          (not (sb-pcl::fsc-instance-p object)))
+                          (not (typep object 'sb-mop:funcallable-standard-object)))
                      ;; A funcallable structure.  Its slots are read here and
                      ;; looked up at once, with no collection in between: one
                      ;; that held a raw word would be a pointer to nowhere
@@ -317,8 +324,8 @@ passes through (Cooper, Harvey and Kennedy's algorithm)."
                                                          (intersect via new))))))
                               (when (/= (aref idom node) new)
                                 (setf (aref idom node) new
-                                      changed t))))))))
-    idom))
+                                      changed t)))))))
+      (values idom into from))))
 
 (defun describe-held (object)
   "DESCRIBE-NODE, with a function's name looked up where stripping its debug
@@ -337,6 +344,13 @@ info could not reach."
              (format nil "the string ~s" (subseq object 0 (min 40 (length object)))))
             ((or (typep object 'sb-kernel:classoid) (hash-table-p object) (packagep object))
              (describe-node object))
+            ((sb-kernel:funcallable-instance-p object)
+             (format nil "a funcallable ~a"
+                     (sb-kernel:classoid-name
+                      (sb-kernel:layout-classoid (sb-kernel:%fun-layout object)))))
+            ((typep object 'sb-kernel:layout)
+             (format nil "the layout of ~a"
+                     (sb-kernel:classoid-name (sb-kernel:layout-classoid object))))
             ((typep object 'structure-object)
              (format nil "a ~a" (sb-kernel:classoid-name
                                  (sb-kernel:layout-classoid
@@ -391,12 +405,13 @@ numbers nodes: how much, and whose code."
           (setf (sbit blocked node) 1))))))
 
 (defun print-held-tree (graph idom number held stream
-                        &key (least 60000) (depth 5))
+                        &key (least 60000) (depth 5) into from)
   "Print the dominator tree, as far as it holds LEAST bytes or more: each
 line an object, how much it alone holds, and indented under it the objects
 held only through it.  A chain in which each object holds little besides the
 next is printed as one line.  Lists and plain vectors are looked through,
-not shown: what hangs from one is shown where the list would have been."
+not shown: what hangs from one is shown where the list would have been.
+Under an object held from several places, a few of them are named."
   (let* ((count (graph-count graph))
          (objects (graph-objects graph))
          (children (make-hash-table)))
@@ -412,13 +427,14 @@ not shown: what hangs from one is shown where the list would have been."
              (shown-under (node)
                ;; The children of NODE worth a line, largest first, with
                ;; those of any list or vector among them in its place.
-               (let ((shown '()))
-                 (labels ((walk (node)
-                            (dolist (child (gethash node children))
-                              (if (plain-p child)
-                                  (walk child)
-                                  (push child shown)))))
-                   (walk node))
+               (let ((shown '())
+                     (pending (list node)))
+                 ;; Not by recursion: a list is as deep as it is long.
+                 (loop while pending
+                       do (dolist (child (gethash (pop pending) children))
+                            (if (plain-p child)
+                                (push child pending)
+                                (push child shown))))
                  (sort shown #'> :key (lambda (node) (svref held node)))))
              (show (node level)
                ;; Follow the chain down while one child holds nearly all.
@@ -434,12 +450,88 @@ not shown: what hangs from one is shown where the list would have been."
                  (dolist (link (rest (reverse chain)))
                    (format stream "        ~a  > ~a~%" (indent level)
                            (describe-held (svref objects link))))
+                 (when (and into from (zerop level))
+                   ;; Who refers to it, looking back through lists.
+                   (let ((holders '()) (seen (list node)) (frontier (list node)))
+                     (loop repeat 6
+                           while (and frontier (< (length holders) 5))
+                           do (let ((next '()))
+                                (dolist (target frontier)
+                                  (loop for edge from (aref into target)
+                                          below (aref into (1+ target))
+                                        do (let ((via (aref from edge)))
+                                             (unless (or (member via seen) (= via count))
+                                               (push via seen)
+                                               (if (plain-p via)
+                                                   (push via next)
+                                                   (pushnew (describe-held (svref objects via))
+                                                            holders :test #'string=))))))
+                                (setf frontier next)))
+                     (when holders
+                       (format stream "        ~a  from: ~{~a~^; ~}~%" (indent level)
+                               (subseq holders 0 (min 5 (length holders)))))))
                  (when (< level depth)
                    (dolist (child (shown-under (car chain)))
                      (show child (1+ level)))))))
       (format stream "~&~%held MB  what, with what it alone holds under it~%")
       (dolist (node (shown-under count))
         (show node 0)))))
+
+(defun report-entries (graph member-p title stream &key (top 40) into from)
+  "Print the ways into the objects of GRAPH that MEMBER-P is true of: each
+object that is not one of them, that is reached from the roots without going
+through one, and that refers to one.  For a web of objects that refer to
+each other, these are the threads it still hangs by."
+  (let* ((count (graph-count graph))
+         (objects (graph-objects graph))
+         (start (graph-start graph))
+         (edges (graph-edges graph))
+         (inside (make-array (1+ count) :element-type 'bit :initial-element 0))
+         (tally (make-hash-table :test 'equal))
+         (members 0))
+    (dotimes (node count)
+      (when (funcall member-p (svref objects node))
+        (setf (sbit inside node) 1)
+        (incf members)))
+    (multiple-value-bind (order number) (postorder graph inside)
+      (declare (ignore order))
+      (dotimes (node count)
+        (when (and (/= (aref number node) +no-node+)
+                   (loop for edge from (aref start node) below (aref start (1+ node))
+                           thereis (= 1 (sbit inside (aref edges edge)))))
+          (let* ((object (svref objects node))
+                 (inner (loop for edge from (aref start node) below (aref start (1+ node))
+                              when (= 1 (sbit inside (aref edges edge)))
+                                return (svref objects (aref edges edge))))
+                 (holder (and (or (consp object) (simple-vector-p object))
+                              into from
+                              ;; What a list hangs from says more than that
+                              ;; it is a list.
+                              (let ((at node))
+                                (loop repeat 40
+                                      do (let ((up (loop for edge from (aref into at)
+                                                           below (aref into (1+ at))
+                                                         for via = (aref from edge)
+                                                         when (and (/= via count)
+                                                                   (/= (aref number via) +no-node+))
+                                                           return via)))
+                                           (unless up (return nil))
+                                           (setf at up)
+                                           (let ((candidate (svref objects at)))
+                                             (unless (or (consp candidate)
+                                                         (simple-vector-p candidate))
+                                               (return candidate)))))))))
+            (incf (gethash (format nil "~a~@[ (in ~a)~] -> ~a" (describe-held object)
+                                   (and holder (describe-held holder))
+                                   (describe-held inner))
+                           tally 0))))))
+    (format stream "~&~%~a (~d objects) are entered from~%" title members)
+    (loop for (what . times) in (sort (loop for what being the hash-keys of tally
+                                              using (hash-value times)
+                                            collect (cons what times))
+                                      #'> :key #'cdr)
+          repeat top
+          do (format stream "  ~5d  ~a~%" times (subseq what 0 (min 150 (length what)))))))
 
 (defun retained (roots &key (stream *standard-output*))
   "Print the objects that alone hold the most of the image, largest first,
@@ -507,15 +599,49 @@ what would go with it is printed."
             (report-freed graph whole-number number
                           (format nil "assuming gone: ~a" (describe-cut assumed))
                           stream))
-          (let ((idom (immediate-dominators graph order number reached))
-                (held (make-array (1+ count) :initial-element 0)))
+          (multiple-value-bind (idom into from)
+              (immediate-dominators graph order number reached)
+           (let ((held (make-array (1+ count) :initial-element 0)))
             (dotimes (node (1+ count))
               (setf (svref held node) (aref sizes node)))
             ;; Postorder puts everything a node dominates before it.
             (loop for place from 0 below (1- reached)
                   do (let ((node (aref order place)))
                        (incf (svref held (aref idom node)) (svref held node))))
-            (print-held-tree graph idom number held stream)
+            (print-held-tree graph idom number held stream :into into :from from)
+            ;; POLAROID_HOLDERS_OF=CLOS asks what still refers to CLOS's
+            ;; objects, for an image they were meant to be gone from.
+            (when (equal (sb-ext:posix-getenv "POLAROID_HOLDERS_OF") "CLOS")
+              (report-entries
+               graph
+               (lambda (object)
+                 (flet ((from-clos-p (function)
+                          (let ((origin (and *code-origins*
+                                             (gethash (sb-kernel:fun-code-header function)
+                                                      *code-origins*))))
+                            (and origin (search "SRC;PCL;" (car origin)))))
+                        (clos-name-p (name)
+                          (and (symbolp name)
+                               (symbol-package name)
+                               (string= (package-name (symbol-package name)) "SB-PCL")
+                               ;; Effective methods are what frozen generic
+                               ;; functions are made of.
+                               (not (member (symbol-name name)
+                                            '("FAST-METHOD-CALL" "METHOD-CALL"
+                                              "CONSTANT-FAST-METHOD-CALL" "SLOT-INFO")
+                                            :test #'string=)))))
+                   (cond ((typep object 'standard-object))
+                         ((sb-kernel:funcallable-instance-p object)
+                          (clos-name-p (sb-kernel:classoid-name
+                                        (sb-kernel:layout-classoid
+                                         (sb-kernel:%fun-layout object)))))
+                         ((sb-kernel:closurep object)
+                          (from-clos-p (sb-kernel:%closure-fun object)))
+                         ((sb-kernel:%instancep object)
+                          (clos-name-p (sb-kernel:classoid-name
+                                        (sb-kernel:layout-classoid
+                                         (sb-kernel:%instance-layout object))))))))
+               "CLOS's objects" stream :into into :from from))
             (dolist (scenario scenarios)
               (let* ((cut (designated-objects scenario))
                      (blocked (block-objects graph (append assumed cut))))
@@ -524,4 +650,4 @@ what would go with it is printed."
                   (report-freed graph number cut-number
                                 (format nil "what if these went too: ~s~%  (~a)"
                                         scenario (describe-cut cut))
-                                stream))))))))))
+                                stream)))))))))))

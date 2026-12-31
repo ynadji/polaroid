@@ -102,7 +102,7 @@ package or a class's list of methods; and for that reason it prints nothing."
   "Every specializer's record of the methods specialized on it."
   (graph-holders (gather-clos)))
 
-(defun shake-rounds (kept &key verbose explain)
+(defun shake-rounds (kept &key verbose explain (clos t))
   "Cut the bookkeeping links that hold symbols, classes and function cells
 for no reason but that they exist, collect, and restore the links whose both
 ends survived; and again, since one round's dead can be all that held the
@@ -110,7 +110,8 @@ next round's alive, until a round drops nothing.  Returns the number of
 rounds, or NIL after explaining instead (see SHAKE).
 
 What explaining needs is called by name, so that this function, which runs
-the last collection of a delivery, does not hold it."
+the last collection of a delivery, does not hold it.  With CLOS NIL the image
+has had CLOS taken out, and its classes and slot tables are left alone."
   (let* ((canaries (and explain (call-named "CANARIES" explain)))
          (survivor-paths (and canaries (named-function "SURVIVOR-PATHS"))))
     (loop for round from 1
@@ -118,11 +119,11 @@ the last collection of a delivery, does not hold it."
                  (on-a-clean-stack
                   (call-while-detached
                    (lambda ()
-                    (let* ((holders (and canaries (call-named "EXPLAIN-HOLDERS")))
+                    (let* ((holders (and canaries clos (call-named "EXPLAIN-HOLDERS")))
                            (classoids (gather-subclassoids))
-                           (subclasses (gather-subclasses))
-                           (subclasses (detach-subclasses subclasses))
-                           (slot-tables (detach-slot-access-tables))
+                           (subclasses (and clos (gather-subclasses)))
+                           (subclasses (and clos (detach-subclasses subclasses)))
+                           (slot-tables (and clos (detach-slot-access-tables)))
                            (classoids (detach-subclassoids classoids))
                            (cells (detach-function-cells kept))
                            (symbols (detach-symbols kept)))
@@ -138,8 +139,8 @@ the last collection of a delivery, does not hold it."
                       (collecting-from-here)
                       (multiple-value-bind (paths dead)
                           (and canaries (funcall survivor-paths canaries))
-                        (let ((links (+ (reattach-subclasses subclasses)
-                                        (reattach-slot-access-tables slot-tables)
+                        (let ((links (+ (if clos (reattach-subclasses subclasses) 0)
+                                        (if clos (reattach-slot-access-tables slot-tables) 0)
                                         (reattach-subclassoids classoids)
                                         (reattach-function-cells cells))))
                           (values (reattach-symbols symbols) links paths dead)))))))
@@ -150,7 +151,7 @@ the last collection of a delivery, does not hold it."
                  (call-named "PRINT-SURVIVOR-PATHS" paths dead)
                  (return nil))
                (when (and (zerop dropped) (zerop links))
-                 (settle-clos)
+                 (when clos (settle-clos))
                  (return round))))))
 
 (defun shake (kept &key verbose explain keep-generators)

@@ -169,7 +169,7 @@ whatever made it."
   (declare (ignore arguments))
   nil)
 
-(defun remove-compiler (kept)
+(defun remove-compiler (kept &key (calls-by-name t))
   "Replace the entry points into the native compiler by the interpreter,
 forget what only the compiler knew, and undefine what only it used, sparing
 functions named by a symbol in the table KEPT.  Returns the number of
@@ -211,7 +211,8 @@ functions undefined.  NOTE-CODE-ORIGINS must have been called."
         (clear-info-kinds source-transforms name))))
   (note-new-code-origins)
   (undefine-compiler-proper
-   kept :verbose (and (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS") t)))
+   kept :verbose (and (sb-ext:posix-getenv "POLAROID_COMPILER_REMAINS") t)
+        :calls-by-name calls-by-name))
 
 ;;;; CLOS without a compiler.  Its dispatch functions can be built from
 ;;;; closures, and PREPARE-CLOS-FOR-NO-COMPILER switches it over to that.
@@ -708,7 +709,7 @@ for a function cell the symbol in its name, as FOO is in (SETF FOO)."
       (let ((name (sb-kernel:fdefn-name node)))
         (if (consp name) (second name) name))))
 
-(defun undefine-compiler-proper (kept &key verbose)
+(defun undefine-compiler-proper (kept &key verbose (calls-by-name t))
   "Undefine each function and macro from the compiler's own files that no
 kept code calls or names; see above for what is kept.  Those named by a
 symbol in the table KEPT are left alone.  Returns the number undefined."
@@ -767,10 +768,12 @@ symbol in the table KEPT are left alone.  Returns the number undefined."
         ;; function that outside code only names counts: tried without, and
         ;; DEFUN at run time failed, because it tests conditions against the
         ;; type (SATISFIES SB-C::HANDLE-CONDITION-P), which calls by name.
+        ;; A program delivered without an evaluator defines nothing at run
+        ;; time, and for it (CALLS-BY-NAME false) only a call counts.
         (maphash (lambda (code origin)
                    (unless (compiler-proper-file-p (car origin))
                      (map-references (lambda (index) (setf (sbit door index) 1))
-                                     code t)))
+                                     code calls-by-name)))
                  *code-origins*)
         (loop for (name . nil) across nodes
               for index from 0

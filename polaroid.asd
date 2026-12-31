@@ -20,6 +20,7 @@
                (:file "no-compiler")
                (:file "retained")
                (:file "removed")
+               (:file "frozen")
                (:file "shake")
                (:file "finish")
                (:file "deliver")))
