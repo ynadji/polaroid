@@ -1,0 +1,374 @@
+; in: NTH-VALUE 0
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (POINTER-EQ 1 2)
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (POINTER-EQ 'A 'B)
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P 'NOT-A-POINTER)
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P 0)
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P NIL)
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+WARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpGHU3ALSV__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpAR3FSGEY__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp9V47YWQF__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpX4BRKI0R__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp9KKTJMYV__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpOU81XRV0__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpOPCILR65__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpUX5S4ADN__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp9OZEQ0G2__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpQDARA81Z__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpIO5N7K88__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp8065ESJT__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpE0PA0714__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpA0I3UKX8__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpIGHCU6ZA__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpOHM494YR__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp4QIPRMOF__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpP44I4E0Y__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpH7D4HL98__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpZE69DN33__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp35U57IV6__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpBF3HHBTQ__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp7MK9KM9C__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpR2FIHSUG__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpS6U1VHI9__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpBU5UM3S4__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpULDB0RG__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpDMIL0RVK__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp3I8CEEQY__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpR8PK79V8__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpFNKDE5XP__grovel.c:11:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpYDE6I9E6__grovel.c:11:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+WARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpGA31XWNO__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpD801X3GJ__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpE92ECU7O__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpA5FNLPLT__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp6LQJ9T0C__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpHQE95SAC__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpUSHT8RIL__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp6FLI1OC3__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpOWNJOEU__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpNK27C0R1__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpGMQXK1HK__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpB69313KI__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp6XOIRI3N__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp4TM0ME1F__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpIPVWLON2__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpESC43OCR__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpUNNGT9CF__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp9B0UZGT4__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpIXCQTSHA__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp1Z95I17K__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpWWJ02E3I__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp6LYQXY0L__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpEJNPPMJY__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpEWG5XJ53__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpGZ70QILE__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpJXWE1HN2__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpN626KU7B__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpU45RTF__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpJL6JXW7Z__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpXQDKKJYI__grovel.c:10:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmpKOV75BS9__grovel.c:11:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp627QKRZN__grovel.c:11:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+; in:
+;      LET* ((CFFI-TESTS::THIS
+;         #P"/Users/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/grovel.lisp")
+;        (CFFI-TESTS::INCLUDE-DIR
+;         (UIOP/FILESYSTEM:NATIVE-NAMESTRING
+;          (MAKE-PATHNAME :DIRECTORY (PATHNAME-DIRECTORY CFFI-TESTS::THIS)))))
+;     (EQL (CADDR CFFI-TESTS::ARR-TYPE) CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+
+;     (EQL CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH 64)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+; 
+; compilation unit finished
+;   Undefined variable:
+;     CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+;   caught 14 WARNING conditions

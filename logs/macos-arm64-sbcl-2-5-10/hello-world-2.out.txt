@@ -1,0 +1,2 @@
+Hello, world!
+1 cases, 1 passed, 0 failed

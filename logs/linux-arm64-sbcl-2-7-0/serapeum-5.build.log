@@ -1,0 +1,54 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/serapeum-5.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 40632320 bytes from the dynamic space at 0x1000000000
+writing 9894464 bytes from the read-only space at 0xfff690000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 26091 components
+; polaroid: 23038 of them now share one saying nothing
+; polaroid: pass 1: 609 generic functions and 856 classes alive, 1392 more methods
+; polaroid: pass 2: 674 generic functions and 890 classes alive, 160 more methods
+; polaroid: pass 3: 740 generic functions and 930 classes alive, 144 more methods
+; polaroid: pass 4: 764 generic functions and 935 classes alive, 32 more methods
+; polaroid: pass 5: 806 generic functions and 936 classes alive, 62 more methods
+; polaroid: pass 6: 836 generic functions and 939 classes alive, 57 more methods
+; polaroid: pass 7: 858 generic functions and 942 classes alive, 26 more methods
+; polaroid: pass 8: 958 generic functions and 962 classes alive, 131 more methods
+; polaroid: pass 9: 970 generic functions and 980 classes alive, 31 more methods
+; polaroid: pass 10: 972 generic functions and 980 classes alive, 2 more methods
+; polaroid: pass 11: 973 generic functions and 980 classes alive, 1 more methods
+; polaroid: pass 12: 973 generic functions and 980 classes alive, 0 more methods
+; polaroid: removed 450 methods
+; polaroid: round 1 dropped 16242 symbols and 3467 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept the compiler: (LABELS SERAPEUM.TESTS::%TEST-MVFOLDR-COMPILER-MACRO :IN "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/serapeum-20261226-git/tests/sequences.fasl") calls COMPILE and (LABELS SERAPEUM.TESTS::%TEST-MVFOLD-COMPILER-MACRO :IN "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/serapeum-20261226-git/tests/sequences.fasl") calls COMPILE, and 15 more
+; polaroid: kept what CLOS knows of structures' slots: (QUOTE TRIVIA.LEVEL2.IMPL::CONSTANT) calls CLASS-SLOTS
+; polaroid: pass 1: 609 generic functions and 855 classes alive, 1392 more methods
+; polaroid: pass 2: 674 generic functions and 889 classes alive, 160 more methods
+; polaroid: pass 3: 740 generic functions and 929 classes alive, 144 more methods
+; polaroid: pass 4: 764 generic functions and 934 classes alive, 32 more methods
+; polaroid: pass 5: 806 generic functions and 935 classes alive, 62 more methods
+; polaroid: pass 6: 836 generic functions and 938 classes alive, 57 more methods
+; polaroid: pass 7: 858 generic functions and 941 classes alive, 26 more methods
+; polaroid: pass 8: 958 generic functions and 961 classes alive, 131 more methods
+; polaroid: pass 9: 970 generic functions and 979 classes alive, 31 more methods
+; polaroid: pass 10: 972 generic functions and 979 classes alive, 2 more methods
+; polaroid: pass 11: 973 generic functions and 979 classes alive, 1 more methods
+; polaroid: pass 12: 973 generic functions and 979 classes alive, 0 more methods
+; polaroid: removed 0 methods
+; polaroid: round 1 dropped 379 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 58 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

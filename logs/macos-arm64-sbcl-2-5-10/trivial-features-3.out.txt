@@ -1,0 +1,5 @@
+Doing 10 pending tests of 10 tests total.
+ ENDIANNESS.1 OS.1 OS.2 OS.3 OS.4 CPU.1
+; NOTE: unhandled machine type, arm64, in CPU.2 test.
+ CPU.2 CPU.3 NIL.1 NIL.2
+No tests failed.

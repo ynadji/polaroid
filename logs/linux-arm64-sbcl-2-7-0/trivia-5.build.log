@@ -1,0 +1,54 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/trivia-5.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 49676288 bytes from the dynamic space at 0x1000000000
+writing 11074976 bytes from the read-only space at 0xfff570000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 30450 components
+; polaroid: 27457 of them now share one saying nothing
+; polaroid: pass 1: 583 generic functions and 834 classes alive, 1840 more methods
+; polaroid: pass 2: 713 generic functions and 915 classes alive, 990 more methods
+; polaroid: pass 3: 805 generic functions and 975 classes alive, 329 more methods
+; polaroid: pass 4: 825 generic functions and 978 classes alive, 30 more methods
+; polaroid: pass 5: 866 generic functions and 979 classes alive, 61 more methods
+; polaroid: pass 6: 896 generic functions and 982 classes alive, 57 more methods
+; polaroid: pass 7: 918 generic functions and 985 classes alive, 26 more methods
+; polaroid: pass 8: 1018 generic functions and 1005 classes alive, 131 more methods
+; polaroid: pass 9: 1030 generic functions and 1023 classes alive, 31 more methods
+; polaroid: pass 10: 1032 generic functions and 1023 classes alive, 2 more methods
+; polaroid: pass 11: 1033 generic functions and 1023 classes alive, 1 more methods
+; polaroid: pass 12: 1033 generic functions and 1023 classes alive, 0 more methods
+; polaroid: removed 1846 methods
+; polaroid: round 1 dropped 17646 symbols and 8622 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept the compiler: (LABELS TRIVIA.FSET.TEST::%TEST-FSET-SEQ :IN "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/trivia-20260101-git/test/fset.fasl") calls COMPILE and (LABELS TRIVIA.FSET.TEST::%TEST-FSET-SET :IN "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/trivia-20260101-git/test/fset.fasl") calls COMPILE, and 81 more
+; polaroid: kept what CLOS knows of structures' slots: (QUOTE TRIVIA.LEVEL2.IMPL::CONSTANT) calls CLASS-SLOTS and OPTIMA::PARSE-CLASS-PATTERN calls CLASS-SLOTS
+; polaroid: pass 1: 583 generic functions and 833 classes alive, 1840 more methods
+; polaroid: pass 2: 713 generic functions and 914 classes alive, 990 more methods
+; polaroid: pass 3: 805 generic functions and 974 classes alive, 329 more methods
+; polaroid: pass 4: 825 generic functions and 977 classes alive, 30 more methods
+; polaroid: pass 5: 866 generic functions and 978 classes alive, 61 more methods
+; polaroid: pass 6: 896 generic functions and 981 classes alive, 57 more methods
+; polaroid: pass 7: 918 generic functions and 984 classes alive, 26 more methods
+; polaroid: pass 8: 1018 generic functions and 1004 classes alive, 131 more methods
+; polaroid: pass 9: 1030 generic functions and 1022 classes alive, 31 more methods
+; polaroid: pass 10: 1032 generic functions and 1022 classes alive, 2 more methods
+; polaroid: pass 11: 1033 generic functions and 1022 classes alive, 1 more methods
+; polaroid: pass 12: 1033 generic functions and 1022 classes alive, 0 more methods
+; polaroid: removed 0 methods
+; polaroid: round 1 dropped 379 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 59 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

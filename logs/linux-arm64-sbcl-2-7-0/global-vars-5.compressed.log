@@ -1,0 +1,62 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/global-vars-5.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 33751040 bytes from the dynamic space at 0x1000000000
+writing 8456448 bytes from the read-only space at 0xfff7e0000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 22877 components
+; polaroid: 21002 of them now share one saying nothing
+; polaroid: pass 1: 426 generic functions and 738 classes alive, 928 more methods
+; polaroid: pass 2: 482 generic functions and 764 classes alive, 116 more methods
+; polaroid: pass 3: 541 generic functions and 803 classes alive, 136 more methods
+; polaroid: pass 4: 549 generic functions and 805 classes alive, 17 more methods
+; polaroid: pass 5: 596 generic functions and 807 classes alive, 71 more methods
+; polaroid: pass 6: 626 generic functions and 810 classes alive, 57 more methods
+; polaroid: pass 7: 648 generic functions and 813 classes alive, 26 more methods
+; polaroid: pass 8: 748 generic functions and 833 classes alive, 131 more methods
+; polaroid: pass 9: 760 generic functions and 851 classes alive, 31 more methods
+; polaroid: pass 10: 762 generic functions and 851 classes alive, 2 more methods
+; polaroid: pass 11: 763 generic functions and 851 classes alive, 1 more methods
+; polaroid: pass 12: 763 generic functions and 851 classes alive, 0 more methods
+; polaroid: removed 500 methods
+; polaroid: round 1 dropped 12653 symbols and 2940 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept CLOS: the program has the class ASDF/COMPONENT:SOURCE-FILE and the class ASDF/PACKAGE-INFERRED-SYSTEM:PACKAGE-INFERRED-SYSTEM, and 195 more
+; polaroid: kept the evaluator: the program has the class ASDF/COMPONENT:SOURCE-FILE and the class ASDF/PACKAGE-INFERRED-SYSTEM:PACKAGE-INFERRED-SYSTEM, and 413 more, and CLOS expands macros to combine methods it has not met
+; polaroid: worked out dispatch for 250252 cases and 24 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3689 of its functions
+; polaroid: stripped the debug info of 18591 components
+; polaroid: 17291 of them now share one saying nothing
+; polaroid: forgot the slots of 364 structure classes
+; polaroid: pass 1: 474 generic functions and 681 classes alive, 1009 more methods
+; polaroid: pass 2: 563 generic functions and 742 classes alive, 194 more methods
+; polaroid: pass 3: 589 generic functions and 766 classes alive, 52 more methods
+; polaroid: pass 4: 592 generic functions and 766 classes alive, 5 more methods
+; polaroid: pass 5: 633 generic functions and 767 classes alive, 61 more methods
+; polaroid: pass 6: 663 generic functions and 770 classes alive, 57 more methods
+; polaroid: pass 7: 685 generic functions and 773 classes alive, 26 more methods
+; polaroid: pass 8: 755 generic functions and 792 classes alive, 100 more methods
+; polaroid: pass 9: 762 generic functions and 792 classes alive, 7 more methods
+; polaroid: pass 10: 763 generic functions and 792 classes alive, 1 more methods
+; polaroid: pass 11: 763 generic functions and 792 classes alive, 0 more methods
+; polaroid: removed 4 methods
+; polaroid: round 1 dropped 5414 symbols and 262 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 59 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 65536 bytes into 1884 at level 9
+compressed 13893632 bytes into 2663802 at level 9
+compressed 1572864 bytes into 345664 at level 9
+compressed 0 bytes into 9 at level 9

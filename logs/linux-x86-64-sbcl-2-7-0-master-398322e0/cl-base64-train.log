@@ -1,0 +1,13 @@
+This is SBCL 2.7.0.master.398322e0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+Begin cl-base64 tests test
+**********************************
+End cl-base64 tests test
+Errors detected in this test: 0 
+Successes this test:11603
+; 1 symbols found by name

@@ -1,0 +1,70 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/home/runner/work/polaroid/polaroid/src/no-compiler.lisp" (written 31 DEC 2026 04:44:44 PM):
+; 
+; caught ERROR:
+;   READ error during COMPILE-FILE:
+;   
+;     Symbol "FDEFN-MAKUNBOUND" not found in the SB-KERNEL package.
+;   
+;       Line: 845, Column: 52, File-Position: 42756
+;   
+;       Stream: #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/src/no-compiler.lisp" {12019A6873}>
+
+; compilation aborted after 0:00:00.050
+While evaluating the form starting at line 195, column 0
+  of #P"/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp":
+Unhandled UIOP/LISP-BUILD:COMPILE-FILE-ERROR in thread #<SB-THREAD:THREAD tid=3184 "main thread" RUNNING
+                                                          {1200C20143}>:
+  COMPILE-FILE-ERROR while compiling #<CL-SOURCE-FILE "polaroid" "no-compiler">
+
+Backtrace for: #<SB-THREAD:THREAD tid=3184 "main thread" RUNNING {1200C20143}>
+0: (SB-DEBUG::DEBUGGER-DISABLED-HOOK #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {120312A043}> #<unused argument> :QUIT T)
+1: (SB-DEBUG::RUN-HOOK *INVOKE-DEBUGGER-HOOK* #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {120312A043}>)
+2: (INVOKE-DEBUGGER #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {120312A043}>)
+3: (ERROR UIOP/LISP-BUILD:COMPILE-FILE-ERROR :CONTEXT-FORMAT "~/asdf-action::format-action/" :CONTEXT-ARGUMENTS ((#<ASDF/LISP-ACTION:COMPILE-OP > . #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "no-compiler">)))
+4: (UIOP/LISP-BUILD:CHECK-LISP-COMPILE-RESULTS NIL T T "~/asdf-action::format-action/" ((#<ASDF/LISP-ACTION:COMPILE-OP > . #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "no-compiler">)))
+5: ((SB-PCL::EMF ASDF/ACTION:PERFORM) #<unused argument> #<unused argument> #<ASDF/LISP-ACTION:COMPILE-OP > #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "no-compiler">)
+6: ((LAMBDA NIL :IN ASDF/ACTION:CALL-WHILE-VISITING-ACTION))
+7: ((:METHOD ASDF/ACTION:PERFORM :AROUND (ASDF/LISP-ACTION:COMPILE-OP ASDF/LISP-ACTION:CL-SOURCE-FILE)) #<ASDF/LISP-ACTION:COMPILE-OP > #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "no-compiler">) [fast-method]
+8: ((:METHOD ASDF/ACTION:PERFORM-WITH-RESTARTS :AROUND (T T)) #<ASDF/LISP-ACTION:COMPILE-OP > #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "no-compiler">) [fast-method]
+9: ((:METHOD ASDF/PLAN:PERFORM-PLAN (T)) #<ASDF/PLAN:SEQUENTIAL-PLAN {1201848823}>) [fast-method]
+10: ((FLET SB-C::WITH-IT :IN SB-C::%WITH-COMPILATION-UNIT))
+11: ((:METHOD ASDF/PLAN:PERFORM-PLAN :AROUND (T)) #<ASDF/PLAN:SEQUENTIAL-PLAN {1201848823}>) [fast-method]
+12: ((:METHOD ASDF/OPERATE:OPERATE (ASDF/OPERATION:OPERATION ASDF/COMPONENT:COMPONENT)) #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid"> :PLAN-CLASS NIL :PLAN-OPTIONS NIL) [fast-method]
+13: ((SB-PCL::EMF ASDF/OPERATE:OPERATE) #<unused argument> #<unused argument> #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid">)
+14: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+15: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid">) [fast-method]
+16: ((SB-PCL::EMF ASDF/OPERATE:OPERATE) #<unused argument> #<unused argument> ASDF/LISP-ACTION:LOAD-OP "polaroid")
+17: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+18: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) ASDF/LISP-ACTION:LOAD-OP "polaroid") [fast-method]
+19: (ASDF/SESSION:CALL-WITH-ASDF-SESSION #<FUNCTION (LAMBDA NIL :IN ASDF/OPERATE:OPERATE) {120183BE4B}> :OVERRIDE T :KEY NIL :OVERRIDE-CACHE T :OVERRIDE-FORCING NIL)
+20: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+21: (ASDF/SESSION:CALL-WITH-ASDF-SESSION #<FUNCTION (LAMBDA NIL :IN ASDF/OPERATE:OPERATE) {1201833D1B}> :OVERRIDE NIL :KEY NIL :OVERRIDE-CACHE NIL :OVERRIDE-FORCING NIL)
+22: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) ASDF/LISP-ACTION:LOAD-OP "polaroid") [fast-method]
+23: (ASDF/OPERATE:LOAD-SYSTEM "polaroid")
+24: (SB-INT:SIMPLE-EVAL-IN-LEXENV (ASDF/OPERATE:LOAD-SYSTEM "polaroid") #<NULL-LEXENV>)
+25: (EVAL-TLF (ASDF/OPERATE:LOAD-SYSTEM "polaroid") 26 NIL)
+26: ((LABELS SB-FASL::EVAL-FORM :IN SB-INT:LOAD-AS-SOURCE) (ASDF/OPERATE:LOAD-SYSTEM "polaroid") 26)
+27: ((LAMBDA (SB-KERNEL:FORM &KEY :CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) (ASDF/OPERATE:LOAD-SYSTEM "polaroid") :CURRENT-INDEX 26)
+28: (SB-C::%DO-FORMS-FROM-INFO #<FUNCTION (LAMBDA (SB-KERNEL:FORM &KEY :CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) {7FE10276F4CB}> #<SB-C::SOURCE-INFO {1200C14433}> SB-C::INPUT-ERROR-IN-LOAD)
+29: (SB-INT:LOAD-AS-SOURCE #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> :VERBOSE NIL :PRINT NIL :CONTEXT "loading")
+30: ((LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> NIL)
+31: (SB-FASL::CALL-WITH-LOAD-BINDINGS #<FUNCTION (LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) {7FE10276F88B}> #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> NIL #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}>)
+32: (LOAD #P"/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+33: (SB-IMPL::PROCESS-EVAL/LOAD-OPTIONS ((:LOAD . "/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp") (:QUIT)))
+34: (SB-IMPL::TOPLEVEL-INIT)
+35: ((FLET SB-UNIX::BODY :IN SB-IMPL::START-LISP))
+36: ((FLET "WITHOUT-INTERRUPTS-BODY-3" :IN SB-IMPL::START-LISP))
+37: (SB-IMPL::%START-LISP)
+
+unhandled condition in --disable-debugger mode, quitting
+; 
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+;   caught 1 ERROR condition

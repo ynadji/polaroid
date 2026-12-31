@@ -1,0 +1,35 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+While evaluating the form starting at line 108, column 0
+  of #P"/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp":
+Unhandled SIMPLE-ERROR in thread #<SB-THREAD:THREAD tid=31453 "main thread" RUNNING
+                                    {1203FC0143}>:
+  parachute's definition performs nothing for TEST-OP.
+
+Backtrace for: #<SB-THREAD:THREAD tid=31453 "main thread" RUNNING {1203FC0143}>
+0: (SB-DEBUG::DEBUGGER-DISABLED-HOOK #<SIMPLE-ERROR "~a's definition performs nothing for TEST-OP." {1202CD3363}> #<unused argument> :QUIT T)
+1: (SB-DEBUG::RUN-HOOK *INVOKE-DEBUGGER-HOOK* #<SIMPLE-ERROR "~a's definition performs nothing for TEST-OP." {1202CD3363}>)
+2: (INVOKE-DEBUGGER #<SIMPLE-ERROR "~a's definition performs nothing for TEST-OP." {1202CD3363}>)
+3: (ERROR "~a's definition performs nothing for TEST-OP." "parachute")
+4: (SB-INT:SIMPLE-EVAL-IN-LEXENV (ERROR "~a's definition performs nothing for TEST-OP." *SYSTEM*) #<NULL-LEXENV>)
+5: (SB-INT:SIMPLE-EVAL-IN-LEXENV (WHEN (NULL *TESTS*) (ERROR "~a's definition performs nothing for TEST-OP." *SYSTEM*)) #<NULL-LEXENV>)
+6: (EVAL-TLF (WHEN (NULL *TESTS*) (ERROR "~a's definition performs nothing for TEST-OP." *SYSTEM*)) 17 NIL)
+7: ((LABELS SB-FASL::EVAL-FORM :IN SB-INT:LOAD-AS-SOURCE) (WHEN (NULL *TESTS*) (ERROR "~a's definition performs nothing for TEST-OP." *SYSTEM*)) 17)
+8: ((LAMBDA (SB-KERNEL:FORM &KEY :CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) (WHEN (NULL *TESTS*) (ERROR "~a's definition performs nothing for TEST-OP." *SYSTEM*)) :CURRENT-INDEX 17)
+9: (SB-C::%DO-FORMS-FROM-INFO #<FUNCTION (LAMBDA (SB-KERNEL:FORM &KEY :CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) {7F86569AF4CB}> #<SB-C::SOURCE-INFO {1200C14433}> SB-C::INPUT-ERROR-IN-LOAD)
+10: (SB-INT:LOAD-AS-SOURCE #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> :VERBOSE NIL :PRINT NIL :CONTEXT "loading")
+11: ((LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> NIL)
+12: (SB-FASL::CALL-WITH-LOAD-BINDINGS #<FUNCTION (LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) {7F86569AF88B}> #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}> NIL #<SB-INT:FORM-TRACKING-STREAM for "file /home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {1200BD99A3}>)
+13: (LOAD #P"/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" :VERBOSE NIL :PRINT NIL :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+14: (SB-IMPL::PROCESS-EVAL/LOAD-OPTIONS ((:LOAD . "/home/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp") (:QUIT)))
+15: (SB-IMPL::TOPLEVEL-INIT)
+16: ((FLET SB-UNIX::BODY :IN SB-IMPL::START-LISP))
+17: ((FLET "WITHOUT-INTERRUPTS-BODY-3" :IN SB-IMPL::START-LISP))
+18: (SB-IMPL::%START-LISP)
+
+unhandled condition in --disable-debugger mode, quitting

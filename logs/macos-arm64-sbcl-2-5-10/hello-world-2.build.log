@@ -1,0 +1,28 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/hello-world-2.stage:
+writing 2368 bytes from the static space at 0x300200000
+writing 0 bytes from the fixedobj space at 0x300300000
+writing 38338560 bytes from the dynamic space at 0x7003000000
+writing 3648 bytes from the read-only space at 0x300000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: stripped the debug info of 20525 components
+; polaroid: 20518 of them now share one saying nothing
+; polaroid: pass 1: 313 generic functions and 690 classes alive, 745 more methods
+; polaroid: pass 2: 327 generic functions and 702 classes alive, 34 more methods
+; polaroid: pass 3: 327 generic functions and 702 classes alive, 0 more methods
+; polaroid: removed 550 methods
+; polaroid: round 1 dropped 12745 symbols and 2704 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 55 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

@@ -1,0 +1,1350 @@
+m test (EQUAL ? 'X) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? 'X) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH 'TRIVIA.LEVEL2.TEST::X
+;                                   (EQUALP 'TRIVIA.LEVEL2.TEST::X))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('TRIVIA.LEVEL2.TEST::X) (T)
+;                           (((EQUALP 'TRIVIA.LEVEL2.TEST::X)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 'X) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 'X) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 'X) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH 1 (EQUAL 1))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (1) (T) (((EQUAL 1)) T) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? 1) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH 1 (EQUALP 1))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (1) (T) (((EQUALP 1)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? 1) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #\a (EQUAL #\a))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#\a) (T) (((EQUAL #\a)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #\a (EQUALP #\a))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#\a) (T) (((EQUALP #\a)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH #\A (EQUAL #\a))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#\A) (T) (((EQUAL #\a)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? a) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #\A (EQUALP #\a))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#\A) (T) (((EQUALP #\a)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? a) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #C(0 1) (EQUAL #C(0 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#C(0 1)) (T) (((EQUAL #C(0 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #C(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #C(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #C(0 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #C(0 1) (EQUALP #C(0 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#C(0 1)) (T) (((EQUALP #C(0 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #C(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #C(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #C(0 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(0 1) (EQUAL '(0 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 1)) (T) (((EQUAL '(0 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(0 1) (EQUALP '(0 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 1)) (T) (((EQUALP '(0 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(0 . 1) (EQUAL '(0 . 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 . 1)) (T) (((EQUAL '(0 . 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 . 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 . 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(0 . 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(0 . 1) (EQUALP '(0 . 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 . 1)) (T) (((EQUALP '(0 . 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 . 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 . 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(0 . 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)
+;                                   (EQUAL
+;                                    '(TRIVIA.LEVEL2.TEST::A
+;                                      TRIVIA.LEVEL2.TEST::B)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)) (T)
+;                           (((EQUAL
+;                              '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)
+;                                   (EQUALP
+;                                    '(TRIVIA.LEVEL2.TEST::A
+;                                      TRIVIA.LEVEL2.TEST::B)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)) (T)
+;                           (((EQUALP
+;                              '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH '(0 1)
+;                                       (EQUAL
+;                                        '(TRIVIA.LEVEL2.TEST::A
+;                                          TRIVIA.LEVEL2.TEST::B)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 1)) (T)
+;                           (((EQUAL
+;                              '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? '(A B)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH '(0 1)
+;                                       (EQUALP
+;                                        '(TRIVIA.LEVEL2.TEST::A
+;                                          TRIVIA.LEVEL2.TEST::B)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ('(0 1)) (T)
+;                           (((EQUALP
+;                              '(TRIVIA.LEVEL2.TEST::A TRIVIA.LEVEL2.TEST::B)))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? '(A B)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #(0 1) (EQUALP #(0 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#(0 1)) (T) (((EQUALP #(0 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #(0 1)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #(0 1)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH "aaa" (EQUAL "aaa"))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("aaa") (T) (((EQUAL "aaa")) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? aaa) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? aaa) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? aaa) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH "aaa" (EQUALP "aaa"))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("aaa") (T) (((EQUALP "aaa")) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? aaa) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? aaa) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? aaa) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #*0010 (EQUAL #*0010))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#*0010) (T) (((EQUAL #*0010)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #*0010) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #*0010) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #*0010) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #*0010 (EQUALP #*0010))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#*0010) (T) (((EQUALP #*0010)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #*0010) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #*0010) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #*0010) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #2A((0 1) (1 0)) (EQUALP #2A((0 1) (1 0))))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#2A((0 1) (1 0))) (T) (((EQUALP #2A(# #))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((0 1) (1 0))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((0 1) (1 0))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((0 1) (1 0))) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #2A((#\a #\a) (#\a #\a))
+;                                   (EQUALP #2A((#\a #\a) (#\a #\a))))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#2A((#\a #\a) (#\a #\a))) (T)
+;                           (((EQUALP #2A(# #))) T) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((a a) (a a))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((a a) (a a))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((a a) (a a))) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH #2A((#\a #\a) (#\a #\a))
+;                                       (EQUAL #2A((#\A #\A) (#\A #\A))))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#2A((#\a #\a) (#\a #\a))) (T) (((EQUAL #2A(# #))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #2A((A A) (A A))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #2A((A A) (A A))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #2A((A A) (A A))) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #2A((#\a #\a) (#\a #\a))
+;                                   (EQUALP #2A((#\A #\A) (#\A #\A))))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#2A((#\a #\a) (#\a #\a))) (T)
+;                           (((EQUALP #2A(# #))) T) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((A A) (A A))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((A A) (A A))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #2A((A A) (A A))) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #P"/usr/src/" #P"/usr/src/")
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#P"/usr/src/") (T) ((#P"/usr/src/") T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #P"/usr/src/" (EQUAL #P"/usr/src/"))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#P"/usr/src/") (T) (((EQUAL #P"/usr/src/")) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? /usr/src/) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #P"/usr/src/" (EQUALP #P"/usr/src/"))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#P"/usr/src/") (T) (((EQUALP #P"/usr/src/")) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? /usr/src/) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? /usr/src/) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH #S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")
+;                                       (EQUAL
+;                                        #S(TRIVIA.LEVEL2.TEST::POINT
+;                                           :X "A"
+;                                           :Y "B")))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")) (T)
+;                           (((EQUAL
+;                              #S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #S(POINT :X A :Y B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #S(POINT :X A :Y B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? #S(POINT :X A :Y B)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH #S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")
+;                                   (EQUALP
+;                                    #S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (#S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")) (T)
+;                           (((EQUALP
+;                              #S(TRIVIA.LEVEL2.TEST::POINT :X "A" :Y "B")))
+;                            T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #S(POINT :X A :Y B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #S(POINT :X A :Y B)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUALP ? #S(POINT :X A :Y B)) !
+; 
+; compilation unit finished
+;   caught 96 WARNING conditions
+; in: LAMBDA ()
+;     (TRIVIA.LEVEL2.TEST::A 0)
+; 
+; caught STYLE-WARNING:
+;   The variable A is defined but never used.
+
+;     (IT.BESE.FIVEAM:FAIL "should not match")
+; 
+; note: deleting unreachable code
+; 
+; compilation unit finished
+;   caught 1 STYLE-WARNING condition
+;   printed 1 note
+; in: LAMBDA ()
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88)
+;                          ((TRIVIA.LEVEL2:PROPERTY :X TRIVIA.LEVEL2.TEST::X)
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK 
+; --> LET LET RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::Y
+; 
+; note: deleting unreachable code
+
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88)
+;                          ((TRIVIA.LEVEL2:PROPERTY :X
+;                            (AND TRIVIA.LEVEL2.TEST::X (NOT NIL)))
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET LET LET LET TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::X
+; 
+; note: deleting unreachable code
+
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88 :X NIL)
+;                          ((TRIVIA.LEVEL2:PROPERTY :X TRIVIA.LEVEL2.TEST::X NIL T)
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK 
+; --> LET LET RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::Y
+; 
+; note: deleting unreachable code
+
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88)
+;                          ((TRIVIA.LEVEL2:PROPERTY :X TRIVIA.LEVEL2.TEST::X NIL T)
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET LET TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::X
+; 
+; note: deleting unreachable code
+
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88 :X NIL)
+;                          ((TRIVIA.LEVEL2:PROPERTY! :X TRIVIA.LEVEL2.TEST::X)
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY! :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK 
+; --> LET LET TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET RETURN-FROM LOCALLY 
+; --> TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::Y
+; 
+; note: deleting unreachable code
+
+;     (TRIVIA.LEVEL2:MATCH '(:Y 88)
+;                          ((TRIVIA.LEVEL2:PROPERTY! :X TRIVIA.LEVEL2.TEST::X)
+;                           TRIVIA.LEVEL2.TEST::X)
+;                          ((TRIVIA.LEVEL2:PROPERTY! :Y TRIVIA.LEVEL2.TEST::Y)
+;                           TRIVIA.LEVEL2.TEST::Y))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET LOCALLY LET LOCALLY LET LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL2:MATCH2*+ SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET 
+; --> BLOCK BLOCK LET LET TRIVIA.LEVEL1:TRACE-WHEN WHEN IF LOCALLY LET 
+; --> RETURN-FROM LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM 
+; --> LOCALLY TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET RETURN-FROM LOCALLY 
+; ==>
+;   TRIVIA.LEVEL2.TEST::X
+; 
+; note: deleting unreachable code
+; 
+; compilation unit finished
+;   printed 6 notes
+; in: LAMBDA ()
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH 1 (MEMBER '(1 2 3)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (1) (T) (((MEMBER '(1 2 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH 6 (MEMBER '(1 2 3)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (6) (T) (((MEMBER '(1 2 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-MATCH 1 (MEMBER '(1 2 3)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (1) (T) (((MEMBER '(1 2 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+
+;     (TRIVIA.LEVEL2.TEST::IS-NOT-MATCH 6 (MEMBER '(1 2 3)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ (6) (T) (((MEMBER '(1 2 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MEMBER ? '(1 2 3)) !
+
+;     (LIST (LIST 1 2 3))
+; 
+; caught STYLE-WARNING:
+;   The variable LIST is defined but never used.
+; 
+; compilation unit finished
+;   caught 12 WARNING conditions
+;   caught 1 STYLE-WARNING condition
+; in: LAMBDA ()
+;     (TRIVIA.LEVEL2:MATCH "bar" ((EQUAL "bar") 1) ((EQUAL "foo") 2) (OTHERWISE 3))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("bar") (T) (((EQUAL "bar")) 1) (((EQUAL "foo")) 2)
+;                           ((OTHERWISE) 3) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+
+;     (TRIVIA.LEVEL2:MATCH "foo" ((EQUAL "bar") 1) ((EQUAL "foo") 2) (OTHERWISE 3))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("foo") (T) (((EQUAL "bar")) 1) (((EQUAL "foo")) 2)
+;                           ((OTHERWISE) 3) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+
+;     (TRIVIA.LEVEL2:MATCH "baz" ((EQUAL "bar") 1) ((EQUAL "foo") 2) (OTHERWISE 3))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("baz") (T) (((EQUAL "bar")) 1) (((EQUAL "foo")) 2)
+;                           ((OTHERWISE) 3) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? bar) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL ? foo) !
+
+;     (TRIVIA.LEVEL2:MATCH "bar" ((EQUAL "bar") 1) ((EQUAL "foo") 2) (OTHERWISE 3))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ TRIVIA.LEVEL2:MATCH2*+ 
+; --> SYMBOL-MACROLET TRIVIA.LEVEL1:MATCH1 LET BLOCK BLOCK LET 
+; --> TRIVIA.LEVEL1:TRACE-WHEN WHEN IF EQUAL 
+; ==>
+;   "foo"
+; 
+; note: deleting unreachable code
+; 
+; compilation unit finished
+;   caught 27 WARNING conditions
+;   printed 1 note
+; in: LAMBDA ()
+;     (TRIVIA.LEVEL2:MATCH "a" ((TRIVIA.PPCRE:PPCRE "^(.)$") T))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("a") (T) (((TRIVIA.PPCRE:PPCRE "^(.)$")) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught STYLE-WARNING:
+;   The number of registers 1 in ^(.)$ is different than the # of subpatterns 0 in NIL!
+
+;     (TRIVIA.LEVEL2:MATCH "a"
+;                          ((TRIVIA.PPCRE:PPCRE "(a)" TRIVIA.PPCRE.TEST::X
+;                                               TRIVIA.PPCRE.TEST::Y)
+;                           (LIST TRIVIA.PPCRE.TEST::X TRIVIA.PPCRE.TEST::Y)))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("a") (T)
+;                           (((TRIVIA.PPCRE:PPCRE "(a)" TRIVIA.PPCRE.TEST::X
+;                                                 TRIVIA.PPCRE.TEST::Y))
+;                            (LIST TRIVIA.PPCRE.TEST::X TRIVIA.PPCRE.TEST::Y))
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught STYLE-WARNING:
+;   The number of registers 1 in (a) is different than the # of subpatterns 2 in (X
+;                                                                                 Y)!
+
+;     (TRIVIA.LEVEL2:MATCH "/user/1/"
+;                          ((TRIVIA.PPCRE:PPCRE TRIVIA.PPCRE.TEST::URL-REGEXP
+;                                               TRIVIA.PPCRE.TEST::USER-ID)
+;                           TRIVIA.PPCRE.TEST::USER-ID))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ("/user/1/") (T)
+;                           (((TRIVIA.PPCRE:PPCRE TRIVIA.PPCRE.TEST::URL-REGEXP
+;                                                 TRIVIA.PPCRE.TEST::USER-ID))
+;                            TRIVIA.PPCRE.TEST::USER-ID)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught STYLE-WARNING:
+;   The given regexp is not a literal, and it prevents compile-time optimization
+; 
+; compilation unit finished
+;   caught 3 STYLE-WARNING conditions
+; in: LAMBDA ()
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:EMPTY-MAP) (FSET:EQUAL? (FSET:EMPTY-MAP)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:EMPTY-MAP)) (T)
+;                           (((FSET:EQUAL? (FSET:EMPTY-MAP))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:MAP (:X 1)) (FSET:EQUAL? (FSET:MAP (:X 1))))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:X 1))) (T)
+;                           (((FSET:EQUAL? (FSET:MAP #))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:MAP (:Y 1))
+;                                     (FSET:EQUAL? (FSET:MAP (:X 1))))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:Y 1))) (T)
+;                           (((FSET:EQUAL? (FSET:MAP #))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (MAP (X 1))) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:EMPTY-SET) (FSET:EQUAL? (FSET:EMPTY-SET)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:EMPTY-SET)) (T)
+;                           (((FSET:EQUAL? (FSET:EMPTY-SET))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SET)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SET)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SET)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:SET 1 2) (FSET:EQUAL? (FSET:SET 1 2)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SET 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:SET 1 2))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 2)) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:SET 1 2) (FSET:EQUAL? (FSET:SET 1 3)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SET 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:SET 1 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SET 1 3)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:EMPTY-SEQ) (FSET:EQUAL? (FSET:EMPTY-SEQ)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:EMPTY-SEQ)) (T)
+;                           (((FSET:EQUAL? (FSET:EMPTY-SEQ))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SEQ)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SEQ)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-SEQ)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:SEQ 1 2) (FSET:EQUAL? (FSET:SEQ 1 2)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:SEQ 1 2))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 2)) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:SEQ 1 2) (FSET:EQUAL? (FSET:SEQ 1 3)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:SEQ 1 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (SEQ 1 3)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:EMPTY-BAG) (FSET:EQUAL? (FSET:EMPTY-BAG)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:EMPTY-BAG)) (T)
+;                           (((FSET:EQUAL? (FSET:EMPTY-BAG))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-BAG)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-BAG)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-BAG)) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:BAG 1 2) (FSET:EQUAL? (FSET:BAG 1 2)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:BAG 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:BAG 1 2))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 2)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 2)) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:BAG 1 2) (FSET:EQUAL? (FSET:BAG 1 3)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:BAG 1 2)) (T)
+;                           (((FSET:EQUAL? (FSET:BAG 1 3))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 3)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (BAG 1 3)) !
+; 
+; compilation unit finished
+;   caught 36 WARNING conditions
+; in: LAMBDA ()
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:MAP (:X 1)) (FSET:MAP (:X 1)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:X 1))) (T) (((FSET:MAP (:X 1))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:MAP (:X 1)) (FSET:MAP (:X 0)))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:X 1))) (T) (((FSET:MAP (:X 0))) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:MAP (:X 1) (:Y 2)) (FSET:MAP (:Y 2)))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:X 1) (:Y 2))) (T)
+;                           (((FSET:MAP (:Y 2))) T) ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+
+;     (TRIVIA.LEVEL2:MATCH (FSET:MAP (:Y 5))
+;                          ((FSET:MAP (:X TRIVIA.FSET.TEST::V))
+;                           TRIVIA.FSET.TEST::V))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:MAP (:Y 5))) (T)
+;                           (((FSET:MAP (:X TRIVIA.FSET.TEST::V)))
+;                            TRIVIA.FSET.TEST::V)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (MAP? ?) !
+
+;     (TRIVIA.LEVEL2:MATCH (FSET:EMPTY-MAP)
+;                          ((TRIVIA.LEVEL2:GUARD
+;                            (FSET:MAP (:X TRIVIA.FSET.TEST::V))
+;                            (NOT (NULL TRIVIA.FSET.TEST::V)))
+;                           :MATCHED)
+;                          ((FSET:EQUAL? (FSET:EMPTY-MAP)) :NOT-MATCHED))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:EMPTY-MAP)) (T)
+;                           (((TRIVIA.LEVEL2:GUARD (FSET:MAP #) (NOT #)))
+;                            :MATCHED)
+;                           (((FSET:EQUAL? (FSET:EMPTY-MAP))) :NOT-MATCHED)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (EQUAL? ? (EMPTY-MAP)) !
+; 
+; compilation unit finished
+;   caught 18 WARNING conditions
+; in: LAMBDA ()
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:SET 1 2) (FSET:SET 1))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SET 1 2)) (T) (((FSET:SET 1)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:SET) (FSET:SET 1))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SET)) (T) (((FSET:SET 1)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (CONTAINS? ? 1) !
+; 
+; compilation unit finished
+;   caught 6 WARNING conditions
+; in: LAMBDA ()
+;     (TRIVIA.FSET.TEST::IS-MATCH (FSET:SEQ 1 2) (FSET:SEQ 1 2 TRIVIA.FSET.TEST::_))
+; --> IT.BESE.FIVEAM:IS-TRUE IF LOCALLY TRIVIA.LEVEL2:MATCH 
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2)) (T)
+;                           (((FSET:SEQ 1 2 TRIVIA.FSET.TEST::_)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+
+;     (TRIVIA.FSET.TEST::IS-NOT-MATCH (FSET:SEQ 1 2 3) (FSET:SEQ 1 2))
+; --> IT.BESE.FIVEAM:IS-FALSE LET TRIVIA.LEVEL2:MATCH TRIVIA.LEVEL2:MATCH2 
+; --> TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2 3)) (T) (((FSET:SEQ 1 2)) T)
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+
+;     (TRIVIA.LEVEL2:MATCH (FSET:SEQ 1 2 3)
+;                          ((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B)
+;                           (AND (= TRIVIA.FSET.TEST::A 1)
+;                                (FSET:EQUAL? TRIVIA.FSET.TEST::B (FSET:SEQ 2 3)))))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2 3)) (T)
+;                           (((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B))
+;                            (AND (= TRIVIA.FSET.TEST::A 1)
+;                                 (FSET:EQUAL? TRIVIA.FSET.TEST::B
+;                                              (FSET:SEQ 2 3))))
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+
+;     (TRIVIA.LEVEL2:MATCH (FSET:SEQ 1 2 3)
+;                          ((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B
+;                                     TRIVIA.FSET.TEST::C)
+;                           (AND (= TRIVIA.FSET.TEST::A 1)
+;                                (= TRIVIA.FSET.TEST::B 2)
+;                                (FSET:EQUAL? TRIVIA.FSET.TEST::C (FSET:SEQ 3)))))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2 3)) (T)
+;                           (((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B
+;                                       TRIVIA.FSET.TEST::C))
+;                            (AND (= TRIVIA.FSET.TEST::A 1)
+;                                 (= TRIVIA.FSET.TEST::B 2)
+;                                 (FSET:EQUAL? TRIVIA.FSET.TEST::C
+;                                              (FSET:SEQ 3))))
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+
+;     (TRIVIA.LEVEL2:MATCH (FSET:SEQ 1 2)
+;                          ((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B
+;                                     TRIVIA.FSET.TEST::C)
+;                           (AND (= TRIVIA.FSET.TEST::A 1)
+;                                (= TRIVIA.FSET.TEST::B 2)
+;                                (FSET:EMPTY? TRIVIA.FSET.TEST::C))))
+; --> TRIVIA.LEVEL2:MATCH2 TRIVIA.LEVEL2:MATCH2+ 
+; ==>
+;   (TRIVIA.LEVEL2:MATCH2*+ ((FSET:SEQ 1 2)) (T)
+;                           (((FSET:SEQ TRIVIA.FSET.TEST::A TRIVIA.FSET.TEST::B
+;                                       TRIVIA.FSET.TEST::C))
+;                            (AND (= TRIVIA.FSET.TEST::A 1)
+;                                 (= TRIVIA.FSET.TEST::B 2)
+;                                 (FSET:EMPTY? TRIVIA.FSET.TEST::C)))
+;                           ((TRIVIA.LEVEL2.IMPL::_) NIL))
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; caught WARNING:
+;   failed to infer the type from test (SEQ? ?) !
+; 
+; compilation unit finished
+;   caught 15 WARNING conditions

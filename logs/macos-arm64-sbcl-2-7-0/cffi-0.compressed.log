@@ -1,0 +1,21 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/cffi-0:
+writing 2048 bytes from the static space at 0x7000200000
+compressed 65536 bytes into 585 at level 9
+writing 263824 bytes from the fixedobj space at 0x7000300000
+compressed 327680 bytes into 1715 at level 9
+writing 50724864 bytes from the dynamic space at 0x8003000000
+compressed 50724864 bytes into 11573216 at level 9
+writing 3600 bytes from the read-only space at 0x7000000000
+compressed 65536 bytes into 1319 at level 9
+writing 0 bytes from the text space at 0x0
+compressed 0 bytes into 9 at level 9
+done]

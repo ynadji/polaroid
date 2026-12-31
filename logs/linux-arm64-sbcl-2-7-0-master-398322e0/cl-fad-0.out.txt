@@ -1,0 +1,166 @@
+Trying to assert (= (CATDIR) )
+Test 1 passed.
+Trying to assert (= (CATDIR /) /)
+Test 2 passed.
+Trying to assert (= (CATDIR a/ b/) a/b/)
+Test 3 passed.
+Trying to assert (= (CATDIR /a/ /b/ c/ ./d/ e f/) /b/c/./d/f/)
+Test 4 passed.
+Trying to assert (= (CATFILE) )
+Test 5 passed.
+Trying to assert (= (CATFILE R.txt) R.txt)
+Test 6 passed.
+Trying to assert (= (CATFILE a/ /b/ R.txt) /b/R.txt)
+Test 7 passed.
+Trying to assert (HANDLER-CASE (PROGN (PATHNAME-AS-DIRECTORY **/) NIL)
+                               (ERROR NIL T))
+Test 8 passed.
+Trying to assert (DIRECTORY-PATHNAME-P FAD-DIR)
+Test 9 passed.
+Trying to assert (DIRECTORY-PATHNAME-P (PATHNAME *TMP-DIR*))
+Test 10 passed.
+Trying to assert (EQUAL FAD-DIR (PATHNAME-DIRECTORY-PATHNAME FAD-DIR))
+Test 11 passed.
+Trying to assert (EQUAL FAD-DIR (PATHNAME-DIRECTORY-PATHNAME FOO-FILE))
+Test 12 passed.
+Trying to assert (EQUAL / (PATHNAME-PARENT-DIRECTORY /))
+Test 13 passed.
+Trying to assert (EQUAL (MAKE-PATHNAME DIRECTORY '(RELATIVE BACK))
+                        (PATHNAME-PARENT-DIRECTORY
+                         (MAKE-PATHNAME DIRECTORY '(RELATIVE foo BACK))))
+Test 14 passed.
+Trying to assert (EQUAL (MAKE-PATHNAME DIRECTORY '(RELATIVE BACK))
+                        (PATHNAME-PARENT-DIRECTORY (MAKE-PATHNAME)))
+Test 15 passed.
+Trying to assert (PATHNAME-DIRECTORY-EQUAL (MAKE-PATHNAME) (MAKE-PATHNAME))
+Test 16 passed.
+Trying to assert (NOT
+                  (PATHNAME-DIRECTORY-EQUAL (MAKE-PATHNAME)
+                                            (MAKE-PATHNAME DIRECTORY
+                                                           '(ABSOLUTE))))
+Test 17 passed.
+Trying to assert (NOT
+                  (PATHNAME-DIRECTORY-EQUAL
+                   (MAKE-PATHNAME DIRECTORY '(ABSOLUTE)) (MAKE-PATHNAME)))
+Test 18 passed.
+Trying to assert (PATHNAME-DIRECTORY-EQUAL
+                  (MAKE-PATHNAME DIRECTORY '(ABSOLUTE) NAME foo)
+                  (MAKE-PATHNAME DIRECTORY '(ABSOLUTE) NAME bar))
+Test 19 passed.
+Trying to assert (NOT (PATHNAME-EQUAL NIL NIL))
+Test 20 passed.
+Trying to assert (NOT (PATHNAME-EQUAL foo NIL))
+Test 21 passed.
+Trying to assert (NOT (PATHNAME-EQUAL NIL foo))
+Test 22 passed.
+Trying to assert (PATHNAME-EQUAL /foo/bar.txt /foo/bar.txt)
+Test 23 passed.
+Trying to assert (NOT (PATHNAME-EQUAL /foo/bar.txt /foo2/bar.txt))
+Test 24 passed.
+Trying to assert (NOT (PATHNAME-EQUAL /foo/bar.txt /foo/bar2.txt))
+Test 25 passed.
+Trying to assert (NOT (PATHNAME-EQUAL /foo/bar.txt /foo/bar.bin))
+Test 26 passed.
+Trying to assert (PATHNAME-ABSOLUTE-P (MAKE-PATHNAME DIRECTORY '(ABSOLUTE foo)))
+Test 27 passed.
+Trying to assert (NOT
+                  (PATHNAME-ABSOLUTE-P
+                   (MAKE-PATHNAME DIRECTORY '(RELATIVE foo))))
+Test 28 passed.
+Trying to assert (NOT
+                  (PATHNAME-RELATIVE-P
+                   (MAKE-PATHNAME DIRECTORY '(ABSOLUTE foo))))
+Test 29 passed.
+Trying to assert (PATHNAME-RELATIVE-P (MAKE-PATHNAME DIRECTORY '(RELATIVE foo)))
+Test 30 passed.
+Trying to assert (NOT (DIRECTORY-PATHNAME-P FOO-FILE))
+Test 31 passed.
+Trying to assert (NOT
+                  (DIRECTORY-PATHNAME-P
+                   (MAKE-PATHNAME NAME NIL DEFAULTS FOO-FILE)))
+Test 32 passed.
+Trying to assert (NOT (FILE-EXISTS-P FOO-FILE))
+Test 33 passed.
+Trying to assert (NOT (FILE-EXISTS-P FAD-DIR))
+Test 34 passed.
+Trying to assert (FILE-EXISTS-P FOO-FILE)
+Test 35 passed.
+Trying to assert (NOT (DIRECTORY-EXISTS-P FOO-FILE))
+Test 36 passed.
+Trying to assert (FILE-EXISTS-P FAD-DIR)
+Test 37 passed.
+Trying to assert (DIRECTORY-EXISTS-P FAD-DIR)
+Test 38 passed.
+Trying to assert (EQUAL FAD-DIR (PATHNAME-AS-DIRECTORY FAD-DIR))
+Test 39 passed.
+Trying to assert (EQUAL FOO-FILE (PATHNAME-AS-FILE FOO-FILE))
+Test 40 passed.
+Trying to assert (NOT (EQUAL FAD-DIR (PATHNAME-AS-FILE FAD-DIR)))
+Test 41 passed.
+Trying to assert (NOT (EQUAL FOO-FILE (PATHNAME-AS-DIRECTORY FOO-FILE)))
+Test 42 passed.
+Trying to assert (HANDLER-CASE
+                  (PROGN
+                   (WALK-DIRECTORY FAD-DIR #'IDENTITY IF-DOES-NOT-EXIST
+                                   (GENSYM))
+                   NIL)
+                  (ERROR NIL T))
+Test 43 passed.
+Trying to assert (= 5 FILE-COUNTER)
+Test 44 passed.
+Trying to assert (= 6 FILE-COUNTER-2)
+Test 45 passed.
+Trying to assert (= 13 FILE-AND-DIR-COUNTER)
+Test 46 passed.
+Trying to assert (= 2 BAR-COUNTER)
+Test 47 passed.
+Trying to assert (FILE-EXISTS-P BAR-FILE)
+Test 48 passed.
+Trying to assert (= (FILE-LENGTH FOO-STREAM) (FILE-LENGTH BAR-STREAM))
+Test 49 passed.
+Trying to assert (EQL FOO-BYTE BAR-BYTE)
+Test 50 passed.
+Trying to assert (EQL FOO-BYTE BAR-BYTE)
+Test 51 passed.
+Trying to assert (EQL FOO-BYTE BAR-BYTE)
+Test 52 passed.
+Trying to assert (FIND (NAMESTRING (TRUENAME FOO-FILE)) LIST TEST #'STRING=)
+Test 53 passed.
+Trying to assert (FIND (NAMESTRING (TRUENAME BAZ-DIR)) LIST TEST #'STRING=)
+Test 54 passed.
+Trying to assert (NOT
+                  (FIND (NAMESTRING (PATHNAME-AS-FILE BAZ-DIR)) LIST TEST
+                        #'STRING=))
+Test 55 passed.
+Trying to assert (NOT (FILE-EXISTS-P FAD-DIR))
+Test 56 passed.
+Trying to assert (NOT (DIRECTORY-EXISTS-P FAD-DIR))
+Test 57 passed.
+Trying to assert (HANDLER-CASE (PROGN (COPY-STREAM IS OS) NIL) (ERROR NIL T))
+Test 58 passed.
+Trying to assert (HANDLER-CASE (PROGN (LIST-DIRECTORY */) NIL) (ERROR NIL T))
+Test 59 passed.
+Trying to assert (HANDLER-CASE (PROGN (PATHNAME-AS-FILE */) NIL) (ERROR NIL T))
+Test 60 passed.
+Trying to assert (HANDLER-CASE
+                  (PROGN (WALK-DIRECTORY does-not-exist/ #'IDENTITY) NIL)
+                  (ERROR NIL T))
+Test 61 passed.
+Trying to assert (HANDLER-CASE
+                  (PROGN
+                   (WALK-DIRECTORY does-not-exist/ #'IDENTITY IF-DOES-NOT-EXIST
+                                   IGNORE)
+                   T)
+                  (ERROR NIL NIL))
+Test 62 passed.
+All tests passed.
+Running "WITH-OUTPUT-TO-TEMPORARY-FILE" ...
+=> 2 passed.
+Running "WITH-OPEN-TEMPORARY-FILE-KEEP" ...
+=> 4 passed.
+Running "TEMPLATE-TESTS" ...
+=> 3 passed.
+
+====================================
+9 tests total.
+   9 passed.

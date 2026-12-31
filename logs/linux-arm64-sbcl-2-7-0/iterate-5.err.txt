@@ -1,0 +1,18 @@
+Note: These tests generate warnings involving MACROLET within Iterate
+WARNING: Iterate:
+Iterate does not know how to handle the special form (MACROLET ((ITERATE.TEST::FOO
+                                                                    ()
+                                                                  1))
+                                                       (ITERATE:MULTIPLYING
+                                                        (ITERATE.TEST::FOO)))
+It will not be walked, which means that Iterate clauses inside it will not be seen.
+WARNING:
+   Iterate, in clause (MULTIPLYING
+                       (MACROLET ((FOO ()
+                                    1))
+                         (FOO))):
+Iterate does not know how to handle the special form (MACROLET ((ITERATE.TEST::FOO
+                                                                    ()
+                                                                  1))
+                                                       (ITERATE.TEST::FOO))
+It will not be walked, which means that Iterate clauses inside it will not be seen.

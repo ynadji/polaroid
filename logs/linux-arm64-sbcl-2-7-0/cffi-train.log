@@ -1,0 +1,2995 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/package.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/package-tmpVCVIWLRI.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/c-toolchain.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; file: /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/c-toolchain.lisp
+; in: DEFUN DEFAULT-TOOLCHAIN-PARAMETERS
+;     (OR (UIOP/OS:GETENVP "CC") "cc" "gcc")
+; --> LET IF LET IF 
+; ==>
+;   "gcc"
+; 
+; note: deleting unreachable code
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/c-toolchain-tmpFIOCMY16.fasl
+; compilation finished in 0:00:00.041
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/static-link.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/toolchain/static-link-tmpS6O6DE9W.fasl
+; compilation finished in 0:00:00.013
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/package.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/package-tmp5TNC613E.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/grovel.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/grovel-tmp916WOUI7.fasl
+; compilation finished in 0:00:00.209
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/asdf.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/grovel/asdf-tmpI3LHW1Z7.fasl
+; compilation finished in 0:00:00.050
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/package.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/package-tmpBZYQSAZ9.fasl
+; compilation finished in 0:00:00.002
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/c2ffi.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/c2ffi-tmpU7UW0CVT.fasl
+; compilation finished in 0:00:00.024
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/asdf.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/src/c2ffi/asdf-tmpQ3KOBWF5.fasl
+; compilation finished in 0:00:00.027
+; 
+; compilation unit finished
+;   printed 1 note
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-tmpZE69DN33.fasl
+; compilation finished in 0:00:00.001
+; pkg-config libffi --cflags
+
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel-tmpG8099TO3.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -fPIC -I/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/ /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel.c
+/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel.c: In function ‘main’:
+/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel.c:12:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   12 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel-tmpTASQCYAW -g -Wl,--export-dynamic -no-pie /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel.o
+; /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types__grovel.grovel-tmp.lisp
+; compiling file "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types.processed-grovel-file" (written 31 DEC 2026 04:44:18 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-types-tmp35U57IV6.fasl
+; compilation finished in 0:00:00.013
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-functions.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/libffi-functions-tmpTZOONXRW.fasl
+; compilation finished in 0:00:00.012
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/type-descriptors.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/type-descriptors-tmpWN0UKDSV.fasl
+; compilation finished in 0:00:00.031
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/funcall.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/libffi/funcall-tmpBF3HHBTQ.fasl
+; compilation finished in 0:00:00.012
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest-tmpGYUNPZCY.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -Wall -std=c99 -pedantic -fPIC /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest.c
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest.so -shared -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest.o
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest2-tmpD68Q8WCA.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -Wall -std=c99 -pedantic -fPIC /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest2.c
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest2.so -shared -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libtest2.o
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv-tmp7MK9KM9C.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -Wall -std=c99 -pedantic -fPIC /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv.c
+/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv.c: In function ‘returnpairpointer’:
+/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv.c:127:10: warning: return discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  127 |   return &static_pair;
+      |          ^~~~~~~~~~~~
+; cc -o /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv.so -shared -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/libfsbv.o
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/package.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/package-tmpJJ71X849.fasl
+; compilation finished in 0:00:00.002
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/bindings.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/bindings-tmp1VUK6SR2.fasl
+; compilation finished in 0:00:00.026
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/funcall.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/funcall-tmpR2FIHSUG.fasl
+; compilation finished in 0:00:00.009
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/defcfun.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/defcfun-tmp8PYELRKX.fasl
+; compilation finished in 0:00:00.504
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/callbacks.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; file: /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/callbacks.lisp
+; in: DEFCALLBACK LISP-STRCAT
+;     (CONCATENATE 'STRING CFFI-TESTS::A CFFI-TESTS::B)
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a T, not a (NOT SB-KERNEL:EXTENDED-SEQUENCE).
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a T, not a (NOT SB-KERNEL:EXTENDED-SEQUENCE).
+
+;     (CFFI:DEFCALLBACK CFFI-TESTS::LISP-STRCAT
+;         :STRING
+;         ((CFFI-TESTS::A :STRING) (CFFI-TESTS::B :STRING))
+;       (CONCATENATE 'STRING CFFI-TESTS::A CFFI-TESTS::B))
+; --> PROGN CFFI-SYS:%DEFCALLBACK PROGN DEFINE-ALIEN-CALLABLE 
+; --> SB-ALIEN::%DEFINE-ALIEN-CALLABLE SB-ALIEN::%DEFINE-ALIEN-CALLABLE 
+; --> SB-ALIEN::ALIEN-LAMBDA2 LAMBDA FUNCTION LET LET SETF 
+; --> SB-C::WITH-SOURCE-FORM DEREF LET* LOCALLY LET 
+; ==>
+;   (CFFI:TRANSLATE-FROM-FOREIGN CFFI-TESTS::A
+;                                #<CFFI::FOREIGN-STRING-TYPE :UTF-8>)
+; 
+; note: doing SAP to pointer coercion (cost 20)
+
+; ==>
+;   (CFFI:TRANSLATE-FROM-FOREIGN CFFI-TESTS::B
+;                                #<CFFI::FOREIGN-STRING-TYPE :UTF-8>)
+; 
+; note: doing SAP to pointer coercion (cost 20)
+
+; in: DEFCALLBACK SUM-127-NO-LL
+;     (LIST CFFI-TESTS::A1 (CFFI-SYS:POINTER-ADDRESS CFFI-TESTS::A2) CFFI-TESTS::A3
+;           (FLOOR CFFI-TESTS::A4) CFFI-TESTS::A5 (FLOOR CFFI-TESTS::A6)
+;           (FLOOR CFFI-TESTS::A7) CFFI-TESTS::A8 CFFI-TESTS::A9
+;           (FLOOR CFFI-TESTS::A10) (FLOOR CFFI-TESTS::A11) ...)
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the first argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the second argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the third argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the fifth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the thirteenth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the sixteenth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the seventeenth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the eighteenth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the twenty-fourth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the twenty-fifth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the twenty-sixth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the twenty-ninth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the thirty-fifth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the thirty-sixth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the thirty-seventh argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the forty-second argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the forty-fourth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the fifty-second argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the fifty-third argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the fifty-sixth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the fifty-seventh argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the sixty-seventh argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the seventy-second argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the seventy-fifth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the seventy-seventh argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the seventy-eighth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the eightieth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the eighty-first argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the eighty-fifth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the ninety-first argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the ninety-second argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred third argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred fifth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred sixth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred eleventh argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred fourteenth argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the one hundred fifteenth argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred twenty-second argument of LIST
+; 
+; note: doing signed word to integer coercion (cost 20), for:
+;       the one hundred twenty-third argument of LIST
+; 
+; note: doing unsigned word to integer coercion (cost 20), for:
+;       the one hundred twenty-fifth argument of LIST
+
+; in: DEFCALLBACK SUM-127
+;     (+ CFFI-TESTS::A1 CFFI-TESTS::A2 (CFFI-SYS:POINTER-ADDRESS CFFI-TESTS::A3)
+;        (VALUES (FLOOR CFFI-TESTS::A4)) CFFI-TESTS::A5
+;        (VALUES (FLOOR CFFI-TESTS::A6)) CFFI-TESTS::A7 CFFI-TESTS::A8
+;        CFFI-TESTS::A9 CFFI-TESTS::A10 CFFI-TESTS::A11 ...)
+; 
+; note: forced to do +/SIGNED-UNSIGNED=>S128 (cost 10)
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES (INTEGER -32896 18446744073709584509) &OPTIONAL), not a (VALUES
+;                                                                                        FIXNUM
+;                                                                                        &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES (INTEGER -32896 18446744073709584509) &OPTIONAL), not a (VALUES
+;                                                                                        (SIGNED-BYTE
+;                                                                                         64)
+;                                                                                        &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a (INTEGER -32896 18446744073709584509), not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a (INTEGER -32896 18446744073709584509), not a (SIGNED-BYTE
+;                                                                             64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (UNSIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a (UNSIGNED-BYTE 64), not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The second argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: forced to do full call
+;       unable to do inline fixnum arithmetic (cost 2) because:
+;       The first argument is a INTEGER, not a FIXNUM.
+;       The second argument is a (SIGNED-BYTE 64), not a FIXNUM.
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES FIXNUM
+;                                                                 &OPTIONAL).
+;       unable to do inline (signed-byte 64) arithmetic (cost 5) because:
+;       The first argument is a INTEGER, not a (SIGNED-BYTE 64).
+;       The result is a (VALUES INTEGER &OPTIONAL), not a (VALUES
+;                                                          (SIGNED-BYTE 64)
+;                                                          &OPTIONAL).
+;       etc.
+; 
+; note: doing signed 128 to integer coercion (cost 30), for:
+;       the first result of +/SIGNED-UNSIGNED=>S128
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing unsigned word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+; 
+; note: doing signed word to integer coercion (cost 20)
+
+; in: DEFCALLBACK DOUBLE26
+;     (LIST CFFI-TESTS::A1 CFFI-TESTS::A2 CFFI-TESTS::A3 CFFI-TESTS::A4
+;           CFFI-TESTS::A5 CFFI-TESTS::A6 CFFI-TESTS::A7 CFFI-TESTS::A8
+;           CFFI-TESTS::A9 CFFI-TESTS::A10 CFFI-TESTS::A11 ...)
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the first argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the second argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the third argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the fourth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the fifth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the sixth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the seventh argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the eighth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the ninth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the tenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the eleventh argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twelfth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the thirteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the fourteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the fifteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the sixteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the seventeenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the eighteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the nineteenth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twentieth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-first argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-second argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-third argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-fourth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-fifth argument of LIST
+; 
+; note: doing float to pointer coercion (cost 13), for:
+;       the twenty-sixth argument of LIST
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/callbacks-tmpEHTOKYT0.fasl
+; compilation finished in 0:00:00.184
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/foreign-globals.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/foreign-globals-tmpS6U1VHI9.fasl
+; compilation finished in 0:00:00.038
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/memory.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/memory-tmpVTFK6ZJW.fasl
+; compilation finished in 0:00:00.062
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/strings.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/strings-tmp75WVSJEW.fasl
+; compilation finished in 0:00:00.006
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/arrays.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/arrays-tmpBU5UM3S4.fasl
+; compilation finished in 0:00:00.001
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/struct.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; file: /home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/struct.lisp
+; in: DEFMETHOD TRANSLATE-INTO-FOREIGN-MEMORY (T PAIR+1 T)
+;     (CFFI:CONVERT-INTO-FOREIGN-MEMORY (CAR CFFI-TESTS::OBJECT)
+;                                       'CFFI-TESTS::STRUCT-PAIR
+;                                       (CFFI:FOREIGN-SLOT-POINTER
+;                                        CFFI-TESTS::POINTER
+;                                        'CFFI-TESTS::STRUCT-PAIR+1 'CFFI-TESTS::P))
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                STRUCT-PAIR)) or (:STRUCT
+;                                                                                  STRUCT-PAIR) instead.
+
+; in: DEFCSTRUCT OLD-STYLE-OUTER
+;     (CFFI:DEFCSTRUCT CFFI-TESTS::OLD-STYLE-OUTER
+;       (CFFI-TESTS::INNER CFFI-TESTS::INNER-STRUCT))
+; --> EVAL-WHEN 
+; ==>
+;   (CFFI::NOTICE-FOREIGN-STRUCT-DEFINITION 'CFFI-TESTS::OLD-STYLE-OUTER
+;                                           '(:CLASS
+;                                             CFFI-TESTS::OLD-STYLE-OUTER-TCLASS)
+;                                           '((CFFI-TESTS::INNER
+;                                              CFFI-TESTS::INNER-STRUCT)))
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                INNER-STRUCT)) or (:STRUCT
+;                                                                                   INNER-STRUCT) instead.
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                INNER-STRUCT)) or (:STRUCT
+;                                                                                   INNER-STRUCT) instead.
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                INNER-STRUCT)) or (:STRUCT
+;                                                                                   INNER-STRUCT) instead.
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                INNER-STRUCT)) or (:STRUCT
+;                                                                                   INNER-STRUCT) instead.
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                INNER-STRUCT)) or (:STRUCT
+;                                                                                   INNER-STRUCT) instead.
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/struct-tmpOBHVA3CD.fasl
+; compilation finished in 0:00:00.197
+WARNING:
+   Lisp compilation had style-warnings while
+   compiling #<CL-SOURCE-FILE "cffi-tests" "tests" "struct">
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                STRUCT-PAIR)) or (:STRUCT
+                                                                                  STRUCT-PAIR) instead.
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                INNER-STRUCT)) or (:STRUCT
+                                                                                   INNER-STRUCT) instead.
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                INNER-STRUCT)) or (:STRUCT
+                                                                                   INNER-STRUCT) instead.
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                INNER-STRUCT)) or (:STRUCT
+                                                                                   INNER-STRUCT) instead.
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                INNER-STRUCT)) or (:STRUCT
+                                                                                   INNER-STRUCT) instead.
+WARNING:
+   bare references to struct types are deprecated. Please use (:POINTER
+                                                               (:STRUCT
+                                                                INNER-STRUCT)) or (:STRUCT
+                                                                                   INNER-STRUCT) instead.
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/union.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/union-tmpJ6ELVFLF.fasl
+; compilation finished in 0:00:00.006
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/enum.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/enum-tmpULDB0RG.fasl
+; compilation finished in 0:00:00.013
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/fsbv.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/fsbv-tmpUTZ0UUTE.fasl
+; compilation finished in 0:00:00.060
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/misc-types.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/misc-types-tmpOOSRA8PZ.fasl
+; compilation finished in 0:00:00.052
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/misc.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/misc-tmpDMIL0RVK.fasl
+; compilation finished in 0:00:00.006
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/test-asdf.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/test-asdf-tmp8MR9IMIO.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/grovel.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/grovel-tmpJQDKAVAY.fasl
+; compilation finished in 0:00:00.007
+;;; running tests (uncompiled)
+Doing 352 pending tests of 352 tests total.
+ FUNCALL.CHAR FUNCALL.INT.1 FUNCALL.INT.2 FUNCALL.LONG FUNCALL.UNDERSCORE-TWIN
+ FUNCALL.LONG-LONG FUNCALL.UNSIGNED-LONG-LONG FUNCALL.FLOAT FUNCALL.DOUBLE
+ FUNCALL.STRING.1 FUNCALL.STRING.2 FUNCALL.STRING.3 FUNCALL.VARARGS.NOSTDLIB
+ FUNCALL.VARARGS.CHAR FUNCALL.VARARGS.INT FUNCALL.VARARGS.LONG
+ FUNCALL.VARARGS.INTS FUNCALL.VARARGS.DOUBLE FUNCALL.VARARGS.STRING
+ FUNCALL.DOUBLE26 FUNCALL.FLOAT26 FUNCALL.F-S-P.1 FUNCALL.NIL-SKIP
+ FUNCALL.POINTER-NOT-NIL DEFCFUN.PARSE-NAME-AND-OPTIONS.1
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.2 DEFCFUN.PARSE-NAME-AND-OPTIONS.3
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.4 DEFCFUN.PARSE-NAME-AND-OPTIONS.5
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.6 DEFCFUN.PARSE-NAME-AND-OPTIONS.7
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.8 TRANSLATE-UNDERSCORE-SEPARATED-NAME.TO-SYMBOL
+ TRANSLATE-UNDERSCORE-SEPARATED-NAME.TO-STRING
+ TRANSLATE-CAMELCASE-NAME.TO-SYMBOL TRANSLATE-CAMELCASE-NAME.TO-STRING
+ TRANSLATE-CAMELCASE-NAME.TO-STRING-UPPER
+ TRANSLATE-CAMELCASE-NAME.TO-SYMBOL-SPECIAL
+ TRANSLATE-CAMELCASE-NAME.TO-STRING-SPECIAL TRANSLATE-NAME-FROM-FOREIGN.FUNCTION
+ TRANSLATE-NAME-FROM-FOREIGN.VAR TRANSLATE-NAME-TO-FOREIGN.FUNCTION
+ TRANSLATE-NAME-TO-FOREIGN.VAR DEFCFUN.CHAR DEFCFUN.DOCSTRING DEFCFUN.INT
+ DEFCFUN.LONG DEFCFUN.LONG-LONG DEFCFUN.UNSIGNED-LONG-LONG DEFCFUN.FLOAT
+ DEFCFUN.DOUBLE DEFCFUN.STRING.1 DEFCFUN.STRING.2 DEFCFUN.STRING.3
+ DEFCFUN.NOARGS DEFCFUN.NOOP DEFCFUN.VARARGS.NOSTDLIB DEFCFUN.VARARGS.DOCSTRINGS
+ DEFCFUN.VARARGS.CHAR DEFCFUN.VARARGS.SHORT DEFCFUN.VARARGS.INT
+ DEFCFUN.VARARGS.LONG DEFCFUN.VARARGS.FLOAT DEFCFUN.VARARGS.DOUBLE
+ DEFCFUN.VARARGS.STRING
+Test DEFCFUN.BFF.1 failed
+Form: (SUM-127-NO-LL 1442906394 520035521 -4715 50335 -13557.0 -30892.0d0
+                     24061483 -23737.0 22 2348 4986 104895680 8073.0d0
+                     -571698147 102484400 (MAKE-POINTER 507907275) 12733353
+                     7824 -1275845284 13602.0 (MAKE-POINTER 286958390) -8042.0
+                     -773681663 -1289932452 31199 -154985357 -170994216
+                     16845.0d0 177 218969221 2794350893 6068863 26327 127699339
+                     (MAKE-POINTER 184352771) 18512.0d0 -12345.0d0 -179853040
+                     -19981 37268 -792845398 116 -1084653028 50494
+                     (MAKE-POINTER 2105239646) -1710519651 1557813312 2839.0d0
+                     90 180 30580.0 -532698978 8623 9537.0d0 -10882 54
+                     184357206 14929.0 -8190.0 -25615.0
+                     (MAKE-POINTER 235310526) (MAKE-POINTER 220476977) 7476055
+                     1576685 -117 -11781 31479 23282640 (MAKE-POINTER 8627281)
+                     -17834.0 10391.0d0 -1904504370 114393659 -17062 637873619
+                     16078 -891210259 8107 0 760.0d0 -21268 104 14133.0 10
+                     588598141 310.0d0 20 1351785456 16159552 -10121.0d0 -25866
+                     24821 68232851 60 -24132.0 -1660411658 13387.0 -786516668
+                     -499825680 -1128144619 111849719 2746091587 -2 95 14488
+                     326328135 64781 18204 150716680 -703859275 103 16809.0d0
+                     852235610 -43 21088 242356110 324325428 -22380 23 24814.0
+                     (MAKE-POINTER 40362014) -14322.0d0 -1864262539 523684371
+                     -21 49995 -29175.0)
+Expected value: 796447501
+Actual value: 796448525.
+Test DEFCFUN.BFF.2 failed
+Form: (SUM-127 (MAKE-POINTER 2746181372) (MAKE-POINTER 177623060) -32334.0
+               3158055028 (MAKE-POINTER 242315091) 4288001754991016425
+               -21047.0d0 287.0d0 18722 243379286 -8677366518541007140
+               581399424 -13872 4240394881 1353358999 226 969197676 -26207.0d0
+               6484 11150 1241680089902988480 106068320 61865 2253
+               (MAKE-POINTER 866809333) -31613 35616 11715 1393601698
+               8940888681199591845 (MAKE-POINTER 1524606024) 805638893
+               3315410736 3432596795 (MAKE-POINTER 1490355706)
+               696175657106383698 -25438.0 1294381547 26724
+               (MAKE-POINTER 3196569545) 2506913373410783697
+               -4405955718732597856 4075932032 3224670123 2183829215657835866
+               1318320964 -22 -3786.0d0 -2017024146 1579225515 -626617701 -1456
+               (MAKE-POINTER 3561444187) 395687791 1968033632506257320
+               -1847773261 48853 142937735275669133 -17974.0
+               (MAKE-POINTER 2791749948) -14140.0 2707 3691328585 3306.0
+               1132012981 303633191773289330 (MAKE-POINTER 981183954) 9114.0d0
+               8664374572369470 -19013.0d0 -10288.0d0 -3679345119891954339
+               (MAKE-POINTER 3538786709) 23761 -154264605
+               (MAKE-POINTER 2694396308) 7023 997.0d0 1009561368 241
+               (MAKE-POINTER 2612292671) 48 1431872408 -32675.0d0
+               (MAKE-POINTER 1587599336) 958916472 -9857.0d0 111 -14370.0d0
+               -7308 -967514912 488790941 2146978095 -24111.0d0 13711 86681861
+               717987770 111 1013402998690933877 17234.0d0 -8772.0 3959216275
+               -8711 (MAKE-POINTER 3142780851) 9480.0 -3820453146461186120
+               1616574376 -3336232268263990050 -1906114671562979758 -27925.0d0
+               9695970875869913114 27033.0d0 1096518219 -12 104 3392025403
+               -27911 60 89 509297051 -533066551 29158.0 110 54 -9802.0d0
+               593950442165910888 -79)
+Expected value: 7758614658402721936
+Actual value: 7758614658402722704.
+ DEFCFUN.UNDEFINED DEFCFUN.DOUBLE26 DEFCFUN.FLOAT26 DEFCFUN.UNDERSCORE-TWIN
+ CALLBACKS.CHAR CALLBACKS.UNSIGNED-CHAR CALLBACKS.SHORT CALLBACKS.UNSIGNED-SHORT
+ CALLBACKS.INT CALLBACKS.UNSIGNED-INT CALLBACKS.LONG CALLBACKS.UNSIGNED-LONG
+ CALLBACKS.LONG-LONG CALLBACKS.UNSIGNED-LONG-LONG CALLBACKS.FLOAT
+ CALLBACKS.DOUBLE CALLBACKS.POINTER CALLBACKS.STRING
+ CALLBACKS.STRING-NOT-DOCSTRING CALLBACKS.NIL-FOR-NULL CALLBACKS.QSORT
+ CALLBACKS.VOID CALLBACKS.FUNCALL.1 CALLBACKS.FUNCALL.2 CALLBACKS.BFF.1
+ CALLBACKS.BFF.2 CALLBACKS.NON-EXISTANT CALLBACKS.DOUBLE26
+ CALLBACKS.DOUBLE26.FUNCALL CALLBACKS.FLOAT26 CALLBACKS.FLOAT26.FUNCALL
+ CALLBACKS.UNINTERNED FOREIGN-GLOBALS.REF.CHAR FOREIGN-GLOBALS.REF.UNSIGNED-CHAR
+ FOREIGN-GLOBALS.REF.SHORT FOREIGN-GLOBALS.REF.UNSIGNED-SHORT
+ FOREIGN-GLOBALS.REF.INT FOREIGN-GLOBALS.REF.UNSIGNED-INT
+ FOREIGN-GLOBALS.REF.LONG FOREIGN-GLOBALS.REF.UNSIGNED-LONG
+ FOREIGN-GLOBALS.REF.FLOAT FOREIGN-GLOBALS.REF.DOUBLE
+ FOREIGN-GLOBALS.REF.POINTER FOREIGN-GLOBALS.REF.STRING
+ FOREIGN-GLOBALS.REF.LONG-LONG FOREIGN-GLOBALS.REF.UNSIGNED-LONG-LONG
+ FOREIGN-GLOBALS.SET.INT FOREIGN-GLOBALS.SET.STRING
+ FOREIGN-GLOBALS.SET.LONG-LONG FOREIGN-GLOBALS.GET-VAR-POINTER.1
+ FOREIGN-GLOBALS.GET-VAR-POINTER.2 FOREIGN-GLOBALS.REF.UPPERCASEINT1
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT1 FOREIGN-GLOBALS.REF.MIXEDCASEINT1
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT1 FOREIGN-GLOBALS.REF.UPPERCASEINT2
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT2 FOREIGN-GLOBALS.REF.MIXEDCASEINT2
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT2 FOREIGN-GLOBALS.REF.UPPERCASEINT3
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT3 FOREIGN-GLOBALS.REF.MIXEDCASEINT3
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT3 FOREIGN-GLOBALS.SYMBOL-NAME
+ FOREIGN-GLOBALS.CANARY.1 FOREIGN-GLOBALS.CANARY.2 FOREIGN-GLOBALS.READ-ONLY.1
+ DEFCVAR.DOCSTRING FOREIGN-GLOBALS.UNDEFINED.1 FOREIGN-GLOBALS.UNDERSCORE-TWIN
+ FOREIGN-GLOBALS.ERROR.1 DEREF.CHAR DEREF.UNSIGNED-CHAR DEREF.SHORT
+ DEREF.UNSIGNED-SHORT DEREF.INT DEREF.UNSIGNED-INT DEREF.LONG
+ DEREF.UNSIGNED-LONG DEREF.LONG-LONG DEREF.UNSIGNED-LONG-LONG DEREF.FLOAT.1
+ DEREF.FLOAT.2 DEREF.FLOAT.3 DEREF.DOUBLE.1 DEREF.DOUBLE.2 DEREF.DOUBLE.3
+ DEREF.POINTER.NULL LISP-STRING-TO-FOREIGN.EMPTY WITH-FOREIGN-POINTER.EVALX2
+ WITH-FOREIGN-POINTER.CONSTANT-SIZE MEM-REF.LEFT-TO-RIGHT %MEM-REF.LEFT-TO-RIGHT
+ %MEM-SET.LEFT-TO-RIGHT MEM-AREF.EVAL-TYPE-X2 MEM-AREF.LEFT-TO-RIGHT
+ MEM-REF.NESTED MEM-AREF.NESTED MEM-AREF.BARE-STRUCT DEREF.AGGREGATE
+ DEREF.ARRAY-OF-AGGREGATES POINTER.1 POINTER.2; in: NTH-VALUE 0
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ POINTER.NULL
+ FOREIGN-POINTER-TYPE.NIL MAKE-POINTER.HIGH INC-POINTER.ZERO FOREIGN-ALLOC.1
+ FOREIGN-ALLOC.2 FOREIGN-ALLOC.3 FOREIGN-ALLOC.4 FOREIGN-ALLOC.5 FOREIGN-ALLOC.6
+ FOREIGN-ALLOC.7 FOREIGN-ALLOC.8 FOREIGN-ALLOC.9 FOREIGN-ALLOC.10
+ DEREF.NONCONST.CHAR DEREF.NONCONST.UNSIGNED-CHAR DEREF.NONCONST.SHORT
+ DEREF.NONCONST.UNSIGNED-SHORT DEREF.NONCONST.INT DEREF.NONCONST.UNSIGNED-INT
+ DEREF.NONCONST.LONG DEREF.NONCONST.UNSIGNED-LONG DEREF.NONCONST.LONG-LONG
+ DEREF.NONCONST.UNSIGNED-LONG-LONG DEREF.NONCONST.FLOAT.1 DEREF.NONCONST.FLOAT.2
+ DEREF.NONCONST.FLOAT.3 DEREF.NONCONST.DOUBLE.1 DEREF.NONCONST.DOUBLE.2
+ DEREF.NONCONST.DOUBLE.3 MEM-REF.RT.1 MEM-REF.RT.2 INCF-POINTER.1 INCF-POINTER.2
+ POINTERP.1 POINTERP.2 POINTERP.3 POINTERP.4 POINTERP.5 POINTERP.6
+ MEM-REF.SETF.1 MEM-REF.SETF.2; in: EXPECTING-ERROR (POINTER-EQ 1 2)
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ POINTER-EQ.NON-POINTERS.1; in: EXPECTING-ERROR (POINTER-EQ 'A 'B)
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+
+ POINTER-EQ.NON-POINTERS.2; in: EXPECTING-ERROR (NULL-POINTER-P 'NOT-A-POINTER)
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ NULL-POINTER-P.NON-POINTER.1; in: EXPECTING-ERROR (NULL-POINTER-P 0)
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+
+ NULL-POINTER-P.NON-POINTER.2; in: EXPECTING-ERROR (NULL-POINTER-P NIL)
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ NULL-POINTER-P.NON-POINTER.3
+ STRING.CONVERSION.BASIC STRING.CONVERSION.BASIC.2 STRING.ENCODING.ASCII
+ STRING.ENCODING.UTF-16LE.BASIC STRING.ENCODING.UTF-16BE.BASIC
+ STRING.SHORT-WRITE.1 STRING.ENCODING.UTF-8.BASIC STRING.ENCODINGS.ALL.BASIC
+ STRING.ENCODINGS.DEFAULT ARRAY.FOREIGN-TO-LISP.BASIC
+ ARRAY.FOREIGN-TO-LISP.ADJUSTABLE ARRAY.FOREIGN-TO-LISP.DISPLACED
+ ARRAY.FOREIGN-TO-LISP.SPECIALIZED STRUCT.1 STRUCT.2 STRUCT.3 STRUCT.4
+ STRUCT.NAMES STRUCT.5 STRUCT.STRING.1 STRUCT.STRING.2 STRUCT.ALIGNMENT.1
+ STRUCT.ALIGNMENT.2 STRUCT.ALIGNMENT.3 STRUCT.ALIGNMENT.4 STRUCT.ALIGNMENT.5
+ STRUCT.ALIGNMENT.6 STRUCT.ALIGNMENT.7 STRUCT.NESTED-SETF STRUCT.ALIGNMENT.8
+ STRUCT-WRAPPER.1 STRUCT-WRAPPER.2 STRUCT.UNPARSE.1 STRUCT.CANONICALIZE.1
+ STRUCT.CANONICALIZE.2 STRUCT-VALUES.TRANSLATION.1
+ STRUCT-VALUES.TRANSLATION.MEM-REF.1 STRUCT-VALUES.TRANSLATION.MEM-AREF.1
+ STRUCT-VALUES-DEFAULT.TRANSLATION.MEM-REF.1
+ STRUCT-VALUES-DEFAULT.TRANSLATION.MEM-REF.2 STRUCT-VALUES.FN.1
+ STRUCT-VALUES.FN.2 BARE-STRUCT-TYPES.1 BARE-STRUCT-TYPES.2
+ OLD-STYLE-STRUCT-ACCESS NEW-STYLE-STRUCT-ACCESS SET-AGGREGATE-STRUCT-SLOT
+ SET-AGGREGATE-STRUCT-SLOT.ACC STRUCT.WITH-FOREIGN-SLOTS.1
+ STRUCT.WITH-FOREIGN-SLOTS.2 STRUCT.WITH-FOREIGN-SLOTS.3 STRUCT.OFFSET.1
+ STRUCT.OFFSET.2 UNION.1 ENUM.1 ENUM.2 ENUM.3 ENUM.TYPEDEF.1 ENUM.TYPEDEF.2
+ ENUM.SIZE ENUM.SIZE.MEMBERS ENUM.SIZE.ERROR-WHEN-TOO-LARGE ENUM.DOUBLE
+ ENUM.UNDECLARED BITFIELD.1 BITFIELD.2 BITFIELD.2.OUTLIER BITFIELD.3 BITFIELD.4
+ BITFIELD.4B BITFIELD.TRANSLATORS FSBV.1
+Test FSBV.WFO failed
+Form: (WITH-FOREIGN-OBJECT (ARG '(:STRUCT STRUCT-PAIR))
+        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)
+        (SUMPAIR ARG))
+Expected value: 42
+Actual value: #<TYPE-ERROR expected-type: LIST
+                           datum: #.(SB-SYS:INT-SAP #XFFFFC2FDADE0)>.
+ FSBV.2
+Test FSBV.MAKEPAIR.1 failed
+Form: (MAKEPAIR NIL)
+Expected value: (-127 . 43)
+Actual value: #<TYPE-ERROR expected-type: SB-SYS:SYSTEM-AREA-POINTER datum: 0>.
+Test FSBV.MAKEPAIR.2 failed
+Form: (MAKEPAIR T)
+Expected value: (-127 . 42)
+Actual value: #<TYPE-ERROR expected-type: SB-SYS:SYSTEM-AREA-POINTER datum: 1>.
+ FSBV.3 FSBV.4 FSBV.5 FSBV.RETURN-A-POINTER FSBV.6 FSBV.7 FSBV.8
+ FSBV.STRUCT-BITFIELD.0 FSBV.STRUCT-BITFIELD.1 FSBV.STRUCT-BITFIELD.2
+ FSBV.STRUCT-BITFIELD.3 FSBV.NOARGS-WITH-TYPEDEF FSBV.RETURN-VALUE-TYPEDEF
+ MISC-TYPES.STRING+PTR MISC-TYPES.BOOLEAN.1 MISC-TYPES.SIZEOF.BOOL
+ MISC-TYPES.BOOL.CONVERT-TO-FOREIGN.MEM MISC-TYPES.BOOL.CONVERT-TO-FOREIGN.CALL
+ MISC-TYPES.BOOL.CONVERT-FROM-FOREIGN.MEM
+ MISC-TYPES.BOOL.CONVERT-FROM-FOREIGN.CALL MISC-TYPES.BOOLEAN.2
+ MISC-TYPES.WRAPPER MISC-TYPES.SIZED-INTS MISC-TYPES.EXPAND.1
+ MISC-TYPES.EXPAND.2 MISC-TYPES.EXPAND.3 MISC-TYPES.EXPAND.4 MISC-TYPES.EXPAND.5
+ MISC-TYPES.EXPAND.6 MISC-TYPE.EXPAND.7 MISC-TYPE.EXPAND.8
+ MISC-TYPES.SIZEOF.PTRDIFF MISC-TYPES.SIZEOF.SIZE MISC-TYPES.SIZEOF.OFFSET
+ MISC-TYPES.SIZEOF.UINTPTR MISC-TYPES.SIZEOF.INTPTR FOREIGN-SYMBOL-POINTER.1
+ FOREIGN-SYMBOL-POINTER.2 LIBRARY.ERROR.1 LIBRARY.T-CLAUSE LIBRARY.ERROR.2
+ LIBRARY.ERROR.3 SHAREABLE-VECTOR.1 SHAREABLE-VECTOR.2 SHAREABLE-VECTOR.UINT8
+ SHAREABLE-VECTOR.UINT16 SHAREABLE-VECTOR.UINT32 FOREIGN-TYPE-SIZE.INLINE.INT
+ FOREIGN-TYPE-SIZE.INLINE.UINT32 FOREIGN-TYPE-SIZE.INLINE.PTRDIFF
+ FOREIGN-TYPE-SIZE.INLINE.SIZE FOREIGN-TYPE-SIZE.INLINE.OFFSET
+ FOREIGN-TYPE-SIZE.INLINE.UINTPTR FOREIGN-TYPE-SIZE.INLINE.INTPTRWARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/package.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/package-tmp3I8CEEQY.fasl
+; compilation finished in 0:00:00.001
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example__wrapper-tmpA3RHFLWZ.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -fPIC -I/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/ /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example__wrapper.c
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example.so -shared -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example__wrapper.o
+; compiling file "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example.processed-wrapper-file" (written 31 DEC 2026 04:44:20 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/wrapper-example-tmpYZIB7VXO.fasl
+; compilation finished in 0:00:00.008
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel-tmpR8PK79V8.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -std=gnu99 -fno-pie -fPIC -I/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/ /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel.c
+/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel.c: In function ‘main’:
+/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel.c:21:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   21 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+; cc -o /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel-tmpN1ZVB1HZ -g -Wl,--export-dynamic -no-pie /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel.o
+; /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example__grovel.grovel-tmp.lisp
+; compiling file "/home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example.processed-grovel-file" (written 31 DEC 2026 04:44:20 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/grovel-example-tmpZGRRPISB.fasl
+; compilation finished in 0:00:00.001
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/main-example.lisp" (written 31 DEC 2026 04:44:12 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/examples/main-example-tmpFNKDE5XP.fasl
+; compilation finished in 0:00:00.004
+ TEST-ASDF-LOAD; echo test
+test
+ %INVOKE/tmp/tmpRJTU435C__grovel.c: In function ‘main’:
+/tmp/tmpRJTU435C__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp319UV2V8__grovel.c: In function ‘main’:
+/tmp/tmp319UV2V8__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp5HT23M6C__grovel.c: In function ‘main’:
+/tmp/tmp5HT23M6C__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpGOW1GC70__grovel.c: In function ‘main’:
+/tmp/tmpGOW1GC70__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8S0II570__grovel.c: In function ‘main’:
+/tmp/tmp8S0II570__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpHKCV9TP8__grovel.c: In function ‘main’:
+/tmp/tmpHKCV9TP8__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpTX7OA81T__grovel.c: In function ‘main’:
+/tmp/tmpTX7OA81T__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpO87FP9NR__grovel.c: In function ‘main’:
+/tmp/tmpO87FP9NR__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp7YCPD44Y__grovel.c: In function ‘main’:
+/tmp/tmp7YCPD44Y__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpWBK8JTS9__grovel.c: In function ‘main’:
+/tmp/tmpWBK8JTS9__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpVT5BMTA5__grovel.c: In function ‘main’:
+/tmp/tmpVT5BMTA5__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp3BPE71HR__grovel.c: In function ‘main’:
+/tmp/tmp3BPE71HR__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp49Q238TW__grovel.c: In function ‘main’:
+/tmp/tmp49Q238TW__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9ZT99EEA__grovel.c: In function ‘main’:
+/tmp/tmp9ZT99EEA__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9ZHTLHSG__grovel.c: In function ‘main’:
+/tmp/tmp9ZHTLHSG__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpU2IL9N4__grovel.c: In function ‘main’:
+/tmp/tmpU2IL9N4__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpO0LCOIDS__grovel.c: In function ‘main’:
+/tmp/tmpO0LCOIDS__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpWCAM54ZJ__grovel.c: In function ‘main’:
+/tmp/tmpWCAM54ZJ__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp4L3W83SU__grovel.c: In function ‘main’:
+/tmp/tmp4L3W83SU__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpAJ5U325P__grovel.c: In function ‘main’:
+/tmp/tmpAJ5U325P__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp5E6VIEMS__grovel.c: In function ‘main’:
+/tmp/tmp5E6VIEMS__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpCFVK1AC1__grovel.c: In function ‘main’:
+/tmp/tmpCFVK1AC1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpONTOHUJ2__grovel.c: In function ‘main’:
+/tmp/tmpONTOHUJ2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpNKVDR0J1__grovel.c: In function ‘main’:
+/tmp/tmpNKVDR0J1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp31RWPSX2__grovel.c: In function ‘main’:
+/tmp/tmp31RWPSX2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpXHL60MUV__grovel.c: In function ‘main’:
+/tmp/tmpXHL60MUV__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpKYD38Q95__grovel.c: In function ‘main’:
+/tmp/tmpKYD38Q95__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpMNC5LX5B__grovel.c: In function ‘main’:
+/tmp/tmpMNC5LX5B__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOO0K1B0C__grovel.c: In function ‘main’:
+/tmp/tmpOO0K1B0C__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpZTS6G7ND__grovel.c: In function ‘main’:
+/tmp/tmpZTS6G7ND__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ BUG-1395242/tmp/tmp5PQ00DH7__grovel.c: In function ‘main’:
+/tmp/tmp5PQ00DH7__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ GROVEL-FEATURE/tmp/tmpGJ3P31TF__grovel.c: In function ‘main’:
+/tmp/tmpGJ3P31TF__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ GROVEL-TYPES
+5 out of 352 total tests failed: DEFCFUN.BFF.1, DEFCFUN.BFF.2, FSBV.WFO, 
+   FSBV.MAKEPAIR.1, FSBV.MAKEPAIR.2.
+2 unexpected failures: DEFCFUN.BFF.1, DEFCFUN.BFF.2.
+;;; running tests (compiled)
+Doing 352 pending tests of 352 tests total.
+ FUNCALL.CHAR FUNCALL.INT.1 FUNCALL.INT.2 FUNCALL.LONG FUNCALL.UNDERSCORE-TWIN
+ FUNCALL.LONG-LONG FUNCALL.UNSIGNED-LONG-LONG FUNCALL.FLOAT FUNCALL.DOUBLE
+ FUNCALL.STRING.1 FUNCALL.STRING.2 FUNCALL.STRING.3 FUNCALL.VARARGS.NOSTDLIB
+ FUNCALL.VARARGS.CHAR FUNCALL.VARARGS.INT FUNCALL.VARARGS.LONG
+ FUNCALL.VARARGS.INTS FUNCALL.VARARGS.DOUBLE FUNCALL.VARARGS.STRING
+ FUNCALL.DOUBLE26 FUNCALL.FLOAT26 FUNCALL.F-S-P.1 FUNCALL.NIL-SKIP
+ FUNCALL.POINTER-NOT-NIL DEFCFUN.PARSE-NAME-AND-OPTIONS.1
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.2 DEFCFUN.PARSE-NAME-AND-OPTIONS.3
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.4 DEFCFUN.PARSE-NAME-AND-OPTIONS.5
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.6 DEFCFUN.PARSE-NAME-AND-OPTIONS.7
+ DEFCFUN.PARSE-NAME-AND-OPTIONS.8 TRANSLATE-UNDERSCORE-SEPARATED-NAME.TO-SYMBOL
+ TRANSLATE-UNDERSCORE-SEPARATED-NAME.TO-STRING
+ TRANSLATE-CAMELCASE-NAME.TO-SYMBOL TRANSLATE-CAMELCASE-NAME.TO-STRING
+ TRANSLATE-CAMELCASE-NAME.TO-STRING-UPPER
+ TRANSLATE-CAMELCASE-NAME.TO-SYMBOL-SPECIAL
+ TRANSLATE-CAMELCASE-NAME.TO-STRING-SPECIAL TRANSLATE-NAME-FROM-FOREIGN.FUNCTION
+ TRANSLATE-NAME-FROM-FOREIGN.VAR TRANSLATE-NAME-TO-FOREIGN.FUNCTION
+ TRANSLATE-NAME-TO-FOREIGN.VAR DEFCFUN.CHAR DEFCFUN.DOCSTRING DEFCFUN.INT
+ DEFCFUN.LONG DEFCFUN.LONG-LONG DEFCFUN.UNSIGNED-LONG-LONG DEFCFUN.FLOAT
+ DEFCFUN.DOUBLE DEFCFUN.STRING.1 DEFCFUN.STRING.2 DEFCFUN.STRING.3
+ DEFCFUN.NOARGS DEFCFUN.NOOP DEFCFUN.VARARGS.NOSTDLIB DEFCFUN.VARARGS.DOCSTRINGS
+ DEFCFUN.VARARGS.CHAR DEFCFUN.VARARGS.SHORT DEFCFUN.VARARGS.INT
+ DEFCFUN.VARARGS.LONG DEFCFUN.VARARGS.FLOAT DEFCFUN.VARARGS.DOUBLE
+ DEFCFUN.VARARGS.STRING
+Test DEFCFUN.BFF.1 failed
+Form: (SUM-127-NO-LL 1442906394 520035521 -4715 50335 -13557.0 -30892.0d0
+                     24061483 -23737.0 22 2348 4986 104895680 8073.0d0
+                     -571698147 102484400 (MAKE-POINTER 507907275) 12733353
+                     7824 -1275845284 13602.0 (MAKE-POINTER 286958390) -8042.0
+                     -773681663 -1289932452 31199 -154985357 -170994216
+                     16845.0d0 177 218969221 2794350893 6068863 26327 127699339
+                     (MAKE-POINTER 184352771) 18512.0d0 -12345.0d0 -179853040
+                     -19981 37268 -792845398 116 -1084653028 50494
+                     (MAKE-POINTER 2105239646) -1710519651 1557813312 2839.0d0
+                     90 180 30580.0 -532698978 8623 9537.0d0 -10882 54
+                     184357206 14929.0 -8190.0 -25615.0
+                     (MAKE-POINTER 235310526) (MAKE-POINTER 220476977) 7476055
+                     1576685 -117 -11781 31479 23282640 (MAKE-POINTER 8627281)
+                     -17834.0 10391.0d0 -1904504370 114393659 -17062 637873619
+                     16078 -891210259 8107 0 760.0d0 -21268 104 14133.0 10
+                     588598141 310.0d0 20 1351785456 16159552 -10121.0d0 -25866
+                     24821 68232851 60 -24132.0 -1660411658 13387.0 -786516668
+                     -499825680 -1128144619 111849719 2746091587 -2 95 14488
+                     326328135 64781 18204 150716680 -703859275 103 16809.0d0
+                     852235610 -43 21088 242356110 324325428 -22380 23 24814.0
+                     (MAKE-POINTER 40362014) -14322.0d0 -1864262539 523684371
+                     -21 49995 -29175.0)
+Expected value: 796447501
+Actual value: 796448525.
+Test DEFCFUN.BFF.2 failed
+Form: (SUM-127 (MAKE-POINTER 2746181372) (MAKE-POINTER 177623060) -32334.0
+               3158055028 (MAKE-POINTER 242315091) 4288001754991016425
+               -21047.0d0 287.0d0 18722 243379286 -8677366518541007140
+               581399424 -13872 4240394881 1353358999 226 969197676 -26207.0d0
+               6484 11150 1241680089902988480 106068320 61865 2253
+               (MAKE-POINTER 866809333) -31613 35616 11715 1393601698
+               8940888681199591845 (MAKE-POINTER 1524606024) 805638893
+               3315410736 3432596795 (MAKE-POINTER 1490355706)
+               696175657106383698 -25438.0 1294381547 26724
+               (MAKE-POINTER 3196569545) 2506913373410783697
+               -4405955718732597856 4075932032 3224670123 2183829215657835866
+               1318320964 -22 -3786.0d0 -2017024146 1579225515 -626617701 -1456
+               (MAKE-POINTER 3561444187) 395687791 1968033632506257320
+               -1847773261 48853 142937735275669133 -17974.0
+               (MAKE-POINTER 2791749948) -14140.0 2707 3691328585 3306.0
+               1132012981 303633191773289330 (MAKE-POINTER 981183954) 9114.0d0
+               8664374572369470 -19013.0d0 -10288.0d0 -3679345119891954339
+               (MAKE-POINTER 3538786709) 23761 -154264605
+               (MAKE-POINTER 2694396308) 7023 997.0d0 1009561368 241
+               (MAKE-POINTER 2612292671) 48 1431872408 -32675.0d0
+               (MAKE-POINTER 1587599336) 958916472 -9857.0d0 111 -14370.0d0
+               -7308 -967514912 488790941 2146978095 -24111.0d0 13711 86681861
+               717987770 111 1013402998690933877 17234.0d0 -8772.0 3959216275
+               -8711 (MAKE-POINTER 3142780851) 9480.0 -3820453146461186120
+               1616574376 -3336232268263990050 -1906114671562979758 -27925.0d0
+               9695970875869913114 27033.0d0 1096518219 -12 104 3392025403
+               -27911 60 89 509297051 -533066551 29158.0 110 54 -9802.0d0
+               593950442165910888 -79)
+Expected value: 7758614658402721936
+Actual value: 7758614658402722704.
+ DEFCFUN.UNDEFINED DEFCFUN.DOUBLE26 DEFCFUN.FLOAT26 DEFCFUN.UNDERSCORE-TWIN
+ CALLBACKS.CHAR CALLBACKS.UNSIGNED-CHAR CALLBACKS.SHORT CALLBACKS.UNSIGNED-SHORT
+ CALLBACKS.INT CALLBACKS.UNSIGNED-INT CALLBACKS.LONG CALLBACKS.UNSIGNED-LONG
+ CALLBACKS.LONG-LONG CALLBACKS.UNSIGNED-LONG-LONG CALLBACKS.FLOAT
+ CALLBACKS.DOUBLE CALLBACKS.POINTER CALLBACKS.STRING
+ CALLBACKS.STRING-NOT-DOCSTRING CALLBACKS.NIL-FOR-NULL CALLBACKS.QSORT
+ CALLBACKS.VOID CALLBACKS.FUNCALL.1 CALLBACKS.FUNCALL.2 CALLBACKS.BFF.1
+ CALLBACKS.BFF.2 CALLBACKS.NON-EXISTANT CALLBACKS.DOUBLE26
+ CALLBACKS.DOUBLE26.FUNCALL CALLBACKS.FLOAT26 CALLBACKS.FLOAT26.FUNCALL
+ CALLBACKS.UNINTERNED FOREIGN-GLOBALS.REF.CHAR FOREIGN-GLOBALS.REF.UNSIGNED-CHAR
+ FOREIGN-GLOBALS.REF.SHORT FOREIGN-GLOBALS.REF.UNSIGNED-SHORT
+ FOREIGN-GLOBALS.REF.INT FOREIGN-GLOBALS.REF.UNSIGNED-INT
+ FOREIGN-GLOBALS.REF.LONG FOREIGN-GLOBALS.REF.UNSIGNED-LONG
+ FOREIGN-GLOBALS.REF.FLOAT FOREIGN-GLOBALS.REF.DOUBLE
+ FOREIGN-GLOBALS.REF.POINTER FOREIGN-GLOBALS.REF.STRING
+ FOREIGN-GLOBALS.REF.LONG-LONG FOREIGN-GLOBALS.REF.UNSIGNED-LONG-LONG
+ FOREIGN-GLOBALS.SET.INT FOREIGN-GLOBALS.SET.STRING
+ FOREIGN-GLOBALS.SET.LONG-LONG FOREIGN-GLOBALS.GET-VAR-POINTER.1
+ FOREIGN-GLOBALS.GET-VAR-POINTER.2 FOREIGN-GLOBALS.REF.UPPERCASEINT1
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT1 FOREIGN-GLOBALS.REF.MIXEDCASEINT1
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT1 FOREIGN-GLOBALS.REF.UPPERCASEINT2
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT2 FOREIGN-GLOBALS.REF.MIXEDCASEINT2
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT2 FOREIGN-GLOBALS.REF.UPPERCASEINT3
+ FOREIGN-GLOBALS.REF.UPPER-CASE-INT3 FOREIGN-GLOBALS.REF.MIXEDCASEINT3
+ FOREIGN-GLOBALS.REF.MIXED-CASE-INT3 FOREIGN-GLOBALS.SYMBOL-NAME
+ FOREIGN-GLOBALS.CANARY.1 FOREIGN-GLOBALS.CANARY.2 FOREIGN-GLOBALS.READ-ONLY.1
+ DEFCVAR.DOCSTRING FOREIGN-GLOBALS.UNDEFINED.1 FOREIGN-GLOBALS.UNDERSCORE-TWIN
+ FOREIGN-GLOBALS.ERROR.1 DEREF.CHAR DEREF.UNSIGNED-CHAR DEREF.SHORT
+ DEREF.UNSIGNED-SHORT DEREF.INT DEREF.UNSIGNED-INT DEREF.LONG
+ DEREF.UNSIGNED-LONG DEREF.LONG-LONG DEREF.UNSIGNED-LONG-LONG DEREF.FLOAT.1
+ DEREF.FLOAT.2 DEREF.FLOAT.3 DEREF.DOUBLE.1 DEREF.DOUBLE.2 DEREF.DOUBLE.3
+ DEREF.POINTER.NULL LISP-STRING-TO-FOREIGN.EMPTY WITH-FOREIGN-POINTER.EVALX2
+ WITH-FOREIGN-POINTER.CONSTANT-SIZE MEM-REF.LEFT-TO-RIGHT %MEM-REF.LEFT-TO-RIGHT
+ %MEM-SET.LEFT-TO-RIGHT MEM-AREF.EVAL-TYPE-X2 MEM-AREF.LEFT-TO-RIGHT
+ MEM-REF.NESTED MEM-AREF.NESTED MEM-AREF.BARE-STRUCT DEREF.AGGREGATE
+ DEREF.ARRAY-OF-AGGREGATES POINTER.1 POINTER.2; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ POINTER.NULL
+ FOREIGN-POINTER-TYPE.NIL MAKE-POINTER.HIGH INC-POINTER.ZERO FOREIGN-ALLOC.1
+ FOREIGN-ALLOC.2 FOREIGN-ALLOC.3 FOREIGN-ALLOC.4 FOREIGN-ALLOC.5 FOREIGN-ALLOC.6
+ FOREIGN-ALLOC.7 FOREIGN-ALLOC.8 FOREIGN-ALLOC.9 FOREIGN-ALLOC.10
+ DEREF.NONCONST.CHAR DEREF.NONCONST.UNSIGNED-CHAR DEREF.NONCONST.SHORT
+ DEREF.NONCONST.UNSIGNED-SHORT DEREF.NONCONST.INT DEREF.NONCONST.UNSIGNED-INT
+ DEREF.NONCONST.LONG DEREF.NONCONST.UNSIGNED-LONG DEREF.NONCONST.LONG-LONG
+ DEREF.NONCONST.UNSIGNED-LONG-LONG DEREF.NONCONST.FLOAT.1 DEREF.NONCONST.FLOAT.2
+ DEREF.NONCONST.FLOAT.3 DEREF.NONCONST.DOUBLE.1 DEREF.NONCONST.DOUBLE.2
+ DEREF.NONCONST.DOUBLE.3 MEM-REF.RT.1 MEM-REF.RT.2 INCF-POINTER.1 INCF-POINTER.2
+ POINTERP.1 POINTERP.2 POINTERP.3 POINTERP.4 POINTERP.5 POINTERP.6
+ MEM-REF.SETF.1 MEM-REF.SETF.2; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ POINTER-EQ.NON-POINTERS.1; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+
+ POINTER-EQ.NON-POINTERS.2; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ NULL-POINTER-P.NON-POINTER.1; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+
+ NULL-POINTER-P.NON-POINTER.2; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+ NULL-POINTER-P.NON-POINTER.3
+ STRING.CONVERSION.BASIC STRING.CONVERSION.BASIC.2 STRING.ENCODING.ASCII
+ STRING.ENCODING.UTF-16LE.BASIC STRING.ENCODING.UTF-16BE.BASIC
+ STRING.SHORT-WRITE.1 STRING.ENCODING.UTF-8.BASIC STRING.ENCODINGS.ALL.BASIC
+ STRING.ENCODINGS.DEFAULT ARRAY.FOREIGN-TO-LISP.BASIC
+ ARRAY.FOREIGN-TO-LISP.ADJUSTABLE ARRAY.FOREIGN-TO-LISP.DISPLACED
+ ARRAY.FOREIGN-TO-LISP.SPECIALIZED STRUCT.1 STRUCT.2 STRUCT.3 STRUCT.4
+ STRUCT.NAMES STRUCT.5 STRUCT.STRING.1 STRUCT.STRING.2 STRUCT.ALIGNMENT.1
+ STRUCT.ALIGNMENT.2 STRUCT.ALIGNMENT.3 STRUCT.ALIGNMENT.4 STRUCT.ALIGNMENT.5
+ STRUCT.ALIGNMENT.6 STRUCT.ALIGNMENT.7 STRUCT.NESTED-SETF STRUCT.ALIGNMENT.8
+ STRUCT-WRAPPER.1 STRUCT-WRAPPER.2 STRUCT.UNPARSE.1 STRUCT.CANONICALIZE.1
+ STRUCT.CANONICALIZE.2 STRUCT-VALUES.TRANSLATION.1
+ STRUCT-VALUES.TRANSLATION.MEM-REF.1 STRUCT-VALUES.TRANSLATION.MEM-AREF.1
+ STRUCT-VALUES-DEFAULT.TRANSLATION.MEM-REF.1
+ STRUCT-VALUES-DEFAULT.TRANSLATION.MEM-REF.2 STRUCT-VALUES.FN.1
+ STRUCT-VALUES.FN.2 BARE-STRUCT-TYPES.1 BARE-STRUCT-TYPES.2
+ OLD-STYLE-STRUCT-ACCESS NEW-STYLE-STRUCT-ACCESS SET-AGGREGATE-STRUCT-SLOT
+ SET-AGGREGATE-STRUCT-SLOT.ACC STRUCT.WITH-FOREIGN-SLOTS.1
+ STRUCT.WITH-FOREIGN-SLOTS.2 STRUCT.WITH-FOREIGN-SLOTS.3 STRUCT.OFFSET.1
+ STRUCT.OFFSET.2 UNION.1 ENUM.1 ENUM.2 ENUM.3 ENUM.TYPEDEF.1 ENUM.TYPEDEF.2
+ ENUM.SIZE ENUM.SIZE.MEMBERS ENUM.SIZE.ERROR-WHEN-TOO-LARGE ENUM.DOUBLE
+ ENUM.UNDECLARED BITFIELD.1 BITFIELD.2 BITFIELD.2.OUTLIER BITFIELD.3 BITFIELD.4
+ BITFIELD.4B BITFIELD.TRANSLATORS FSBV.1
+Test FSBV.WFO failed
+Form: (WITH-FOREIGN-OBJECT (ARG '(:STRUCT STRUCT-PAIR))
+        (CONVERT-INTO-FOREIGN-MEMORY '(40 . 2) '(:STRUCT STRUCT-PAIR) ARG)
+        (SUMPAIR ARG))
+Expected value: 42
+Actual value: #<TYPE-ERROR expected-type: LIST
+                           datum: #.(SB-SYS:INT-SAP #XFFFFC2FDADE0)>.
+ FSBV.2
+Test FSBV.MAKEPAIR.1 failed
+Form: (MAKEPAIR NIL)
+Expected value: (-127 . 43)
+Actual value: #<TYPE-ERROR expected-type: SB-SYS:SYSTEM-AREA-POINTER datum: 0>.
+Test FSBV.MAKEPAIR.2 failed
+Form: (MAKEPAIR T)
+Expected value: (-127 . 42)
+Actual value: #<TYPE-ERROR expected-type: SB-SYS:SYSTEM-AREA-POINTER datum: 1>.
+ FSBV.3 FSBV.4 FSBV.5 FSBV.RETURN-A-POINTER FSBV.6 FSBV.7 FSBV.8
+ FSBV.STRUCT-BITFIELD.0 FSBV.STRUCT-BITFIELD.1 FSBV.STRUCT-BITFIELD.2
+ FSBV.STRUCT-BITFIELD.3 FSBV.NOARGS-WITH-TYPEDEF FSBV.RETURN-VALUE-TYPEDEF
+ MISC-TYPES.STRING+PTR MISC-TYPES.BOOLEAN.1 MISC-TYPES.SIZEOF.BOOL
+ MISC-TYPES.BOOL.CONVERT-TO-FOREIGN.MEM MISC-TYPES.BOOL.CONVERT-TO-FOREIGN.CALL
+ MISC-TYPES.BOOL.CONVERT-FROM-FOREIGN.MEM
+ MISC-TYPES.BOOL.CONVERT-FROM-FOREIGN.CALL MISC-TYPES.BOOLEAN.2
+ MISC-TYPES.WRAPPER MISC-TYPES.SIZED-INTS MISC-TYPES.EXPAND.1
+ MISC-TYPES.EXPAND.2 MISC-TYPES.EXPAND.3 MISC-TYPES.EXPAND.4 MISC-TYPES.EXPAND.5
+ MISC-TYPES.EXPAND.6 MISC-TYPE.EXPAND.7 MISC-TYPE.EXPAND.8
+ MISC-TYPES.SIZEOF.PTRDIFF MISC-TYPES.SIZEOF.SIZE MISC-TYPES.SIZEOF.OFFSET
+ MISC-TYPES.SIZEOF.UINTPTR MISC-TYPES.SIZEOF.INTPTR FOREIGN-SYMBOL-POINTER.1
+ FOREIGN-SYMBOL-POINTER.2 LIBRARY.ERROR.1 LIBRARY.T-CLAUSE LIBRARY.ERROR.2
+ LIBRARY.ERROR.3 SHAREABLE-VECTOR.1 SHAREABLE-VECTOR.2 SHAREABLE-VECTOR.UINT8
+ SHAREABLE-VECTOR.UINT16 SHAREABLE-VECTOR.UINT32 FOREIGN-TYPE-SIZE.INLINE.INT
+ FOREIGN-TYPE-SIZE.INLINE.UINT32 FOREIGN-TYPE-SIZE.INLINE.PTRDIFF
+ FOREIGN-TYPE-SIZE.INLINE.SIZE FOREIGN-TYPE-SIZE.INLINE.OFFSET
+ FOREIGN-TYPE-SIZE.INLINE.UINTPTR FOREIGN-TYPE-SIZE.INLINE.INTPTRWARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+ TEST-ASDF-LOAD; echo test
+test
+ %INVOKE/tmp/tmpP07HWIXP__grovel.c: In function ‘main’:
+/tmp/tmpP07HWIXP__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpK8OFNZFV__grovel.c: In function ‘main’:
+/tmp/tmpK8OFNZFV__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpEID7NJG3__grovel.c: In function ‘main’:
+/tmp/tmpEID7NJG3__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpQC4TENAZ__grovel.c: In function ‘main’:
+/tmp/tmpQC4TENAZ__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp86K6JU7V__grovel.c: In function ‘main’:
+/tmp/tmp86K6JU7V__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpDVKOEP6R__grovel.c: In function ‘main’:
+/tmp/tmpDVKOEP6R__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpUA03GLW1__grovel.c: In function ‘main’:
+/tmp/tmpUA03GLW1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpLBWGBOTB__grovel.c: In function ‘main’:
+/tmp/tmpLBWGBOTB__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOVHYA3BO__grovel.c: In function ‘main’:
+/tmp/tmpOVHYA3BO__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9EEV8FN4__grovel.c: In function ‘main’:
+/tmp/tmp9EEV8FN4__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8K51P1O1__grovel.c: In function ‘main’:
+/tmp/tmp8K51P1O1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpJD9SCIW3__grovel.c: In function ‘main’:
+/tmp/tmpJD9SCIW3__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp5KE6HXAY__grovel.c: In function ‘main’:
+/tmp/tmp5KE6HXAY__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpID7X8UGC__grovel.c: In function ‘main’:
+/tmp/tmpID7X8UGC__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpV4YWE7CS__grovel.c: In function ‘main’:
+/tmp/tmpV4YWE7CS__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8N0WO2QA__grovel.c: In function ‘main’:
+/tmp/tmp8N0WO2QA__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp2L2R3A8M__grovel.c: In function ‘main’:
+/tmp/tmp2L2R3A8M__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp3E37X9HX__grovel.c: In function ‘main’:
+/tmp/tmp3E37X9HX__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp68FKQK8H__grovel.c: In function ‘main’:
+/tmp/tmp68FKQK8H__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp11AFZINB__grovel.c: In function ‘main’:
+/tmp/tmp11AFZINB__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8MQVZGT__grovel.c: In function ‘main’:
+/tmp/tmp8MQVZGT__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpRHTB3TH1__grovel.c: In function ‘main’:
+/tmp/tmpRHTB3TH1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8COQHEZO__grovel.c: In function ‘main’:
+/tmp/tmp8COQHEZO__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpQSC8Z7I4__grovel.c: In function ‘main’:
+/tmp/tmpQSC8Z7I4__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpPO1KM2UM__grovel.c: In function ‘main’:
+/tmp/tmpPO1KM2UM__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpSFHGUSI2__grovel.c: In function ‘main’:
+/tmp/tmpSFHGUSI2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpFHSB04A0__grovel.c: In function ‘main’:
+/tmp/tmpFHSB04A0__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpXFTEJBZU__grovel.c: In function ‘main’:
+/tmp/tmpXFTEJBZU__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpSLELCKLF__grovel.c: In function ‘main’:
+/tmp/tmpSLELCKLF__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpVZ9V8GEH__grovel.c: In function ‘main’:
+/tmp/tmpVZ9V8GEH__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ BUG-1395242/tmp/tmpQNILNMER__grovel.c: In function ‘main’:
+/tmp/tmpQNILNMER__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ GROVEL-FEATURE/tmp/tmp4M6Z7O9T__grovel.c: In function ‘main’:
+/tmp/tmp4M6Z7O9T__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+ GROVEL-TYPES
+5 out of 352 total tests failed: DEFCFUN.BFF.1, DEFCFUN.BFF.2, FSBV.WFO, 
+   FSBV.MAKEPAIR.1, FSBV.MAKEPAIR.2.
+2 unexpected failures: DEFCFUN.BFF.1, DEFCFUN.BFF.2.
+
+Overall unexpected failures: 
+  DEFCFUN.BFF.2
+  DEFCFUN.BFF.1
+  DEFCFUN.BFF.2
+  DEFCFUN.BFF.1
+; in:
+;      LET* ((CFFI-TESTS::THIS
+;         #P"/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/grovel.lisp")
+;        (CFFI-TESTS::INCLUDE-DIR
+;         (UIOP/FILESYSTEM:NATIVE-NAMESTRING
+;          (MAKE-PATHNAME :DIRECTORY (PATHNAME-DIRECTORY CFFI-TESTS::THIS)))))
+;     (EQL (CADDR CFFI-TESTS::ARR-TYPE) CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+
+;     (EQL CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH 64)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+; 
+; compilation unit finished
+;   Undefined variable:
+;     CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+;   caught 14 WARNING conditions
+;   caught 6 STYLE-WARNING conditions
+;   printed 243 notes
+; 1572 symbols found by name

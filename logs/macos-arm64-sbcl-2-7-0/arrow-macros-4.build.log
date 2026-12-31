@@ -1,0 +1,58 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/arrow-macros-4.stage:
+writing 2048 bytes from the static space at 0x7000200000
+writing 0 bytes from the fixedobj space at 0x7000300000
+writing 43712512 bytes from the dynamic space at 0x8003000000
+writing 3600 bytes from the read-only space at 0x7000000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 23287 components
+; polaroid: 21215 of them now share one saying nothing
+; polaroid: pass 1: 464 generic functions and 753 classes alive, 988 more methods
+; polaroid: pass 2: 531 generic functions and 783 classes alive, 142 more methods
+; polaroid: pass 3: 585 generic functions and 820 classes alive, 122 more methods
+; polaroid: pass 4: 593 generic functions and 822 classes alive, 17 more methods
+; polaroid: pass 5: 640 generic functions and 824 classes alive, 71 more methods
+; polaroid: pass 6: 670 generic functions and 827 classes alive, 57 more methods
+; polaroid: pass 7: 692 generic functions and 830 classes alive, 26 more methods
+; polaroid: pass 8: 792 generic functions and 850 classes alive, 131 more methods
+; polaroid: pass 9: 804 generic functions and 868 classes alive, 31 more methods
+; polaroid: pass 10: 806 generic functions and 868 classes alive, 2 more methods
+; polaroid: pass 11: 807 generic functions and 868 classes alive, 1 more methods
+; polaroid: pass 12: 807 generic functions and 868 classes alive, 0 more methods
+; polaroid: removed 502 methods
+; polaroid: round 1 dropped 13520 symbols and 3066 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept the evaluator: (LABELS ARROW-MACROS-TEST::%TEST-NESTED-DIAMOND-WAND-SCOPE-TEST :IN "/Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/arrow-macros-20241012-git/arrow-macros-test.fasl") calls MACROEXPAND-1 and (LABELS ARROW-MACROS-TEST::%TEST-NESTED-DIAMOND-WAND-TEST5 :IN "/Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/arrow-macros-20241012-git/arrow-macros-test.fasl") calls MACROEXPAND-1, and 4 more
+; polaroid: worked out dispatch for 267618 cases and 30 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3688 of its functions
+; polaroid: stripped the debug info of 18670 components
+; polaroid: 17356 of them now share one saying nothing
+; polaroid: forgot the slots of 364 structure classes
+; polaroid: pass 1: 512 generic functions and 697 classes alive, 1069 more methods
+; polaroid: pass 2: 608 generic functions and 760 classes alive, 206 more methods
+; polaroid: pass 3: 633 generic functions and 783 classes alive, 52 more methods
+; polaroid: pass 4: 636 generic functions and 783 classes alive, 5 more methods
+; polaroid: pass 5: 677 generic functions and 784 classes alive, 61 more methods
+; polaroid: pass 6: 707 generic functions and 787 classes alive, 57 more methods
+; polaroid: pass 7: 729 generic functions and 790 classes alive, 26 more methods
+; polaroid: pass 8: 799 generic functions and 809 classes alive, 100 more methods
+; polaroid: pass 9: 806 generic functions and 809 classes alive, 7 more methods
+; polaroid: pass 10: 807 generic functions and 809 classes alive, 1 more methods
+; polaroid: pass 11: 807 generic functions and 809 classes alive, 0 more methods
+; polaroid: removed 4 methods
+; polaroid: round 1 dropped 5413 symbols and 262 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

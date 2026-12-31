@@ -1,0 +1,137 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+Running test suite SPLIT-SEQUENCE
+ Running test SPLIT-SEQUENCE.0.VECTOR .
+ Running test SPLIT-SEQUENCE.0.LIST .
+ Running test SPLIT-SEQUENCE.0.ESEQ .
+ Running test SPLIT-SEQUENCE.1.VECTOR .
+ Running test SPLIT-SEQUENCE.1.LIST .
+ Running test SPLIT-SEQUENCE.1.ESEQ .
+ Running test SPLIT-SEQUENCE.2.VECTOR .
+ Running test SPLIT-SEQUENCE.2.LIST .
+ Running test SPLIT-SEQUENCE.2.ESEQ .
+ Running test SPLIT-SEQUENCE.3.VECTOR .
+ Running test SPLIT-SEQUENCE.3.LIST .
+ Running test SPLIT-SEQUENCE.3.ESEQ .
+ Running test SPLIT-SEQUENCE.4.VECTOR .
+ Running test SPLIT-SEQUENCE.4.LIST .
+ Running test SPLIT-SEQUENCE.4.ESEQ .
+ Running test SPLIT-SEQUENCE.5.VECTOR .
+ Running test SPLIT-SEQUENCE.5.LIST .
+ Running test SPLIT-SEQUENCE.5.ESEQ .
+ Running test SPLIT-SEQUENCE.6.VECTOR .
+ Running test SPLIT-SEQUENCE.6.LIST .
+ Running test SPLIT-SEQUENCE.6.ESEQ .
+ Running test SPLIT-SEQUENCE.7.VECTOR .
+ Running test SPLIT-SEQUENCE.7.LIST .
+ Running test SPLIT-SEQUENCE.7.ESEQ .
+ Running test SPLIT-SEQUENCE.8.VECTOR .
+ Running test SPLIT-SEQUENCE.8.LIST .
+ Running test SPLIT-SEQUENCE.8.ESEQ .
+ Running test SPLIT-SEQUENCE.9.VECTOR .
+ Running test SPLIT-SEQUENCE.9.LIST .
+ Running test SPLIT-SEQUENCE.9.ESEQ .
+ Running test SPLIT-SEQUENCE.10.VECTOR .
+ Running test SPLIT-SEQUENCE.10.LIST .
+ Running test SPLIT-SEQUENCE.10.ESEQ .
+ Running test SPLIT-SEQUENCE.11.VECTOR .
+ Running test SPLIT-SEQUENCE.11.LIST .
+ Running test SPLIT-SEQUENCE.11.ESEQ .
+ Running test SPLIT-SEQUENCE.12.VECTOR .
+ Running test SPLIT-SEQUENCE.12.LIST .
+ Running test SPLIT-SEQUENCE.12.ESEQ .
+ Running test SPLIT-SEQUENCE.13.VECTOR .
+ Running test SPLIT-SEQUENCE.13.LIST .
+ Running test SPLIT-SEQUENCE.13.ESEQ .
+ Running test SPLIT-SEQUENCE.14.VECTOR .
+ Running test SPLIT-SEQUENCE.14.LIST .
+ Running test SPLIT-SEQUENCE.14.ESEQ .
+ Running test SPLIT-SEQUENCE.15.VECTOR .
+ Running test SPLIT-SEQUENCE.15.LIST .
+ Running test SPLIT-SEQUENCE.15.ESEQ .
+ Running test SPLIT-SEQUENCE.16.VECTOR .
+ Running test SPLIT-SEQUENCE.16.LIST .
+ Running test SPLIT-SEQUENCE.16.ESEQ .
+ Running test SPLIT-SEQUENCE.17.VECTOR .
+ Running test SPLIT-SEQUENCE.17.LIST .
+ Running test SPLIT-SEQUENCE.17.ESEQ .
+ Running test SPLIT-SEQUENCE.18.VECTOR .
+ Running test SPLIT-SEQUENCE.18.LIST .
+ Running test SPLIT-SEQUENCE.18.ESEQ .
+ Running test SPLIT-SEQUENCE.19.VECTOR .
+ Running test SPLIT-SEQUENCE.19.LIST .
+ Running test SPLIT-SEQUENCE.19.ESEQ .
+ Running test SPLIT-SEQUENCE.20.VECTOR .
+ Running test SPLIT-SEQUENCE.20.LIST .
+ Running test SPLIT-SEQUENCE.20.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.1.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.1.LIST .
+ Running test SPLIT-SEQUENCE-IF.1.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.2.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.2.LIST .
+ Running test SPLIT-SEQUENCE-IF.2.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.3.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.3.LIST .
+ Running test SPLIT-SEQUENCE-IF.3.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.4.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.4.LIST .
+ Running test SPLIT-SEQUENCE-IF.4.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.5.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.5.LIST .
+ Running test SPLIT-SEQUENCE-IF.5.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.6.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.6.LIST .
+ Running test SPLIT-SEQUENCE-IF.6.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.7.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.7.LIST .
+ Running test SPLIT-SEQUENCE-IF.7.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.8.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.8.LIST .
+ Running test SPLIT-SEQUENCE-IF.8.ESEQ .
+ Running test SPLIT-SEQUENCE-IF.9.VECTOR .
+ Running test SPLIT-SEQUENCE-IF.9.LIST .
+ Running test SPLIT-SEQUENCE-IF.9.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.1.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.1.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.1.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.2.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.2.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.2.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.3.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.3.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.3.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.4.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.4.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.4.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.5.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.5.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.5.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.6.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.6.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.6.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.7.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.7.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.7.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.8.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.8.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.8.ESEQ .
+ Running test SPLIT-SEQUENCE-IF-NOT.9.VECTOR .
+ Running test SPLIT-SEQUENCE-IF-NOT.9.LIST .
+ Running test SPLIT-SEQUENCE-IF-NOT.9.ESEQ .
+ Running test SPLIT-SEQUENCE.START-END-ERROR ........
+ Running test SPLIT-SEQUENCE.TEST-PROVIDED ...........
+ Running test SPLIT-SEQUENCE.COVER ..
+ Running test SPLIT-SEQUENCE.CHECK-BOUNDS ..
+ Running test SPLIT-SEQUENCE.FUZZ .
+ Did 141 checks.
+    Pass: 141 (100%)
+    Skip: 0 ( 0%)
+    Fail: 0 ( 0%)
+
+; 7 symbols found by name

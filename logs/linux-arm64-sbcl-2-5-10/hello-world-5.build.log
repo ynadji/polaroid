@@ -1,0 +1,42 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/hello-world-5.stage:
+writing 6000 bytes from the static space at 0x2f0100000
+writing 29097984 bytes from the dynamic space at 0x1000000000
+writing 8607312 bytes from the read-only space at 0xfff7c0000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 20516 components
+; polaroid: 20509 of them now share one saying nothing
+; polaroid: pass 1: 321 generic functions and 696 classes alive, 767 more methods
+; polaroid: pass 2: 334 generic functions and 707 classes alive, 31 more methods
+; polaroid: pass 3: 334 generic functions and 707 classes alive, 0 more methods
+; polaroid: removed 531 methods
+; polaroid: round 1 dropped 11719 symbols and 2665 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: worked out dispatch for 123312 cases and 4 constructors
+; polaroid: froze 17 generic functions
+; polaroid: replaced the compiler by the interpreter and undefined 3615 of its functions
+; polaroid: stripped the debug info of 16494 components
+; polaroid: 16487 of them now share one saying nothing
+; polaroid: forgot the slots of 349 structure classes
+; polaroid: pass 1: 314 generic functions and 625 classes alive, 754 more methods
+; polaroid: pass 2: 326 generic functions and 634 classes alive, 21 more methods
+; polaroid: pass 3: 326 generic functions and 634 classes alive, 0 more methods
+; polaroid: removed 23 methods
+; polaroid: round 1 dropped 5871 symbols and 346 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: removed the evaluator and 158 macros
+; polaroid: took CLOS out: 17 generic functions are now ordinary functions, 309 are gone
+; polaroid: round 1 dropped 2899 symbols and 589 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

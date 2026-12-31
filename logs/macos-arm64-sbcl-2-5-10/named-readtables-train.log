@@ -1,0 +1,15 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+While evaluating the form starting at line 4, column 0
+  of #P"/Users/runner/quicklisp/dists/quicklisp/software/mgl-pax-20261226-git/mgl-pax.asd":
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+
+#<TRY:TRIAL (TRY:TRY #<PACKAGE "NAMED-READTABLES-TEST">) EXPECTED-SUCCESS 0.006s ⋅58> 
+; 10 symbols found by name
