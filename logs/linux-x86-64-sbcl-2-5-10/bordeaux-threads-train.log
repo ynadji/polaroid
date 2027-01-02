@@ -1,0 +1,111 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+Running test suite BORDEAUX-THREADS
+ Running test SHOULD-HAVE-CURRENT-THREAD .
+ Running test CURRENT-THREAD-IDENTITY .
+ Running test CURRENT-THREAD-EQL .
+ Running test JOIN-THREAD-RETURN-VALUE .
+ Running test SHOULD-IDENTIFY-THREADS-CORRECTLY ...
+ Running test SHOULD-RETRIEVE-THREAD-NAME .
+ Running test INTERRUPT-THREAD .
+ Running test SHOULD-LOCK-WITHOUT-CONTENTION ..
+ Running test DEFAULT-SPECIAL-BINDINGS ....
+ Running test SHOULD-HAVE-THREAD-INTERACTION ..
+ Running test CONDITION-WAIT-TIMEOUT ..
+ Running test SEMAPHORE-SIGNAL .
+ Running test SEMAPHORE-SIGNAL-N-OF-M ..
+ Running test SEMAPHORE-WAIT-TIMEOUT ...
+ Running test SEMAPHORE-TYPED ...
+ Running test WITH-TIMEOUT-RETURN-VALUE .
+ Running test WITH-TIMEOUT-SIGNALS .
+ Running test WITH-TIMEOUT-NON-INTERFERENCE .
+ Did 31 checks.
+    Pass: 31 (100%)
+    Skip: 0 ( 0%)
+    Fail: 0 ( 0%)
+
+
+Running test suite BORDEAUX-THREADS-2
+ Running test NOT-IMPLEMENTED.WHOLE-FUNCTION ....
+ Running test NOT-IMPLEMENTED.ONE-FEATURE ....
+ Running test MAKE-THREAD.NOT-IMPLEMENTED .
+ Running test JOIN-THREAD.NOT-IMPLEMENTED .
+ Running test CURRENT-THREAD.NOT-IMPLEMENTED .
+ Running test THREAD-YIELD.NOT-IMPLEMENTED .
+ Running test ALL-THREADS.NOT-IMPLEMENTED .
+ Running test INTERRUPT-THREAD.NOT-IMPLEMENTED .
+ Running test DESTROY-THREAD.NOT-IMPLEMENTED .
+ Running test THREAD-ALIVE-P.NOT-IMPLEMENTED .
+ Running test MAKE-LOCK.NOT-IMPLEMENTED .
+ Running test ACQUIRE-LOCK.NOT-IMPLEMENTED .
+ Running test RELEASE-LOCK.NOT-IMPLEMENTED .
+ Running test WITH-LOCK-HELD.NOT-IMPLEMENTED .
+ Running test MAKE-RECURSIVE-LOCK.NOT-IMPLEMENTED .
+ Running test ACQUIRE-RECURSIVE-LOCK.NOT-IMPLEMENTED .
+ Running test RELEASE-RECURSIVE-LOCK.NOT-IMPLEMENTED .
+ Running test WITH-RECURSIVE-LOCK-HELD.NOT-IMPLEMENTED .
+ Running test JOIN-THREAD.RETURN-VALUE .
+ Running test CURRENT-THREAD.NOT-NULL .
+ Running test CURRENT-THREAD.EQL .
+ Running test CURRENT-THREAD.IDENTITY .
+ Running test CURRENT-THREAD.SPECIAL .
+ Running test CURRENT-THREAD.ERROR .
+ Running test THREADP.SHOULD-IDENTIFY-THREADS ...
+ Running test THREAD-NAME.SHOULD-RETRIEVE-THREAD-NAME .
+ Running test THREAD-NAME.ALL-STRINGS .
+ Running test DEFAULT-SPECIAL-BINDINGS.SEES-GLOBAL-BINDINGS .
+ Running test THREADS.INTERACTION ..
+ Running test ALL-THREADS.CONTAINS-THREADS .
+ Running test ALL-THREADS.CONTAINS-NEW-THREAD .
+ Running test INTERRUPT-THREAD.THROW ..
+ Running test THREAD-ALIVE-P.NEW-THREAD .
+ Running test THREAD-TERMINATION.UNWIND-PROTECT ..
+ Running test THREAD-TERMINATION.HANDLE-CONDITION .
+ Running test DESTROY-THREAD.TERMINATES ..
+ Running test JOIN-THREAD.ERROR-IF-DESTROYED .
+ Running test DESTROY-THREAD.ERROR-IF-EXITED .
+ Running test LOCK.CONSTRUCTOR ...
+ Running test ACQUIRE-LOCK.NO-CONTENTION ....
+ Running test ACQUIRE-LOCK.TRY-LOCK .
+ Running test ACQUIRE-LOCK.TIMEOUT-EXPIRES .
+ Running test WITH-LOCK-HELD.TIMEOUT-NO-CONTENTION-ACQUIRED .
+ Running test WITH-LOCK-HELD.TIMEOUT-EXPIRES .
+ Running test ACQUIRE-RECURSIVE-LOCK.TRY-LOCK s
+ Running test ACQUIRE-RECURSIVE-LOCK.TIMEOUT-EXPIRES s
+ Running test WITH-RECURSIVE-LOCK-HELD.TIMEOUT-NO-CONTENTION-ACQUIRED .
+ Running test WITH-RECURSIVE-LOCK-HELD.TIMEOUT-EXPIRES .
+ Running test SEMAPHORE.TYPED ...
+ Running test SEMAPHORE.SIGNAL ..
+ Running test SEMAPHORE.WAIT-ON-NONZERO-CREATION .
+ Running test SEMAPHORE.WAIT.TIMEOUT ..
+ Running test SEMAPHORE.SIGNAL-N-OF-M ...
+ Running test CONDITION-VARIABLE.TYPED ...
+ Running test CONDITION-VARIABLE.CONCURRENCY .
+ Running test CONDITION-WAIT.TIMEOUT ...
+ Running test CONDITION-WAIT.LOCK-HELD-ON-TIMEOUT ..
+ Running test CONDITION-NOTIFY.NO-WAITING-THREADS ..
+ Running test CONDITION-BROADCAST.RETURN-VALUE ..
+ Running test WITH-TIMEOUT.RETURN-VALUE .
+ Running test WITH-TIMEOUT.SIGNALS .
+ Running test WITH-TIMEOUT.NON-INTERFERENCE .
+ Running test ATOMIC-INTEGER-INCF-DECF.RETURN-VALUE ..
+ Running test ATOMIC-INTEGER-COMPARE-AND-SWAP.RETURN-VALUE ..
+ Running test ATOMIC-INTEGER.CONCURRENCY .
+ Did 97 checks.
+    Pass: 95 (97%)
+    Skip: 2 ( 2%)
+    Fail: 0 ( 0%)
+
+ Skip Details:
+ ACQUIRE-RECURSIVE-LOCK.TRY-LOCK []: 
+     Skipping operations that are not implemented
+ ACQUIRE-RECURSIVE-LOCK.TIMEOUT-EXPIRES []: 
+     Skipping operations that are not implemented
+
+; 2 symbols found by name

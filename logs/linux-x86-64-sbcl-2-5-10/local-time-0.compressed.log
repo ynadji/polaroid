@@ -1,0 +1,24 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+WARNING: System definition file #P"/home/runner/quicklisp/dists/quicklisp/software/fiasco-20200610-git/fiasco.asd" contains definition for system "fiasco-self-tests". Please only define "fiasco" and secondary systems with a name starting with "fiasco/" (e.g. "fiasco/test") in that file.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1063+22091+24149... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/local-time-0:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1306624 bytes from the fixedobj space at 0x50000000
+compressed 1310720 bytes into 318382 at level 9
+writing 2752 bytes from the static space at 0x520000000000
+compressed 32768 bytes into 434 at level 9
+writing 18579456 bytes from the dynamic space at 0x1200000000
+compressed 18579456 bytes into 2753360 at level 9
+writing 9742736 bytes from the read-only space at 0x11ff6b0000
+compressed 9764864 bytes into 5141245 at level 9
+writing 13656064 bytes from the text space at 0xb800000000
+compressed 13664256 bytes into 3194415 at level 9
+done]

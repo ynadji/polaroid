@@ -1,0 +1,10 @@
+; in: LAMBDA ()
+;     (1+ LPARALLEL-TEST::A)
+; 
+; caught WARNING:
+;   undefined variable: LPARALLEL-TEST::A
+; 
+; compilation unit finished
+;   Undefined variable:
+;     LPARALLEL-TEST::A
+;   caught 1 WARNING condition

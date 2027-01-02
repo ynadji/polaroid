@@ -1,0 +1,40 @@
+        ？ SALZA2-TEST::COMPRESSING-STREAM
+  0.000 ✔   (is eql :eof (read-byte in-stream () :eof))
+  0.000 ✔   (is equalp data round-trip-data)
+  0.008 ✔ SALZA2-TEST::COMPRESSING-STREAM
+        ？ SALZA2-TEST::COMPRESSING-STREAM-CLOSED-ERROR
+  0.000 ✔   (fail (write-byte 2 out-stream) 'stream-closed-error)
+  0.000 ✔ SALZA2-TEST::COMPRESSING-STREAM-CLOSED-ERROR
+        ？ SALZA2-TEST::COMPRESSING-STREAM-SEQUENCE-TYPES
+  0.000 ✔   (is equalp expected (decompress () 'zlib (compress-with-stream sequence)))
+  0.000 ✔   (is equalp expected (decompress () 'zlib (compress-with-stream sequence)))
+  0.000 ✔   (is equalp expected (decompress () 'zlib (compress-with-stream sequence)))
+  0.000 ✔   (is equalp expected (decompress () 'zlib (compress-with-stream sequence)))
+  0.000 ✔ SALZA2-TEST::COMPRESSING-STREAM-SEQUENCE-TYPES
+        ？ SALZA2-TEST::COMPRESSING-STREAM-START-END
+  0.000 ✔   (is equalp (coerce '(2 3 4) '(vector (unsigned-byte 8))) (decompress () 'zlib (simple-octets (with-output-to-sequence (wrapped-stream) (with-open-stream (out-stream (make-compressing-stream 'zlib-compressor wrapped-stream)) (write-sequence (list 1 2 3 4 5) out-stream :start 1 :end 4) (write-sequence (make-array 5 :element-type '(unsigned-byte 8) :adjustable t :initial-contents '(1 2 3 4 5)) out-stream :start 2 :end 2))))))
+  0.000 ✔ SALZA2-TEST::COMPRESSING-STREAM-START-END
+        ？ SALZA2-TEST::COMPRESSING-STREAM-OPEN-AFTER-CLOSE
+  0.000 ✔   (true (open-stream-p out-stream))
+  0.000 ✔   (false (open-stream-p out-stream))
+  0.000 ✔ SALZA2-TEST::COMPRESSING-STREAM-OPEN-AFTER-CLOSE
+        ？ SALZA2-TEST::COMPRESS-EMPTY-DATA
+  0.000 ✔   (is equalp (octets 0) (decompress () 'zlib (compress-data (octets 0) 'zlib-compressor)))
+  0.000 ✔ SALZA2-TEST::COMPRESS-EMPTY-DATA
+        ？ SALZA2-TEST::COMPRESS-EMPTY-WRITE
+  0.000 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.000 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.006 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.007 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.004 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.004 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.013 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.008 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.007 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.009 ✔   (is equalp expected (decompress () (second format) (compress-pieces pieces (first format))))
+  0.064 ✔ SALZA2-TEST::COMPRESS-EMPTY-WRITE
+
+;; Summary:
+Passed:    21
+Failed:     0
+Skipped:    0

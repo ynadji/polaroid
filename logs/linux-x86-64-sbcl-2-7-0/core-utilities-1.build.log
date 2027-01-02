@@ -1,0 +1,32 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/home/runner/work/polaroid/polaroid/examples/coreutils/coreutils.lisp" (written 02 JAN 2027 12:11:55 PM):
+
+; wrote /home/runner/work/polaroid/polaroid/results/work/core-utilities-1.fasl
+; compilation finished in 0:00:00.095
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=944+22414+25559... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/core-utilities-1.stage:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1372160 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 15040512 bytes from the dynamic space at 0x1200000000
+writing 8605056 bytes from the read-only space at 0x11ff7c8000
+writing 13219840 bytes from the text space at 0xb800000000
+done]
+; polaroid: stripped the debug info of 22416 components
+; polaroid: found 19163 calls that 8348 pieces of code make and the collector was not told of
+; polaroid: pass 1: 323 generic functions and 749 classes alive, 783 more methods
+; polaroid: pass 2: 337 generic functions and 761 classes alive, 35 more methods
+; polaroid: pass 3: 337 generic functions and 761 classes alive, 0 more methods
+; polaroid: removed 523 methods
+; polaroid: round 1 dropped 10488 symbols and 2462 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

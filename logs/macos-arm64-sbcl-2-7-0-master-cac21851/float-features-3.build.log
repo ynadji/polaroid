@@ -1,0 +1,71 @@
+This is SBCL 2.7.0.master.cac21851, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/Users/runner/work/polaroid/polaroid/src/clos.lisp" (written 02 JAN 2027 12:25:46 PM):
+; 
+; caught ERROR:
+;   READ error during COMPILE-FILE:
+;
+;     Lock on package SB-PCL violated when interning FGEN-SYSTEM while in
+;     package POLAROID.
+;   See also:
+;     The SBCL Manual, Node "Package Locks"
+;
+;     (in form starting at line: 153, column: 0, position: 7038)
+
+; compilation aborted after 0:00:00.013
+While evaluating the form starting at line 195, column 0
+  of #P"/Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp":
+Unhandled UIOP/LISP-BUILD:COMPILE-FILE-ERROR in thread #<SB-THREAD:THREAD tid=259 "main thread" RUNNING
+                                                          {80085203D3}>:
+  COMPILE-FILE-ERROR while compiling #<CL-SOURCE-FILE "polaroid" "clos">
+
+Backtrace for: #<SB-THREAD:THREAD tid=259 "main thread" RUNNING {80085203D3}>
+0: (SB-DEBUG::DEBUGGER-DISABLED-HOOK #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {8007DFDA53}> #<unused argument> :QUIT T)
+1: (SB-DEBUG::RUN-HOOK *INVOKE-DEBUGGER-HOOK* #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {8007DFDA53}>)
+2: (INVOKE-DEBUGGER #<UIOP/LISP-BUILD:COMPILE-FILE-ERROR {8007DFDA53}>)
+3: (ERROR UIOP/LISP-BUILD:COMPILE-FILE-ERROR :CONTEXT-FORMAT "~/asdf-action::format-action/" :CONTEXT-ARGUMENTS ((#<ASDF/LISP-ACTION:COMPILE-OP > . #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "clos">)))
+4: (UIOP/LISP-BUILD:CHECK-LISP-COMPILE-RESULTS NIL T T "~/asdf-action::format-action/" ((#<ASDF/LISP-ACTION:COMPILE-OP > . #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "clos">)))
+5: ((SB-PCL::EMF ASDF/ACTION:PERFORM) #<unused argument> #<unused argument> #<ASDF/LISP-ACTION:COMPILE-OP > #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "clos">)
+6: ((LAMBDA NIL :IN ASDF/ACTION:CALL-WHILE-VISITING-ACTION))
+7: ((:METHOD ASDF/ACTION:PERFORM-WITH-RESTARTS :AROUND (T T)) #<ASDF/LISP-ACTION:COMPILE-OP > #<ASDF/LISP-ACTION:CL-SOURCE-FILE "polaroid" "clos">) [fast-method]
+8: ((:METHOD ASDF/PLAN:PERFORM-PLAN (T)) #<ASDF/PLAN:SEQUENTIAL-PLAN {80078630B3}>) [fast-method]
+9: ((FLET SB-C::WITH-IT :IN SB-C::%WITH-COMPILATION-UNIT))
+10: ((:METHOD ASDF/PLAN:PERFORM-PLAN :AROUND (T)) #<ASDF/PLAN:SEQUENTIAL-PLAN {80078630B3}>) [fast-method]
+11: ((:METHOD ASDF/OPERATE:OPERATE (ASDF/OPERATION:OPERATION ASDF/COMPONENT:COMPONENT)) #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid"> :PLAN-CLASS NIL :PLAN-OPTIONS NIL) [fast-method]
+12: ((SB-PCL::EMF ASDF/OPERATE:OPERATE) #<unused argument> #<unused argument> #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid">)
+13: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+14: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) #<ASDF/LISP-ACTION:LOAD-OP > #<ASDF/SYSTEM:SYSTEM "polaroid">) [fast-method]
+15: ((SB-PCL::EMF ASDF/OPERATE:OPERATE) #<unused argument> #<unused argument> ASDF/LISP-ACTION:LOAD-OP "polaroid")
+16: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+17: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) ASDF/LISP-ACTION:LOAD-OP "polaroid") [fast-method]
+18: (ASDF/SESSION:CALL-WITH-ASDF-SESSION #<FUNCTION (LAMBDA NIL :IN ASDF/OPERATE:OPERATE) {8007849F5B}> :OVERRIDE T :KEY NIL :OVERRIDE-CACHE T :OVERRIDE-FORCING NIL)
+19: ((LAMBDA NIL :IN ASDF/OPERATE:OPERATE))
+20: (ASDF/SESSION:CALL-WITH-ASDF-SESSION #<FUNCTION (LAMBDA NIL :IN ASDF/OPERATE:OPERATE) {8007842C8B}> :OVERRIDE NIL :KEY NIL :OVERRIDE-CACHE NIL :OVERRIDE-FORCING NIL)
+21: ((:METHOD ASDF/OPERATE:OPERATE :AROUND (T T)) ASDF/LISP-ACTION:LOAD-OP "polaroid") [fast-method]
+22: (ASDF/OPERATE:LOAD-SYSTEM "polaroid")
+23: (SB-INT:SIMPLE-EVAL-IN-LEXENV (ASDF/OPERATE:LOAD-SYSTEM "polaroid") #<NULL-LEXENV>)
+24: (EVAL-TLF (ASDF/OPERATE:LOAD-SYSTEM "polaroid") 26 NIL)
+25: ((LABELS SB-FASL::EVAL-FORM :IN SB-INT:LOAD-AS-SOURCE) (ASDF/OPERATE:LOAD-SYSTEM "polaroid") 26)
+26: ((LAMBDA (SB-KERNEL:FORM &KEY SB-FASL::CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) (ASDF/OPERATE:LOAD-SYSTEM "polaroid") :CURRENT-INDEX 26)
+27: (SB-C::%DO-FORMS-FROM-INFO #<FUNCTION (LAMBDA (SB-KERNEL:FORM &KEY SB-FASL::CURRENT-INDEX &ALLOW-OTHER-KEYS) :IN SB-INT:LOAD-AS-SOURCE) {10978CD4B}> #<SB-C::SOURCE-INFO {8008550403}> SB-C::INPUT-ERROR-IN-LOAD)
+28: (SB-INT:LOAD-AS-SOURCE #<SB-INT:FORM-TRACKING-STREAM for "file /Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {80085501B3}> :VERBOSE NIL :PRINT NIL :CONTEXT "loading")
+29: ((LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) #<SB-INT:FORM-TRACKING-STREAM for "file /Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {80085501B3}> NIL)
+30: (SB-FASL::CALL-WITH-LOAD-BINDINGS #<FUNCTION (LABELS SB-FASL::LOAD-STREAM-1 :IN LOAD) {10978C83B}> #<SB-INT:FORM-TRACKING-STREAM for "file /Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {80085501B3}> NIL #<SB-INT:FORM-TRACKING-STREAM for "file /Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {80085501B3}>)
+31: ((LABELS SB-FASL::LOAD-STREAM :IN LOAD) #<SB-INT:FORM-TRACKING-STREAM for "file /Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" {80085501B3}> NIL)
+32: (LOAD #P"/Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp" :IF-DOES-NOT-EXIST :ERROR :EXTERNAL-FORMAT :DEFAULT)
+33: (SB-IMPL::PROCESS-EVAL/LOAD-OPTIONS ((:LOAD . "/Users/runner/work/polaroid/polaroid/conformance/status/library-tests.lisp") (:QUIT)))
+34: (SB-IMPL::TOPLEVEL-INIT)
+35: ((FLET SB-UNIX::BODY :IN SB-IMPL::START-LISP))
+36: ((FLET "WITHOUT-INTERRUPTS-BODY-3" :IN SB-IMPL::START-LISP))
+37: ((LAMBDA NIL :IN SB-IMPL::START-LISP))
+
+unhandled condition in --disable-debugger mode, quitting
+; 
+; compilation unit aborted
+;   caught 2 fatal ERROR conditions
+;   caught 1 ERROR condition

@@ -1,0 +1,374 @@
+; in: NTH-VALUE 0
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (POINTER-EQ 1 2)
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (POINTER-EQ 'A 'B)
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P 'NOT-A-POINTER)
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P 0)
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: EXPECTING-ERROR (NULL-POINTER-P NIL)
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+WARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+/tmp/tmpGHU3ALSV__grovel.c: In function ‘main’:
+/tmp/tmpGHU3ALSV__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpAR3FSGEY__grovel.c: In function ‘main’:
+/tmp/tmpAR3FSGEY__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9V47YWQF__grovel.c: In function ‘main’:
+/tmp/tmp9V47YWQF__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpX4BRKI0R__grovel.c: In function ‘main’:
+/tmp/tmpX4BRKI0R__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9KKTJMYV__grovel.c: In function ‘main’:
+/tmp/tmp9KKTJMYV__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOU81XRV0__grovel.c: In function ‘main’:
+/tmp/tmpOU81XRV0__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOPCILR65__grovel.c: In function ‘main’:
+/tmp/tmpOPCILR65__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpUX5S4ADN__grovel.c: In function ‘main’:
+/tmp/tmpUX5S4ADN__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9OZEQ0G2__grovel.c: In function ‘main’:
+/tmp/tmp9OZEQ0G2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpQDARA81Z__grovel.c: In function ‘main’:
+/tmp/tmpQDARA81Z__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpIO5N7K88__grovel.c: In function ‘main’:
+/tmp/tmpIO5N7K88__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp8065ESJT__grovel.c: In function ‘main’:
+/tmp/tmp8065ESJT__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpE0PA0714__grovel.c: In function ‘main’:
+/tmp/tmpE0PA0714__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpA0I3UKX8__grovel.c: In function ‘main’:
+/tmp/tmpA0I3UKX8__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpIGHCU6ZA__grovel.c: In function ‘main’:
+/tmp/tmpIGHCU6ZA__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOHM494YR__grovel.c: In function ‘main’:
+/tmp/tmpOHM494YR__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp4QIPRMOF__grovel.c: In function ‘main’:
+/tmp/tmp4QIPRMOF__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpP44I4E0Y__grovel.c: In function ‘main’:
+/tmp/tmpP44I4E0Y__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpH7D4HL98__grovel.c: In function ‘main’:
+/tmp/tmpH7D4HL98__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpZE69DN33__grovel.c: In function ‘main’:
+/tmp/tmpZE69DN33__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp35U57IV6__grovel.c: In function ‘main’:
+/tmp/tmp35U57IV6__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpBF3HHBTQ__grovel.c: In function ‘main’:
+/tmp/tmpBF3HHBTQ__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp7MK9KM9C__grovel.c: In function ‘main’:
+/tmp/tmp7MK9KM9C__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpR2FIHSUG__grovel.c: In function ‘main’:
+/tmp/tmpR2FIHSUG__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpS6U1VHI9__grovel.c: In function ‘main’:
+/tmp/tmpS6U1VHI9__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpBU5UM3S4__grovel.c: In function ‘main’:
+/tmp/tmpBU5UM3S4__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpULDB0RG__grovel.c: In function ‘main’:
+/tmp/tmpULDB0RG__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpDMIL0RVK__grovel.c: In function ‘main’:
+/tmp/tmpDMIL0RVK__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp3I8CEEQY__grovel.c: In function ‘main’:
+/tmp/tmp3I8CEEQY__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpR8PK79V8__grovel.c: In function ‘main’:
+/tmp/tmpR8PK79V8__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpFNKDE5XP__grovel.c: In function ‘main’:
+/tmp/tmpFNKDE5XP__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpYDE6I9E6__grovel.c: In function ‘main’:
+/tmp/tmpYDE6I9E6__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 1 2)
+; 
+; caught WARNING:
+;   Constant 1 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:POINTER-EQ 'CFFI-TESTS::A 'CFFI-TESTS::B)
+; 
+; caught WARNING:
+;   Constant A conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 'CFFI-TESTS::NOT-A-POINTER)
+; 
+; caught WARNING:
+;   Constant
+;     NOT-A-POINTER conflicts with its asserted type
+;     SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P 0)
+; 
+; caught WARNING:
+;   Constant 0 conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+; in: LAMBDA ()
+;     (CFFI-SYS:NULL-POINTER-P NIL)
+; 
+; caught WARNING:
+;   Constant NIL conflicts with its asserted type SB-SYS:SYSTEM-AREA-POINTER.
+;   See also:
+;     The SBCL Manual, Node "Handling of Types"
+WARNING:
+   Deprecated recursive use of (ASDF/OPERATE:OPERATE 'ASDF/LISP-ACTION:LOAD-OP
+   '("cffi-tests/example")) while visiting
+   (ASDF/LISP-ACTION:TEST-OP "cffi-tests") - please use proper dependencies
+   instead
+/tmp/tmpGA31XWNO__grovel.c: In function ‘main’:
+/tmp/tmpGA31XWNO__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpD801X3GJ__grovel.c: In function ‘main’:
+/tmp/tmpD801X3GJ__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpE92ECU7O__grovel.c: In function ‘main’:
+/tmp/tmpE92ECU7O__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpA5FNLPLT__grovel.c: In function ‘main’:
+/tmp/tmpA5FNLPLT__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp6LQJ9T0C__grovel.c: In function ‘main’:
+/tmp/tmp6LQJ9T0C__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpHQE95SAC__grovel.c: In function ‘main’:
+/tmp/tmpHQE95SAC__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpUSHT8RIL__grovel.c: In function ‘main’:
+/tmp/tmpUSHT8RIL__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp6FLI1OC3__grovel.c: In function ‘main’:
+/tmp/tmp6FLI1OC3__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpOWNJOEU__grovel.c: In function ‘main’:
+/tmp/tmpOWNJOEU__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpNK27C0R1__grovel.c: In function ‘main’:
+/tmp/tmpNK27C0R1__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpGMQXK1HK__grovel.c: In function ‘main’:
+/tmp/tmpGMQXK1HK__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpB69313KI__grovel.c: In function ‘main’:
+/tmp/tmpB69313KI__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp6XOIRI3N__grovel.c: In function ‘main’:
+/tmp/tmp6XOIRI3N__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp4TM0ME1F__grovel.c: In function ‘main’:
+/tmp/tmp4TM0ME1F__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpIPVWLON2__grovel.c: In function ‘main’:
+/tmp/tmpIPVWLON2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpESC43OCR__grovel.c: In function ‘main’:
+/tmp/tmpESC43OCR__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpUNNGT9CF__grovel.c: In function ‘main’:
+/tmp/tmpUNNGT9CF__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp9B0UZGT4__grovel.c: In function ‘main’:
+/tmp/tmp9B0UZGT4__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpIXCQTSHA__grovel.c: In function ‘main’:
+/tmp/tmpIXCQTSHA__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp1Z95I17K__grovel.c: In function ‘main’:
+/tmp/tmp1Z95I17K__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpWWJ02E3I__grovel.c: In function ‘main’:
+/tmp/tmpWWJ02E3I__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp6LYQXY0L__grovel.c: In function ‘main’:
+/tmp/tmp6LYQXY0L__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpEJNPPMJY__grovel.c: In function ‘main’:
+/tmp/tmpEJNPPMJY__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpEWG5XJ53__grovel.c: In function ‘main’:
+/tmp/tmpEWG5XJ53__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpGZ70QILE__grovel.c: In function ‘main’:
+/tmp/tmpGZ70QILE__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpJXWE1HN2__grovel.c: In function ‘main’:
+/tmp/tmpJXWE1HN2__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpN626KU7B__grovel.c: In function ‘main’:
+/tmp/tmpN626KU7B__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpU45RTF__grovel.c: In function ‘main’:
+/tmp/tmpU45RTF__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpJL6JXW7Z__grovel.c: In function ‘main’:
+/tmp/tmpJL6JXW7Z__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpXQDKKJYI__grovel.c: In function ‘main’:
+/tmp/tmpXQDKKJYI__grovel.c:10:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   10 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmpKOV75BS9__grovel.c: In function ‘main’:
+/tmp/tmpKOV75BS9__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+/tmp/tmp627QKRZN__grovel.c: In function ‘main’:
+/tmp/tmp627QKRZN__grovel.c:11:7: warning: unused variable ‘autotype_tmp’ [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+; in:
+;      LET* ((CFFI-TESTS::THIS
+;         #P"/home/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/tests/grovel.lisp")
+;        (CFFI-TESTS::INCLUDE-DIR
+;         (UIOP/FILESYSTEM:NATIVE-NAMESTRING
+;          (MAKE-PATHNAME :DIRECTORY (PATHNAME-DIRECTORY CFFI-TESTS::THIS)))))
+;     (EQL (CADDR CFFI-TESTS::ARR-TYPE) CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+
+;     (EQL CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH 64)
+; 
+; caught WARNING:
+;   undefined variable: CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+; 
+; compilation unit finished
+;   Undefined variable:
+;     CFFI-TESTS::TAGGED-ARRAY-MAX-LENGTH
+;   caught 14 WARNING conditions

@@ -1,0 +1,95 @@
+; in: LAMBDA ()
+;     (MULTIPLE-VALUE-CALL #:MV-COMPOSE216
+;       (MULTIPLE-VALUE-CALL #:MV-COMPOSE217
+;         (APPLY #:MV-COMPOSE218 ALEXANDRIA::ARGUMENTS)))
+; ==>
+;   (SB-C::%FUNCALL #'TRUNCATE #:G20 #:G21)
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a SINGLE-FLOAT.
+;   The second argument is a REAL, not a (OR SINGLE-FLOAT INTEGER).
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a DOUBLE-FLOAT.
+;   The second argument is a REAL, not a (OR FLOAT INTEGER).
+; 
+; compilation unit finished
+;   printed 2 notes
+; in: LAMBDA ()
+;     (PUSH :NORMAL ALEXANDRIA/TESTS::RESULT1)
+; 
+; note: deleting unreachable code
+
+;     (PUSH :NORMAL ALEXANDRIA/TESTS::RESULT3)
+; 
+; note: deleting unreachable code
+
+;     (PUSH :NORMAL ALEXANDRIA/TESTS::RESULT2)
+; 
+; note: deleting unreachable code
+; 
+; compilation unit finished
+;   printed 3 notes
+; in: LAMBDA ()
+;     (ALEXANDRIA:MULTIPLE-VALUE-COMPOSE #'TRUNCATE
+;                                        (LAMBDA
+;                                            (ALEXANDRIA/TESTS::X
+;                                             ALEXANDRIA/TESTS::Y)
+;                                          (VALUES ALEXANDRIA/TESTS::Y
+;                                                  ALEXANDRIA/TESTS::X))
+;                                        (LAMBDA (ALEXANDRIA/TESTS::X)
+;                                          (WITH-INPUT-FROM-STRING
+;                                              (ALEXANDRIA/TESTS::S
+;                                               ALEXANDRIA/TESTS::X)
+;                                            (VALUES (READ ALEXANDRIA/TESTS::S)
+;                                                    (READ ALEXANDRIA/TESTS::S)))))
+; --> LET LAMBDA FUNCTION MULTIPLE-VALUE-CALL 
+; ==>
+;   (SB-C::%FUNCALL #'TRUNCATE #:G27 #:G28)
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a SINGLE-FLOAT.
+;   The second argument is a REAL, not a (OR SINGLE-FLOAT INTEGER).
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a DOUBLE-FLOAT.
+;   The second argument is a REAL, not a (OR FLOAT INTEGER).
+; 
+; compilation unit finished
+;   printed 2 notes
+; in: LAMBDA ()
+;     (MULTIPLE-VALUE-CALL #:MV-COMPOSE280
+;       (MULTIPLE-VALUE-CALL #:MV-COMPOSE281
+;         (APPLY #:MV-COMPOSE282 ALEXANDRIA::ARGUMENTS)))
+; ==>
+;   (SB-C::%FUNCALL #'TRUNCATE #:G20 #:G21)
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a SINGLE-FLOAT.
+;   The second argument is a REAL, not a (OR SINGLE-FLOAT INTEGER).
+; 
+; note: unable to
+;   optimize
+; due to type uncertainty:
+;   The first argument is a REAL, not a DOUBLE-FLOAT.
+;   The second argument is a REAL, not a (OR FLOAT INTEGER).
+; 
+; compilation unit finished
+;   printed 2 notes
+; in: LAMBDA ()
+;     (ERROR "OOPS")
+; 
+; note: deleting unreachable code
+; 
+; compilation unit finished
+;   printed 1 note

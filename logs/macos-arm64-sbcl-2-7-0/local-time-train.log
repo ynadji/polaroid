@@ -1,0 +1,89 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+LOCAL-TIME.TEST (Suite)
+  TEST/SIMPLE/MAKE-TIMESTAMP..............................................[ OK ]
+  TEST/SIMPLE/READ-BINARY-INTEGER.........................................[ OK ]
+  TEST/SIMPLE/ENCODE-TIMESTAMP............................................[ OK ]
+  TEST/SIMPLE/ENCODE-DECODE-CONSISTENCY/1.................................[ OK ]
+  TEST/SIMPLE/ENCODE-DECODE-CONSISTENCY/RANDOM............................[ OK ]
+  TEST/TIMESTAMP-CONVERSIONS..............................................[ OK ]
+  TEST/YEAR-DIFFERENCE....................................................[ OK ]
+  TEST/ADJUST-TIMESTAMP/DAY-OF-WEEK/BASIC.................................[ OK ]
+  TEST/ADJUST-TIMESTAMP/BUG1..............................................[ OK ]
+  TEST/ADJUST-TIMESTAMP/BUG2..............................................[ OK ]
+  TEST/ADJUST-TIMESTAMP/BUG3..............................................[ OK ]
+  TEST/ADJUST-TIMESTAMP/BUG4..............................................[ OK ]
+  TEST/DECODE-DATE........................................................[ OK ]
+  TEST/TIMESTAMP-DECODING-READERS.........................................[ OK ]
+  TEST/TIMESTAMP-CENTURY..................................................[ OK ]
+  TEST/TIMESTAMP-MILLENNIUM...............................................[ OK ]
+  TEST/ENCODE-DECODE-TIMESTAMP............................................[ OK ]
+  TEST/TIMESTAMP-MAXIMIZE-PART............................................[ OK ]
+  TEST/TIMESTAMP-MINIMIZE-PART............................................[ OK ]
+  TEST/DECODE-ISO-WEEK....................................................[ OK ]
+  TEST/SUNDAY?-MONDAY?-ETC................................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP<.......................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP<=......................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP>.......................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP>=......................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP=.......................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP=/2.....................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP=/3.....................................[ OK ]
+  TEST/SIMPLE/COMPARISON/TIMESTAMP/=......................................[ OK ]
+  TEST/FORMATTING/FORMAT-TIMESTRING/1.....................................[ OK ]
+  TEST/FORMATTING/FORMAT-TIMESTRING/2.....................................[ OK ]
+  TEST/FORMATTING/ORDINALS................................................[ OK ]
+  TEST/FORMATTING/BUG/1...................................................[ OK ]
+  TEST/FORMATTING/LEAP-YEAR...............................................[ OK ]
+  TEST/PARSING/PARSE-FORMAT-CONSISTENCY/RANGE
+@1726-05-17T00:00:00.000000Z 
+@1753-10-02T00:00:00.000000Z 
+@1781-02-17T00:00:00.000000Z 
+@1808-07-06T00:00:00.000000Z 
+@1835-11-22T00:00:00.000000Z 
+@1863-04-09T00:00:00.000000Z 
+@1890-08-25T00:00:00.000000Z 
+@1918-01-11T00:00:00.000000Z 
+@1945-05-29T00:00:00.000000Z 
+@1972-10-14T00:00:00.000000Z 
+@2000-03-01T00:00:00.000000Z 
+@2027-07-18T00:00:00.000000Z 
+@2054-12-03T00:00:00.000000Z 
+@2082-04-20T00:00:00.000000Z 
+@2109-09-06T00:00:00.000000Z 
+@2137-01-22T00:00:00.000000Z 
+@2164-06-09T00:00:00.000000Z 
+@2191-10-26T00:00:00.000000Z 
+@2219-03-14T00:00:00.000000Z 
+@2246-07-30T00:00:00.000000Z 
+@2273-12-15T00:00:00.000000Z .............................................[ OK ]
+  TEST/PARSING/PARSE-FORMAT-CONSISTENCY...................................[ OK ]
+  TEST/PARSING/SPLIT......................................................[ OK ]
+  TEST/PARSING/READER.....................................................[ OK ]
+  TEST/PARSING/READ-UNIVERSAL-TIME........................................[ OK ]
+  TEST/PARSING/ERROR......................................................[ OK ]
+  TEST/PARSING/PARSE-RFC3339..............................................[ OK ]
+  OFFSET/TYPE-ANCHORAGE...................................................[ OK ]
+  TRANSITION-POSITION/CORRECT-POSITION....................................[ OK ]
+  TEST/TIMEZONE/DECODE-TIMESTAMP-DST......................................[ OK ]
+  TEST/TIMEZONE/DECODE-UNIVERSAL-DST......................................[ OK ]
+  TEST/TIMEZONE/FORMATTING................................................[ OK ]
+  TEST/TIMEZONE/ENCODE-TIMESTAMP-DST......................................[ OK ]
+  TEST/TIMEZONE/ENCODE-UNIVERSAL-DST......................................[ OK ]
+  TEST/TIMEZONE/UNIVERSAL-VALUES..........................................[ OK ]
+  TEST/TIMEZONE/STRICT-VALIDITY...........................................[ OK ]
+  TEST/TIMEZONE/ADJUST-ACROSS-DST-BY-DAYS.................................[ OK ]
+  TEST/TIMEZONE/ADJUST-ACROSS-DST-BY-HOURS................................[ OK ]
+  TEST/TIMEZONE/TIMESTAMP-MINIMIZE-PART...................................[ OK ]
+  TEST/TIMEZONE/TIMESTAMP-MAXIMIZE-PART...................................[ OK ]
+  TEST/LEAPS/TAI-TO-UTC...................................................[ OK ]
+  TEST/ABBREV-SUBZONE/NOT-FOUND...........................................[ OK ]
+  TEST/ABBREV-SUBZONE/FIND-BST............................................[ OK ]
+  TEST/ABBREV-SUBZONE/FIND-GMT............................................[ OK ]
+
+; 2 symbols found by name

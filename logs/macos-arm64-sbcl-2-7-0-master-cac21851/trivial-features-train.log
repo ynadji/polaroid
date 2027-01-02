@@ -1,0 +1,67 @@
+This is SBCL 2.7.0.master.cac21851, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/package.lisp" (written 02 JAN 2027 12:24:09 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/package-tmpGHU3ALSV.fasl
+; compilation finished in 0:00:00.001
+; cc -o /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel-tmpAAURSO1.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -g -Wall -fdollars-in-identifiers -arch arm64 -fno-omit-frame-pointer -fPIC -I/Users/runner/quicklisp/dists/quicklisp/software/cffi-20261226-git/ /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel.c
+/Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel.c:11:7: warning: unused variable 'autotype_tmp' [-Wunused-variable]
+   11 |   int autotype_tmp;
+      |       ^~~~~~~~~~~~
+1 warning generated.
+; cc -o /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel-tmp5GEXGEG5 -g -dynamic -twolevel_namespace -arch arm64 /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel.o
+; /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname__grovel.grovel-tmp.lisp
+; compiling file "/Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname.processed-grovel-file" (written 02 JAN 2027 12:26:55 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/utsname-tmpAR3FSGEY.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/tests.lisp" (written 02 JAN 2027 12:24:09 PM):
+
+; file: /Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/tests.lisp
+; in: DEFUN UNAME
+;     (TRIVIAL-FEATURES-TESTS::UTSNAME-SLOT TRIVIAL-FEATURES-TESTS::SYSNAME)
+; --> CFFI:FOREIGN-STRING-TO-LISP 
+; ==>
+;   (CFFI:FOREIGN-SLOT-POINTER TRIVIAL-FEATURES-TESTS::BUF
+;                              'TRIVIAL-FEATURES-TESTS::UTSNAME
+;                              'TRIVIAL-FEATURES-TESTS::SYSNAME)
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                UTSNAME)) or (:STRUCT
+;                                                                              UTSNAME) instead.
+
+;     (TRIVIAL-FEATURES-TESTS::UTSNAME-SLOT TRIVIAL-FEATURES-TESTS::MACHINE)
+; --> CFFI:FOREIGN-STRING-TO-LISP 
+; ==>
+;   (CFFI:FOREIGN-SLOT-POINTER TRIVIAL-FEATURES-TESTS::BUF
+;                              'TRIVIAL-FEATURES-TESTS::UTSNAME
+;                              'TRIVIAL-FEATURES-TESTS::MACHINE)
+; 
+; caught STYLE-WARNING:
+;   bare references to struct types are deprecated. Please use (:POINTER
+;                                                               (:STRUCT
+;                                                                UTSNAME)) or (:STRUCT
+;                                                                              UTSNAME) instead.
+
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-macosx-arm64/Users/runner/quicklisp/dists/quicklisp/software/trivial-features-20261226-git/tests/tests-tmpJAIDFZTC.fasl
+; compilation finished in 0:00:00.008
+WARNING:
+   Lisp compilation had style-warnings while
+   compiling #<CL-SOURCE-FILE "trivial-features-tests" "tests" "tests">
+; 
+; compilation unit finished
+;   caught 2 STYLE-WARNING conditions
+Doing 10 pending tests of 10 tests total.
+ ENDIANNESS.1 OS.1 OS.2 OS.3 OS.4 CPU.1
+; NOTE: unhandled machine type, arm64, in CPU.2 test.
+ CPU.2 CPU.3 NIL.1 NIL.2
+No tests failed.
+; 1325 symbols found by name

@@ -1,0 +1,37 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/anaphora-2.stage:
+writing 2368 bytes from the static space at 0x300200000
+writing 0 bytes from the fixedobj space at 0x300300000
+writing 41353216 bytes from the dynamic space at 0x7003000000
+writing 3648 bytes from the read-only space at 0x300000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: stripped the debug info of 21733 components
+; polaroid: 19773 of them now share one saying nothing
+; polaroid: pass 1: 549 generic functions and 760 classes alive, 1146 more methods
+; polaroid: pass 2: 613 generic functions and 795 classes alive, 135 more methods
+; polaroid: pass 3: 740 generic functions and 820 classes alive, 190 more methods
+; polaroid: pass 4: 774 generic functions and 844 classes alive, 55 more methods
+; polaroid: pass 5: 776 generic functions and 844 classes alive, 2 more methods
+; polaroid: pass 6: 777 generic functions and 844 classes alive, 1 more methods
+; polaroid: pass 7: 777 generic functions and 844 classes alive, 0 more methods
+; polaroid: removed 482 methods
+; polaroid: round 1 dropped 12324 symbols and 2900 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 65536 bytes into 657 at level 9
+compressed 0 bytes into 9 at level 9
+compressed 23068672 bytes into 4457704 at level 9
+compressed 65536 bytes into 1359 at level 9
+compressed 0 bytes into 9 at level 9

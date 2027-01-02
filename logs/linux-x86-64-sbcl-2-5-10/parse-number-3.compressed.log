@@ -1,0 +1,65 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1030+21842+24093... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/parse-number-3.stage:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1298432 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 15925248 bytes from the dynamic space at 0x1200000000
+writing 9438320 bytes from the read-only space at 0x11ff6f8000
+writing 12820480 bytes from the text space at 0xb800000000
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: stripped the debug info of 21843 components
+; polaroid: 19960 of them now share one saying nothing
+; polaroid: found 18564 calls that 7939 pieces of code make and the collector was not told of
+; polaroid: pass 1: 424 generic functions and 726 classes alive, 920 more methods
+; polaroid: pass 2: 480 generic functions and 753 classes alive, 115 more methods
+; polaroid: pass 3: 539 generic functions and 793 classes alive, 138 more methods
+; polaroid: pass 4: 547 generic functions and 795 classes alive, 17 more methods
+; polaroid: pass 5: 594 generic functions and 797 classes alive, 71 more methods
+; polaroid: pass 6: 624 generic functions and 800 classes alive, 57 more methods
+; polaroid: pass 7: 646 generic functions and 803 classes alive, 26 more methods
+; polaroid: pass 8: 746 generic functions and 823 classes alive, 131 more methods
+; polaroid: pass 9: 758 generic functions and 841 classes alive, 31 more methods
+; polaroid: pass 10: 760 generic functions and 841 classes alive, 2 more methods
+; polaroid: pass 11: 761 generic functions and 841 classes alive, 1 more methods
+; polaroid: pass 12: 761 generic functions and 841 classes alive, 0 more methods
+; polaroid: removed 507 methods
+; polaroid: round 1 dropped 12422 symbols and 2966 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: worked out dispatch for 251066 cases and 24 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3392 of its functions
+; polaroid: stripped the debug info of 17831 components
+; polaroid: 16545 of them now share one saying nothing
+; polaroid: found 14 calls that 14 pieces of code make and the collector was not told of
+; polaroid: pass 1: 424 generic functions and 674 classes alive, 913 more methods
+; polaroid: pass 2: 480 generic functions and 702 classes alive, 115 more methods
+; polaroid: pass 3: 539 generic functions and 742 classes alive, 138 more methods
+; polaroid: pass 4: 547 generic functions and 744 classes alive, 17 more methods
+; polaroid: pass 5: 594 generic functions and 746 classes alive, 71 more methods
+; polaroid: pass 6: 624 generic functions and 749 classes alive, 57 more methods
+; polaroid: pass 7: 646 generic functions and 752 classes alive, 26 more methods
+; polaroid: pass 8: 750 generic functions and 791 classes alive, 153 more methods
+; polaroid: pass 9: 758 generic functions and 791 classes alive, 11 more methods
+; polaroid: pass 10: 760 generic functions and 791 classes alive, 2 more methods
+; polaroid: pass 11: 761 generic functions and 791 classes alive, 1 more methods
+; polaroid: pass 12: 761 generic functions and 791 classes alive, 0 more methods
+; polaroid: removed 5 methods
+; polaroid: round 1 dropped 4420 symbols and 233 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 753664 bytes into 182679 at level 9
+compressed 32768 bytes into 440 at level 9
+compressed 7438336 bytes into 983449 at level 9
+compressed 1736704 bytes into 420416 at level 9
+compressed 5898240 bytes into 1589883 at level 9

@@ -1,0 +1,64 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1056+22241+24171... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/fiveam-5.stage:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1306624 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 16482304 bytes from the dynamic space at 0x1200000000
+writing 9647296 bytes from the read-only space at 0x11ff6c8000
+writing 13094912 bytes from the text space at 0xb800000000
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 22242 components
+; polaroid: 20174 of them now share one saying nothing
+; polaroid: found 18978 calls that 8127 pieces of code make and the collector was not told of
+; polaroid: pass 1: 462 generic functions and 742 classes alive, 980 more methods
+; polaroid: pass 2: 520 generic functions and 770 classes alive, 120 more methods
+; polaroid: pass 3: 581 generic functions and 809 classes alive, 140 more methods
+; polaroid: pass 4: 589 generic functions and 811 classes alive, 17 more methods
+; polaroid: pass 5: 636 generic functions and 813 classes alive, 71 more methods
+; polaroid: pass 6: 666 generic functions and 816 classes alive, 57 more methods
+; polaroid: pass 7: 688 generic functions and 819 classes alive, 26 more methods
+; polaroid: pass 8: 788 generic functions and 839 classes alive, 131 more methods
+; polaroid: pass 9: 800 generic functions and 857 classes alive, 31 more methods
+; polaroid: pass 10: 802 generic functions and 857 classes alive, 2 more methods
+; polaroid: pass 11: 803 generic functions and 857 classes alive, 1 more methods
+; polaroid: pass 12: 803 generic functions and 857 classes alive, 0 more methods
+; polaroid: removed 511 methods
+; polaroid: round 1 dropped 13349 symbols and 3076 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept CLOS: the program has the class ASDF/COMPONENT:SOURCE-FILE and the class IT.BESE.FIVEAM::FOR-ALL-TEST-NEVER-RUN, and 229 more
+; polaroid: kept the evaluator: IT.BESE.FIVEAM::REGISTER-TEST calls EVAL
+; polaroid: worked out dispatch for 267702 cases and 31 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3392 of its functions
+; polaroid: stripped the debug info of 17873 components
+; polaroid: 16572 of them now share one saying nothing
+; polaroid: forgot the slots of 354 structure classes
+; polaroid: found 11 calls that 11 pieces of code make and the collector was not told of
+; polaroid: pass 1: 462 generic functions and 690 classes alive, 973 more methods
+; polaroid: pass 2: 520 generic functions and 719 classes alive, 120 more methods
+; polaroid: pass 3: 581 generic functions and 758 classes alive, 140 more methods
+; polaroid: pass 4: 589 generic functions and 760 classes alive, 17 more methods
+; polaroid: pass 5: 636 generic functions and 762 classes alive, 71 more methods
+; polaroid: pass 6: 666 generic functions and 765 classes alive, 57 more methods
+; polaroid: pass 7: 688 generic functions and 768 classes alive, 26 more methods
+; polaroid: pass 8: 792 generic functions and 807 classes alive, 153 more methods
+; polaroid: pass 9: 800 generic functions and 807 classes alive, 11 more methods
+; polaroid: pass 10: 802 generic functions and 807 classes alive, 2 more methods
+; polaroid: pass 11: 803 generic functions and 807 classes alive, 1 more methods
+; polaroid: pass 12: 803 generic functions and 807 classes alive, 0 more methods
+; polaroid: removed 5 methods
+; polaroid: round 1 dropped 4419 symbols and 233 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

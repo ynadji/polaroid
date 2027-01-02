@@ -1,0 +1,60 @@
+; in:
+;      VALUES (IGNORE-ERRORS
+;          (ITERATE:ITER (ITERATE:REPEAT 2)
+;                        (ITERATE:FOR ITERATE.TEST::X :PREVIOUS
+;                         (ITERATE.TEST::ZORK ITERATE.TEST::FOO) :INITIALLY 0)
+;                        (ITERATE:COLLECT ITERATE.TEST::X))
+;          'ITERATE.TEST::IT-SHOULD-HAVE-ERRORED)
+;     (ITERATE:ITER (ITERATE:REPEAT 2)
+;                   (ITERATE:FOR ITERATE.TEST::X :PREVIOUS
+;                    (ITERATE.TEST::ZORK ITERATE.TEST::FOO) :INITIALLY 0)
+;                   (ITERATE:COLLECT ITERATE.TEST::X))
+; 
+; caught ERROR:
+;   during macroexpansion of
+;   (ITERATE:ITER (ITERATE:REPEAT 2) (ITERATE:FOR ITERATE.TEST::X :PREVIOUS ...)
+;                 ...).
+;   Use *BREAK-ON-SIGNALS* to intercept.
+;
+;    Iterate:
+;   Cannot obtain previous values of (ZORK FOO)
+; 
+; compilation unit finished
+;   caught 1 ERROR condition
+Note: These tests generate warnings involving MACROLET within Iterate
+; in:
+;      PROGN (FORMAT *ERROR-OUTPUT* "~&Note: These tests generate warnings ~
+;   involving MACROLET within Iterate~%")
+;     (ITERATE:ITERATE (ITERATE:REPEAT 10)
+;                      (MACROLET ((ITERATE.TEST::FOO ()
+;                                   1))
+;                        (ITERATE:MULTIPLYING (ITERATE.TEST::FOO))))
+; ==>
+;   (ITERATE:ITER (ITERATE:REPEAT 10)
+;                 (MACROLET ((ITERATE.TEST::FOO ()
+;                              1))
+;                   (ITERATE:MULTIPLYING (ITERATE.TEST::FOO))))
+; 
+; caught WARNING:
+;   Iterate:
+;   Iterate does not know how to handle the special form (MACROLET ((ITERATE.TEST::FOO
+;                                                                       ()
+;                                                                     1))
+;                                                          (ITERATE:MULTIPLYING
+;                                                           (ITERATE.TEST::FOO)))
+;   It will not be walked, which means that Iterate clauses inside it will not be seen.
+; 
+; compilation unit finished
+;   Undefined function:
+;     ITERATE:MULTIPLYING
+;   caught 1 WARNING condition
+WARNING:
+   Iterate, in clause (MULTIPLYING
+                       (MACROLET ((FOO ()
+                                    1))
+                         (FOO))):
+Iterate does not know how to handle the special form (MACROLET ((ITERATE.TEST::FOO
+                                                                    ()
+                                                                  1))
+                                                       (ITERATE.TEST::FOO))
+It will not be walked, which means that Iterate clauses inside it will not be seen.

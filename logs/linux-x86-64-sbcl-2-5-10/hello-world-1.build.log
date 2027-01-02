@@ -1,0 +1,149 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/home/runner/work/polaroid/polaroid/src/package.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/package-tmpGHU3ALSV.fasl
+; compilation finished in 0:00:00.006
+; compiling file "/home/runner/work/polaroid/polaroid/src/census.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/census-tmpAAURSO1.fasl
+; compilation finished in 0:00:00.042
+; compiling file "/home/runner/work/polaroid/polaroid/src/collect.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/collect-tmp5GEXGEG5.fasl
+; compilation finished in 0:00:00.005
+; compiling file "/home/runner/work/polaroid/polaroid/src/cells.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; file: /home/runner/work/polaroid/polaroid/src/cells.lisp
+; in: DEFUN CALLED-INDICES
+;     (GETHASH POLAROID::TARGET POLAROID::ENTRIES)
+; 
+; note: doing signed word to integer coercion (cost 20)
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/cells-tmpAR3FSGEY.fasl
+; compilation finished in 0:00:00.024
+; compiling file "/home/runner/work/polaroid/polaroid/src/process.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/process-tmpJAIDFZTC.fasl
+; compilation finished in 0:00:00.019
+; compiling file "/home/runner/work/polaroid/polaroid/src/debug-info.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/debug-info-tmp8V3J6PE9.fasl
+; compilation finished in 0:00:00.043
+; compiling file "/home/runner/work/polaroid/polaroid/src/symbols.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/symbols-tmp9V47YWQF.fasl
+; compilation finished in 0:00:00.013
+; compiling file "/home/runner/work/polaroid/polaroid/src/fdefns.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/fdefns-tmp9BN22RMA.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/home/runner/work/polaroid/polaroid/src/classoids.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/classoids-tmp1CXFJSK9.fasl
+; compilation finished in 0:00:00.005
+; compiling file "/home/runner/work/polaroid/polaroid/src/clos.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/clos-tmpX4BRKI0R.fasl
+; compilation finished in 0:00:00.075
+; compiling file "/home/runner/work/polaroid/polaroid/src/metadata.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/metadata-tmpQ371UGST.fasl
+; compilation finished in 0:00:00.007
+; compiling file "/home/runner/work/polaroid/polaroid/src/formats.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/formats-tmp2OWI3Q7U.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/home/runner/work/polaroid/polaroid/src/characters.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/characters-tmp9KKTJMYV.fasl
+; compilation finished in 0:00:00.009
+; compiling file "/home/runner/work/polaroid/polaroid/src/strings.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/strings-tmpJU0JWO19.fasl
+; compilation finished in 0:00:00.010
+; compiling file "/home/runner/work/polaroid/polaroid/src/no-compiler.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; file: /home/runner/work/polaroid/polaroid/src/no-compiler.lisp
+; in: DEFPARAMETER *WHAT-SAVING-NEEDS-OF-THE-COMPILER*
+;     'NIL
+; 
+; note: deleting unreachable code
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/no-compiler-tmpZX2WN8N4.fasl
+; compilation finished in 0:00:00.399
+; compiling file "/home/runner/work/polaroid/polaroid/src/retained.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/retained-tmpOU81XRV0.fasl
+; compilation finished in 0:00:00.265
+; compiling file "/home/runner/work/polaroid/polaroid/src/removed.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/removed-tmpY2ML9CFA.fasl
+; compilation finished in 0:00:00.009
+; compiling file "/home/runner/work/polaroid/polaroid/src/frozen.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/frozen-tmpX2JYJDQE.fasl
+; compilation finished in 0:00:00.031
+; compiling file "/home/runner/work/polaroid/polaroid/src/levels.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/levels-tmpOPCILR65.fasl
+; compilation finished in 0:00:00.011
+; compiling file "/home/runner/work/polaroid/polaroid/src/shake.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; file: /home/runner/work/polaroid/polaroid/src/shake.lisp
+; in: DEFUN RUNTIME-ENTRY-POINTS
+;     'NIL
+; 
+; note: deleting unreachable code
+
+; in: DEFUN INSTRUCTION-NAMES
+;     'NIL
+; 
+; note: deleting unreachable code
+
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/shake-tmpRV9F8A9A.fasl
+; compilation finished in 0:00:00.047
+; compiling file "/home/runner/work/polaroid/polaroid/src/finish.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/finish-tmpK2ZAJT4I.fasl
+; compilation finished in 0:00:00.004
+; compiling file "/home/runner/work/polaroid/polaroid/src/deliver.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/deliver-tmpUX5S4ADN.fasl
+; compilation finished in 0:00:00.026
+; compiling file "/home/runner/work/polaroid/polaroid/src/asdf.lisp" (written 02 JAN 2027 12:11:52 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.5.10-linux-x64/home/runner/work/polaroid/polaroid/src/asdf-tmp10401X32.fasl
+; compilation finished in 0:00:00.006
+; 
+; compilation unit finished
+;   printed 4 notes
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=930+20719+23869... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/hello-world-1.stage:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1277952 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 14221312 bytes from the dynamic space at 0x1200000000
+writing 8992000 bytes from the read-only space at 0x11ff768000
+writing 12226560 bytes from the text space at 0xb800000000
+done]
+; polaroid: stripped the debug info of 20720 components
+; polaroid: found 17518 calls that 7490 pieces of code make and the collector was not told of
+; polaroid: pass 1: 313 generic functions and 724 classes alive, 750 more methods
+; polaroid: pass 2: 327 generic functions and 736 classes alive, 34 more methods
+; polaroid: pass 3: 327 generic functions and 736 classes alive, 0 more methods
+; polaroid: removed 550 methods
+; polaroid: round 1 dropped 10382 symbols and 2496 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

@@ -1,0 +1,216 @@
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+; in: LAMBDA (E)
+;     (SERAPEUM/DEFINING-TYPES:MATCH-OF (OR SERAPEUM.TESTS::MAYBE
+;                                           (EQL SERAPEUM.TESTS::X))
+;         SERAPEUM.TESTS::E
+;       ((SERAPEUM.TESTS::NOTHING) NIL)
+;       ((SERAPEUM.TESTS::JUST SERAPEUM.TESTS::V) SERAPEUM.TESTS::V)
+;       ('SERAPEUM.TESTS::X 'SERAPEUM.TESTS::LIFE))
+; 
+; caught WARNING:
+;   (EQL 'X) is not a subtype of (OR MAYBE (EQL X))
+; 
+; caught WARNING:
+;   Non-exhaustive match: (OR NOTHING JUST (EQL 'X)) is not the same as (OR MAYBE
+;                                                                           (EQL X))
+;   There are extra types: ((EQL 'X))
+;   There are missing types: ((EQL X))
+; 
+; compilation unit finished
+;   caught 2 WARNING conditions
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+; in: LAMBDA ()
+;     (SERAPEUM/BINDING:RECEIVE (SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO &OPTIONAL
+;                                SERAPEUM.TESTS::THREE)
+;         (VALUES 1 2 3)
+;       (LIST SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO SERAPEUM.TESTS::THREE))
+; 
+; caught ERROR:
+;   during macroexpansion of
+;   (RECEIVE (ONE TWO &OPTIONAL ...)
+;       (VALUES 1 2 ...)
+;     ...).
+;   Use *BREAK-ON-SIGNALS* to intercept.
+;
+;    Lambda list keywords in formals: (ONE TWO &OPTIONAL THREE)
+; 
+; compilation unit finished
+;   caught 1 ERROR condition
+; in: LAMBDA ()
+;     (SERAPEUM/BINDING:RECEIVE (SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO)
+;         (VALUES 1 2 3)
+;       (LIST SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO))
+; --> MULTIPLE-VALUE-CALL 
+; ==>
+;   (SB-C::%FUNCALL #'(LAMBDA (SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO)) #:G4
+;                   #:G5 #:G6)
+; 
+; caught WARNING:
+;   The function (LAMBDA
+;                    (ONE
+;                     TWO)) is called with three arguments, but wants exactly two.
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: LAMBDA ()
+;     (SERAPEUM/BINDING:RECEIVE (SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO
+;                                SERAPEUM.TESTS::THREE SERAPEUM.TESTS::FOUR)
+;         (VALUES 1 2 3)
+;       (LIST SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO SERAPEUM.TESTS::THREE
+;             SERAPEUM.TESTS::FOUR))
+; --> MULTIPLE-VALUE-CALL 
+; ==>
+;   (SB-C::%FUNCALL
+;    #'(LAMBDA
+;          (SERAPEUM.TESTS::ONE SERAPEUM.TESTS::TWO SERAPEUM.TESTS::THREE
+;           SERAPEUM.TESTS::FOUR))
+;    #:G6 #:G7 #:G8)
+; 
+; caught WARNING:
+;   The function (LAMBDA
+;                    (ONE TWO THREE
+;                     FOUR)) is called with three arguments, but wants exactly four.
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: LAMBDA ()
+;     (SERAPEUM/BINDING:RECEIVE NIL
+;         (VALUES 1))
+; --> MULTIPLE-VALUE-CALL 
+; ==>
+;   (SB-C::%FUNCALL #'(LAMBDA ()) #:G3)
+; 
+; caught WARNING:
+;   The function (LAMBDA
+;                    ()) is called with one argument, but wants exactly zero.
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: LAMBDA ()
+;     (SERAPEUM/BINDING:RECEIVE (SERAPEUM.TESTS::X)
+;         (VALUES)
+;       SERAPEUM.TESTS::X)
+; --> MULTIPLE-VALUE-CALL 
+; ==>
+;   (SB-C::%FUNCALL #'(LAMBDA (SERAPEUM.TESTS::X)))
+; 
+; caught WARNING:
+;   The function (LAMBDA
+;                    (X)) is called with zero arguments, but wants exactly one.
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: AND-LET* ((X NIL))
+;     (SERAPEUM.TESTS::X #:X269)
+; 
+; caught STYLE-WARNING:
+;   The variable X is defined but never used.
+; 
+; compilation unit finished
+;   caught 1 STYLE-WARNING condition
+; in: AND-LET* ((X 1))
+;     (SERAPEUM.TESTS::X #:X270)
+; 
+; caught STYLE-WARNING:
+;   The variable X is defined but never used.
+; 
+; compilation unit finished
+;   caught 1 STYLE-WARNING condition
+; in: AND-LET* ((2) (X 1))
+;     (SERAPEUM.TESTS::X #:X272)
+; 
+; caught STYLE-WARNING:
+;   The variable X is defined but never used.
+; 
+; compilation unit finished
+;   caught 1 STYLE-WARNING condition
+; in: AND-LET* ((X 1) (2))
+;     (SERAPEUM.TESTS::X #:X273)
+; 
+; caught STYLE-WARNING:
+;   The variable X is defined but never used.
+; 
+; compilation unit finished
+;   caught 1 STYLE-WARNING condition
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+WARNING:
+   Can't check exhaustiveness: cannot determine if (OR
+                                                    (NOT
+                                                     (SATISFIES
+                                                      EVAL))) is the same as T
+; in: ETYPECASE-OF INTEGER
+;     (SERAPEUM/CONTROL-FLOW:TYPECASE-OF INTEGER
+;         #:X278
+;       ((INTEGER 1) 1)
+;       ((INTEGER -1 0) 2)
+;       (OTHERWISE (ERROR 'TYPE-ERROR :DATUM #:X278 :EXPECTED-TYPE 'INTEGER)))
+; 
+; caught WARNING:
+;   Non-exhaustive match: (OR (INTEGER 1) (INTEGER -1 0)) is a proper subtype of INTEGER.
+;   There are missing types: (INTEGER)
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: ETYPECASE-OF INTEGER
+;     (SERAPEUM/CONTROL-FLOW:TYPECASE-OF INTEGER
+;         #:X279
+;       ((INTEGER 1) 1)
+;       ((INTEGER * -1) 2)
+;       (OTHERWISE (ERROR 'TYPE-ERROR :DATUM #:X279 :EXPECTED-TYPE 'INTEGER)))
+; 
+; caught WARNING:
+;   Non-exhaustive match: (OR (INTEGER 1) (INTEGER * -1)) is a proper subtype of INTEGER.
+;   There are missing types: (INTEGER)
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; in: STRING-CASE "a"
+;     (STRING-CASE:STRING-CASE (#:STRING-CASE-KEY280 :DEFAULT (PROGN 1))
+;       (#\x 0))
+; 
+; caught ERROR:
+;   during macroexpansion of
+;   (STRING-CASE:STRING-CASE (#:STRING-CASE-KEY280 :DEFAULT #)
+;     (#\x 0)).
+;   Use *BREAK-ON-SIGNALS* to intercept.
+;
+;    The assertion (TYPEP CASE '(CONS #)) failed with CASE = (#\x 0).
+
+;     (#:STRING-CASE-KEY280 "a")
+; 
+; caught STYLE-WARNING:
+;   The variable #:STRING-CASE-KEY280 is defined but never used.
+; 
+; compilation unit finished
+;   caught 1 ERROR condition
+;   caught 1 STYLE-WARNING condition
+; in: LAMBDA ()
+;     (SERAPEUM:RANDOM-IN-RANGE 1 1)
+; 
+; caught WARNING:
+;   Error during compiler-macroexpansion of (RANDOM-IN-RANGE 1 1). Use
+;   *BREAK-ON-SIGNALS* to intercept.
+;
+;    arithmetic error ARITHMETIC-ERROR signalled
+;   Operation was (RANDOM-IN-RANGE 1 1).
+; 
+; compilation unit finished
+;   caught 1 WARNING condition
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition

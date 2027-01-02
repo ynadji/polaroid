@@ -1,0 +1,23 @@
+This is SBCL 2.7.0.master.cac21851, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+
+Running test suite IEEE-FLOATS
+ Running test SANITY-32 ..........
+ Running test TINY-32 ..
+ Running test TINY-16 ...
+ Running test OVERFLOW-32 .
+ Running test SPECIALS-32 ............
+ Running test SANITY-64 ........
+ Running test TINY-64 ..
+ Running test SPECIALS-64 ............
+ Did 50 checks.
+    Pass: 50 (100%)
+    Skip: 0 ( 0%)
+    Fail: 0 ( 0%)
+
+; 1 symbols found by name

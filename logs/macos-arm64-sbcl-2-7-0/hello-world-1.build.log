@@ -1,0 +1,129 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/Users/runner/work/polaroid/polaroid/src/package.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/package-tmpGHU3ALSV.fasl
+; compilation finished in 0:00:00.010
+; compiling file "/Users/runner/work/polaroid/polaroid/src/census.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/census-tmpAAURSO1.fasl
+; compilation finished in 0:00:00.070
+; compiling file "/Users/runner/work/polaroid/polaroid/src/collect.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/collect-tmp5GEXGEG5.fasl
+; compilation finished in 0:00:00.005
+; compiling file "/Users/runner/work/polaroid/polaroid/src/cells.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/cells-tmpAR3FSGEY.fasl
+; compilation finished in 0:00:00.004
+; compiling file "/Users/runner/work/polaroid/polaroid/src/process.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/process-tmpJAIDFZTC.fasl
+; compilation finished in 0:00:00.021
+; compiling file "/Users/runner/work/polaroid/polaroid/src/debug-info.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/debug-info-tmp8V3J6PE9.fasl
+; compilation finished in 0:00:00.050
+; compiling file "/Users/runner/work/polaroid/polaroid/src/symbols.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/symbols-tmp9V47YWQF.fasl
+; compilation finished in 0:00:00.012
+; compiling file "/Users/runner/work/polaroid/polaroid/src/fdefns.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/fdefns-tmp9BN22RMA.fasl
+; compilation finished in 0:00:00.003
+; compiling file "/Users/runner/work/polaroid/polaroid/src/classoids.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/classoids-tmp1CXFJSK9.fasl
+; compilation finished in 0:00:00.006
+; compiling file "/Users/runner/work/polaroid/polaroid/src/clos.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/clos-tmpX4BRKI0R.fasl
+; compilation finished in 0:00:00.068
+; compiling file "/Users/runner/work/polaroid/polaroid/src/metadata.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/metadata-tmpQ371UGST.fasl
+; compilation finished in 0:00:00.036
+; compiling file "/Users/runner/work/polaroid/polaroid/src/formats.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/formats-tmp2OWI3Q7U.fasl
+; compilation finished in 0:00:00.005
+; compiling file "/Users/runner/work/polaroid/polaroid/src/characters.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/characters-tmp9KKTJMYV.fasl
+; compilation finished in 0:00:00.010
+; compiling file "/Users/runner/work/polaroid/polaroid/src/strings.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/strings-tmpJU0JWO19.fasl
+; compilation finished in 0:00:00.015
+; compiling file "/Users/runner/work/polaroid/polaroid/src/no-compiler.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/no-compiler-tmpZX2WN8N4.fasl
+; compilation finished in 0:00:00.237
+; compiling file "/Users/runner/work/polaroid/polaroid/src/retained.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/retained-tmpOU81XRV0.fasl
+; compilation finished in 0:00:00.292
+; compiling file "/Users/runner/work/polaroid/polaroid/src/removed.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/removed-tmpY2ML9CFA.fasl
+; compilation finished in 0:00:00.033
+; compiling file "/Users/runner/work/polaroid/polaroid/src/frozen.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/frozen-tmpX2JYJDQE.fasl
+; compilation finished in 0:00:00.044
+; compiling file "/Users/runner/work/polaroid/polaroid/src/levels.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/levels-tmpOPCILR65.fasl
+; compilation finished in 0:00:00.013
+; compiling file "/Users/runner/work/polaroid/polaroid/src/shake.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; file: /Users/runner/work/polaroid/polaroid/src/shake.lisp
+; in: DEFUN KEPT-SYMBOLS
+;     (SETF (GETHASH SYMBOL POLAROID::KEPT) T)
+; 
+; note: deleting unreachable code
+; 
+; note: deleting unreachable code
+
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/shake-tmpRV9F8A9A.fasl
+; compilation finished in 0:00:00.043
+; compiling file "/Users/runner/work/polaroid/polaroid/src/finish.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/finish-tmpK2ZAJT4I.fasl
+; compilation finished in 0:00:00.007
+; compiling file "/Users/runner/work/polaroid/polaroid/src/deliver.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/deliver-tmpUX5S4ADN.fasl
+; compilation finished in 0:00:00.026
+; compiling file "/Users/runner/work/polaroid/polaroid/src/asdf.lisp" (written 02 JAN 2027 12:30:02 PM):
+
+; wrote /Users/runner/.cache/common-lisp/sbcl-2.7.0-macosx-arm64/Users/runner/work/polaroid/polaroid/src/asdf-tmp10401X32.fasl
+; compilation finished in 0:00:00.009
+; 
+; compilation unit finished
+;   printed 2 notes
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/hello-world-1.stage:
+writing 2048 bytes from the static space at 0x7000200000
+writing 0 bytes from the fixedobj space at 0x7000300000
+writing 39911424 bytes from the dynamic space at 0x8003000000
+writing 3600 bytes from the read-only space at 0x7000000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: stripped the debug info of 21780 components
+; polaroid: pass 1: 321 generic functions and 739 classes alive, 764 more methods
+; polaroid: pass 2: 335 generic functions and 751 classes alive, 35 more methods
+; polaroid: pass 3: 335 generic functions and 751 classes alive, 0 more methods
+; polaroid: removed 535 methods
+; polaroid: round 1 dropped 10239 symbols and 2455 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links

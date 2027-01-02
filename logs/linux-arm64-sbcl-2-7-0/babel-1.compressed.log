@@ -1,0 +1,32 @@
+This is SBCL 2.7.0, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/babel-1.stage:
+writing 5632 bytes from the static space at 0x2f0100000
+writing 39649280 bytes from the dynamic space at 0x1000000000
+writing 8949792 bytes from the read-only space at 0xfff770000
+writing 0 bytes from the text space at (nil)
+done]
+; polaroid: stripped the debug info of 23772 components
+; polaroid: pass 1: 658 generic functions and 835 classes alive, 1298 more methods
+; polaroid: pass 2: 722 generic functions and 870 classes alive, 136 more methods
+; polaroid: pass 3: 849 generic functions and 895 classes alive, 190 more methods
+; polaroid: pass 4: 883 generic functions and 919 classes alive, 55 more methods
+; polaroid: pass 5: 885 generic functions and 919 classes alive, 2 more methods
+; polaroid: pass 6: 886 generic functions and 919 classes alive, 1 more methods
+; polaroid: pass 7: 886 generic functions and 919 classes alive, 0 more methods
+; polaroid: removed 479 methods
+; polaroid: round 1 dropped 10522 symbols and 2723 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+compressed 65536 bytes into 1885 at level 9
+compressed 31981568 bytes into 5508516 at level 9
+compressed 4521984 bytes into 1582941 at level 9
+compressed 0 bytes into 9 at level 9

@@ -1,0 +1,23 @@
+This is SBCL 2.7.0.master.cac21851, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1088+23389+26250... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/cl-csv-0:
+writing 98304 bytes from the linkage space at 0xb7ffb00000
+writing 1423360 bytes from the fixedobj space at 0x50000000
+compressed 1441792 bytes into 347060 at level 9
+writing 3136 bytes from the static space at 0x520000000000
+compressed 32768 bytes into 541 at level 9
+writing 27525120 bytes from the dynamic space at 0x1200000000
+compressed 27525120 bytes into 4516678 at level 9
+writing 17908256 bytes from the read-only space at 0x11feee8000
+compressed 17924096 bytes into 4943220 at level 9
+writing 13692928 bytes from the text space at 0xb800000000
+compressed 13697024 bytes into 3556879 at level 9
+done]

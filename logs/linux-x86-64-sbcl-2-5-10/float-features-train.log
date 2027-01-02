@@ -1,0 +1,70 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-DIVIDE-BY-FP-ZERO-TRAPPED
+  0.000 ✔   (true (float-infinity-p (with-float-traps-masked (:divide-by-zero) (/ (read-from-string "23") (read-from-string "0.0")))))
+  0.004 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-DIVIDE-BY-FP-ZERO-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-DIVIDE-BY-FP-ZERO-NON-TRAPPED
+  0.000 ✔   (true (handler-case (with-float-traps-masked () (/ (read-from-string "23") (read-from-string "0.0"))) (division-by-zero (error) (values t error))))
+  0.002 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-DIVIDE-BY-FP-ZERO-NON-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-TRAPPED
+  0.000 ✔   (true (float-infinity-p (with-float-traps-masked (:overflow :inexact) (+ (symbol-value 'most-positive-long-float) (symbol-value 'most-positive-long-float)))))
+  0.002 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-NON-TRAPPED
+  0.000 ✔   (true (handler-case (with-float-traps-masked () (+ (symbol-value 'most-positive-long-float) (symbol-value 'most-positive-long-float))) (floating-point-overflow (error) (values t error))))
+  0.001 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-NON-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-OR-INEXACT-TRAPPED
+  0.000 ✔   (true (float-infinity-p (with-float-traps-masked (:overflow :inexact) (+ (- (symbol-value 'most-positive-long-float) (read-from-string "3")) (- (symbol-value 'most-positive-long-float) (read-from-string "3"))))))
+  0.022 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-OR-INEXACT-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-OR-INEXACT-NON-TRAPPED
+  0.000 ✔   (true (handler-case (with-float-traps-masked () (+ (- (symbol-value 'most-positive-long-float) (read-from-string "3")) (- (symbol-value 'most-positive-long-float) (read-from-string "3")))) (floating-point-inexact (error) (values t error)) (floating-point-overflow (error) (values t error))))
+  0.001 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-OVERFLOW-OR-INEXACT-NON-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-INVALID-TRAPPED
+  0.000 ✔   (true (float-nan-p (with-float-traps-masked (:invalid) (/ (read-from-string "0.0") (read-from-string "0.0")))))
+  0.002 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-INVALID-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-INVALID-NON-TRAPPED
+  0.000 ✔   (true (handler-case (with-float-traps-masked () (/ (read-from-string "0.0") (read-from-string "0.0"))) (floating-point-inexact (error) (values t error)) (division-by-zero (error) (values t error)) (floating-point-invalid-operation (error) (values t error))))
+  0.002 ✔ FLOAT-FEATURES/TESTS::FLOAT-FEATURES-INVALID-NON-TRAPPED
+        ？ FLOAT-FEATURES/TESTS::NEGATIVE-BITS-TO-FLOAT
+  0.000 ✔   (is = -1.0 (bits-single-float 3212836864))
+  0.000 ✔   (is = -1.0d0 (bits-double-float 13830554455654793216))
+  0.000 ✔   (is = 3212836864 (single-float-bits -1.0))
+  0.000 ✔   (is = 13830554455654793216 (double-float-bits -1.0d0))
+  0.006 ✔ FLOAT-FEATURES/TESTS::NEGATIVE-BITS-TO-FLOAT
+        ？ FLOAT-FEATURES/TESTS::SHORT-FLOAT-ROUND-TRIP
+  0.001 ✔   (true (with-float-traps-masked t (loop for i from 0 below 65536 always (= i (short-float-bits (bits-short-float i))))))
+  0.002 ✔ FLOAT-FEATURES/TESTS::SHORT-FLOAT-ROUND-TRIP
+        ？ FLOAT-FEATURES/TESTS::SHORT-FLOAT
+  0.000 ✔   (is = 5.9604645e-8 (bits-short-float 1))
+  0.000 ✔   (is = 6.097555e-5 (bits-short-float 1023))
+  0.000 ✔   (is = 6.1035156e-5 (bits-short-float 1024))
+  0.000 ✔   (is = 65504.0 (bits-short-float 31743))
+  0.000 ✔   (is = 0.9995117 (bits-short-float 15359))
+  0.000 ✔   (is = 1.0 (bits-short-float 15360))
+  0.000 ✔   (is = 1.0009766 (bits-short-float 15361))
+  0.000 ✔   (is = 0.33325195 (bits-short-float 13653))
+  0.000 ✔   (is = -2.0 (bits-short-float 49152))
+  0.000 ✔   (is = 0.0 (bits-short-float 0))
+  0.000 ✔   (is = -0.0 (bits-short-float 32768))
+  0.000 ✔   (is = short-float-positive-infinity (bits-short-float 31744))
+  0.000 ✔   (is = short-float-negative-infinity (bits-short-float 64512))
+  0.000 ✔   (true (float-nan-p (bits-short-float 65535)))
+  0.000 ✔   (true (float-nan-p (with-float-traps-masked t (bits-short-float 64768))))
+  0.022 ✔   (true (loop for i below 65536 for s = (with-float-traps-masked t (bits-short-float i)) for f = (short-bits-double i) always (or (float-nan-p s) (float-infinity-p s) (<= (abs (- f s)) (abs (* f single-float-epsilon))))))
+  0.046 ✔ FLOAT-FEATURES/TESTS::SHORT-FLOAT
+        ？ FLOAT-FEATURES/TESTS::ROUNDING-MODES
+  0.000 ✔   (is = 4.500000000000001d0 (with-rounding-mode :positive (add 3.2d0 1.3d0)))
+  0.000 ✔   (is = 4.5d0 (with-rounding-mode :negative (add 3.2d0 1.3d0)))
+  0.000 ✔   (is = 4.5d0 (with-rounding-mode :nearest (add 3.2d0 1.3d0)))
+  0.000 ✔   (is = 4.5d0 (with-rounding-mode :zero (add 3.2d0 1.3d0)))
+  0.006 ✔ FLOAT-FEATURES/TESTS::ROUNDING-MODES
+
+;; Summary:
+Passed:    33
+Failed:     0
+Skipped:    0
+; 3 symbols found by name

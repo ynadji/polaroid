@@ -1,0 +1,18 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[defragmenting immobile space... (inst,code,sym)=1024+21562+24016... done]
+[saving current Lisp image into /home/runner/work/polaroid/polaroid/results/work/global-vars-0:
+writing 65536 bytes from the linkage space at 0xb7ffb00000
+writing 1294336 bytes from the fixedobj space at 0x50000000
+writing 2752 bytes from the static space at 0x520000000000
+writing 15695872 bytes from the dynamic space at 0x1200000000
+writing 9213360 bytes from the read-only space at 0x11ff730000
+writing 12562432 bytes from the text space at 0xb800000000
+done]

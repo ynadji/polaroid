@@ -1,0 +1,122 @@
+
+------- STARTING Testing: CL-CSV 
+
+Starting: CL-CSV-TEST::PARSING-1
+CL-CSV-TEST::PARSING-1 - PASSED (0.01s) : 11 assertions passed
+
+Starting: CL-CSV-TEST::WRITING-1
+CL-CSV-TEST::WRITING-1 - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::PARSING-ERRORS
+CL-CSV-TEST::PARSING-ERRORS - PASSED (0.01s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::NO-TRAILING-PARSE
+CL-CSV-TEST::NO-TRAILING-PARSE - PASSED (0.00s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::DATA-WITH-NEWLINES
+CL-CSV-TEST::DATA-WITH-NEWLINES - PASSED (0.01s) : 5 assertions passed
+
+Starting: CL-CSV-TEST::DATA-WITH-WHITESPACE-TRIM
+CL-CSV-TEST::DATA-WITH-WHITESPACE-TRIM - FAILED (0.02s) : 3 assertions passed
+  | FAILED (1)
+  | Failed Form: (LISP-UNIT2:ASSERT-SIGNAL 'CL-CSV:CSV-PARSE-ERROR
+  |                                        (CL-CSV:READ-CSV-ROW
+  |                                         "  first    ,     last , ' other ','',, "
+  |                                         :UNQUOTED-EMPTY-STRING-IS-NIL T
+  |                                         :QUOTED-EMPTY-STRING-IS-NIL NIL
+  |                                         :TRIM-OUTER-WHITESPACE NIL :QUOTE
+  |                                         #\')
+  |                                        "whitespace  before quoted values is a parse error if we are
+  |     not trimming ")
+  | Expected T
+  | but saw NIL
+  | "whitespace  before quoted values is a parse error if we are
+  |     not trimming "
+  |
+  |
+Starting: CL-CSV-TEST::DATA-WITH-WHITESPACE-NILLING
+CL-CSV-TEST::DATA-WITH-WHITESPACE-NILLING - PASSED (0.01s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::FILES
+CL-CSV-TEST::FILES - PASSED (0.00s) : 3 assertions passed
+
+Starting: CL-CSV-TEST::MULTI-LINE-FILE
+CL-CSV-TEST::MULTI-LINE-FILE - PASSED (0.00s) : 2 assertions passed
+
+Starting: CL-CSV-TEST::DONT-ALWAYS-QUOTE-AND-NEWLINE
+CL-CSV-TEST::DONT-ALWAYS-QUOTE-AND-NEWLINE - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::DONT-ALWAYS-QUOTE-AND-NEWLINE-2
+CL-CSV-TEST::DONT-ALWAYS-QUOTE-AND-NEWLINE-2 - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::CAUSE-ERROR
+CL-CSV-TEST::CAUSE-ERROR - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::CHARS-IN-TEST
+CL-CSV-TEST::CHARS-IN-TEST - PASSED (0.01s) : 7 assertions passed
+
+Starting: CL-CSV-TEST::ITERATE-CLAUSES
+CL-CSV-TEST::ITERATE-CLAUSES - ERRORS (0.03s) : 15 assertions passed
+  | ERRORS (1)
+  | ERROR: The file
+  |        #P"/Users/runner/work/polaroid/polaroid/conformance/status/numbers.csv"
+  |        does not exist:
+  |          No such file or directory
+  | #<FILE-DOES-NOT-EXIST {7007AC1DC3}>
+  |
+  |
+Starting: CL-CSV-TEST::SAMPLING-ITERATE
+CL-CSV-TEST::SAMPLING-ITERATE - PASSED (0.03s) : 5 assertions passed
+
+Starting: CL-CSV-TEST::CSV-SIGNAL-ENABLING
+CL-CSV-TEST::CSV-SIGNAL-ENABLING - PASSED (0.01s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::CSV-FILTER
+CL-CSV-TEST::CSV-FILTER - PASSED (0.01s) : 2 assertions passed
+
+Starting: CL-CSV-TEST::CSV-CONTINUE-SIGNALS
+CL-CSV-TEST::CSV-CONTINUE-SIGNALS - EMPTY (0.00s) : 0 assertions passed
+
+Starting: CL-CSV-TEST::EARLY-END-OF-STREAM
+CL-CSV-TEST::EARLY-END-OF-STREAM - PASSED (0.01s) : 3 assertions passed
+
+Starting: CL-CSV-TEST::READ-INTO-BUFFER-UNTIL-TEST
+CL-CSV-TEST::READ-INTO-BUFFER-UNTIL-TEST - PASSED (0.02s) : 14 assertions passed
+
+Starting: CL-CSV-TEST::BUFFER-SPANNING-NEW-LINES
+CL-CSV-TEST::BUFFER-SPANNING-NEW-LINES - PASSED (0.00s) : 3 assertions passed
+
+Starting: CL-CSV-TEST::BUFFER-SPANNING-NEW-LINES2
+CL-CSV-TEST::BUFFER-SPANNING-NEW-LINES2 - PASSED (0.00s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::DIFFERENT-NEWLINES
+CL-CSV-TEST::DIFFERENT-NEWLINES - PASSED (0.01s) : 18 assertions passed
+
+Starting: CL-CSV-TEST::BACKSLASH-ESCAPES
+CL-CSV-TEST::BACKSLASH-ESCAPES - PASSED (0.01s) : 3 assertions passed
+
+Starting: CL-CSV-TEST::ISSUE-18
+CL-CSV-TEST::ISSUE-18 - PASSED (0.00s) : 3 assertions passed
+
+Starting: CL-CSV-TEST::ISSUE-10-TAB-CSV
+CL-CSV-TEST::ISSUE-10-TAB-CSV - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::MULTI-CHAR-SEPARATORS
+CL-CSV-TEST::MULTI-CHAR-SEPARATORS - PASSED (0.00s) : 4 assertions passed
+
+Starting: CL-CSV-TEST::ESCAPE-REGRESSION
+CL-CSV-TEST::ESCAPE-REGRESSION - PASSED (0.00s) : 1 assertions passed
+
+Starting: CL-CSV-TEST::UNQUOTED-DATA
+CL-CSV-TEST::UNQUOTED-DATA - EMPTY (0.00s) : 0 assertions passed
+
+Test Summary for :CL-CSV (29 tests 0.24 sec)
+  | 128 assertions total
+  | 127 passed
+  | 1 failed
+  | 1 execution errors
+  | 0 warnings
+  | 2 empty
+  | 0 missing tests
+
+-------   ENDING Testing: CL-CSV 

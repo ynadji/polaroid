@@ -1,0 +1,6 @@
+a slot read by a function compiled now: 2
+a class with accessors, defined now: 7
+a method defined by a function compiled before: 6
+a method defined now: 5
+a structure defined now: 1.5d0
+5 cases, 5 passed, 0 failed

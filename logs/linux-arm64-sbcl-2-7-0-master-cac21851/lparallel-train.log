@@ -1,0 +1,168 @@
+This is SBCL 2.7.0.master.cac21851, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/1am.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/1am-tmpVPZ7IRXS.fasl
+; compilation finished in 0:00:00.012
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/package.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/package-tmpHLM5C9L7.fasl
+; compilation finished in 0:00:00.001
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/base.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/base-tmp4WJ3B4TE.fasl
+; compilation finished in 0:00:00.018
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/thread-util-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/thread-util-test-tmp5G007M2D.fasl
+; compilation finished in 0:00:00.005
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/queue-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/queue-test-tmpW1BLAPW5.fasl
+; compilation finished in 0:00:00.072
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/kernel-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/kernel-test-tmpR6Z3G6N3.fasl
+; compilation finished in 0:00:00.091
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/cognate-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/cognate-test-tmpCD4POFEW.fasl
+; compilation finished in 0:00:00.453
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/promise-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/promise-test-tmpGW874ZYA.fasl
+; compilation finished in 0:00:00.116
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/defpun-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/defpun-test-tmpKV4P77UQ.fasl
+; compilation finished in 0:00:00.174
+; compiling file "/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/ptree-test.lisp" (written 02 JAN 2027 12:25:30 PM):
+
+; wrote /home/runner/.cache/common-lisp/sbcl-2.7.0.master.cac21851-linux-arm64/home/runner/quicklisp/dists/quicklisp/software/lparallel-20160825-git/test/ptree-test-tmp3ZJD7U1J.fasl
+; compilation finished in 0:00:00.059
+LPARALLEL-TEST::BASIC-PTREE-TEST..............................
+LPARALLEL-TEST::ERROR-DURING-STEALING-FORCE-TEST..
+LPARALLEL-TEST::FUNCTION-DESIGNATORS-TEST....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+LPARALLEL-TEST::DOUBLE-END-KERNEL-TEST.
+LPARALLEL-TEST::PREMOVE-TEST........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+LPARALLEL-TEST::MISSING-PTREE-FUNCTION-TEST..............................
+LPARALLEL-TEST::NONEXISTENT-CONTEXT-TEST..
+LPARALLEL-TEST::GRIND-SPIN-QUEUE-TEST.....
+LPARALLEL-TEST::SECOND-PTREE-KILL-TEST......
+LPARALLEL-TEST::SECOND-PREMOVE-IF-TEST........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+LPARALLEL-TEST::CHANNEL-CAPACITY-TEST..........
+LPARALLEL-TEST::PMAP-NIL-TEST..................................................................................................................................
+LPARALLEL-TEST::KERNEL-VAR-TEST..........
+LPARALLEL-TEST::FUTURES-TEST..........................................................................................
+LPARALLEL-TEST::ACTIVE-WORKER-REPLACEMENT-TEST....
+LPARALLEL-TEST::QUEUE-TEST.......................
+LPARALLEL-TEST::PRINT-KERNEL-TEST..........
+LPARALLEL-TEST::GRIND-QUEUE-NO-TIMEOUT-TEST.....
+LPARALLEL-TEST::PTREE-REDEFINITION-TEST..........
+LPARALLEL-TEST::WORKER-CONTEXT-TEST.......
+LPARALLEL-TEST::DESTROY-THREAD-CLEANUP-TEST.
+LPARALLEL-TEST::SUBMIT-TIMEOUT-TEST..
+LPARALLEL-TEST::TRY-RECEIVE-TIMEOUT-TEST............................................................
+LPARALLEL-TEST::BASIC-PTREE-FN-TEST........................................
+LPARALLEL-TEST::KERNEL-CLIENT-ERROR-TEST..............................
+LPARALLEL-TEST::PLET-IF-TEST..
+LPARALLEL-TEST::KERNEL-WARNINGS-TEST..
+LPARALLEL-TEST::LAMBDA-LIST-KEYWORDS-IN-PTREE-TEST....................
+LPARALLEL-TEST::FUTURE-FORCE-TEST................................................................................
+LPARALLEL-TEST::SLEEPING-WORKER-REPLACEMENT-TEST....
+LPARALLEL-TEST::THREAD-BINDINGS-TEST..
+LPARALLEL-TEST::PTREE-NODE-ID-TEST........................................
+LPARALLEL-TEST::ABORT-FUTURE-TEST.
+LPARALLEL-TEST::PACKAGE-TEST.
+LPARALLEL-TEST::COGNATE-STEAL-PRIORITY-TEST....
+LPARALLEL-TEST::DEGENERATE-PMAPS-TEST............................................................................................................................................
+LPARALLEL-TEST::WORKER-SUICIDE-TEST....................
+LPARALLEL-TEST::PMAPLIST-TEST..........
+LPARALLEL-TEST::FUTURE-STORE-VALUE-TEST..........
+LPARALLEL-TEST::GRIND-PMAPLIST-TEST..............................
+LPARALLEL-TEST::SLET-TEST......
+LPARALLEL-TEST::PMAP-WITH-SIZE-CONSTRAINT-TEST..........................................................................................
+LPARALLEL-TEST::PMAPCAR-TEST....................
+LPARALLEL-TEST::DEFPUN-FIB-TEST.................................................................................................................................................................................................................................
+LPARALLEL-TEST::DEFPUN-MV-PLET-TEST..............................
+LPARALLEL-TEST::PTREE-MISSING-NODE-TEST..........
+LPARALLEL-TEST::DELAY-FORCE-TEST................................................................................
+LPARALLEL-TEST::PLET-UNBOUND-TEST.
+LPARALLEL-TEST::PMAP-INTO-OPEN-EDGE-TEST............................................................................................................................................................................................................................
+LPARALLEL-TEST::REDEFINED-DEFPUN-TEST..
+LPARALLEL-TEST::KERNEL-BINDING-TEST.....
+LPARALLEL-TEST::TRY-RECEIVE-TEST............................................................
+LPARALLEL-TEST::CANCELING-TEST..
+LPARALLEL-TEST::ERROR-DURING-STEALING-FORCE-2-TEST.
+LPARALLEL-TEST::SECOND-PFIND-IF-TEST........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+LPARALLEL-TEST::PMAP-COMPILER-MACRO-TEST............................................................
+LPARALLEL-TEST::BASIC-THREADING-TEST..
+LPARALLEL-TEST::SUBMIT-AFTER-END-KERNEL-TEST..........
+LPARALLEL-TEST::DEFPUN/TYPE-FIB-TEST.................................................................................................................................................................................................................................
+LPARALLEL-TEST::PSORT-TEST................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+LPARALLEL-TEST::FULFILL-CHAIN-TEST........................................
+LPARALLEL-TEST::GRIND-PMAP-TEST................................................................................................................................................................
+LPARALLEL-TEST::KERNEL-READER-TEST....
+LPARALLEL-TEST::PTREE-MULTI-ERROR-TEST..........
+LPARALLEL-TEST::REJECT-KILL-NIL-TEST.
+LPARALLEL-TEST::BIG-SEQUENTIAL-TESTUnhandled SB-KERNEL::VALUES-LIST-ARGUMENT-ERROR in thread #<SB-THREAD:THREAD tid=4900 "lparallel" RUNNING
+                                                             {1004179F73}>:
+  Attempt to use VALUES-LIST on a dotted list or non-list:
+    LPARALLEL.SPIN-QUEUE::DEAD-END
+
+Backtrace for: #<SB-THREAD:THREAD tid=4900 "lparallel" RUNNING {1004179F73}>
+0: (LPARALLEL.PROMISE:FORCE #<unavailable argument>)
+1: (LPARALLEL.KERNEL::CALL-WITH-TASK-HANDLER #<unavailable argument>)
+2: ((LAMBDA NIL :IN LPARALLEL.PROMISE::MAKE-FUTURE-TASK))
+3: (LPARALLEL.KERNEL::EXEC-TASK/WORKER #<unavailable argument> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR NIL) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4900 "lparallel" RUNNING {1004179F73}> :RUNNING-CATEGORY :DEFAULT :INDEX 1 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD (LPARALLEL.SPIN-QUEUE::DUMMY (#<FUNCTION #2=(LAMBDA NIL :IN LPARALLEL.PROMISE::MAKE-FUTURE-TASK) {10049578FB}> . :DEFAULT) (#<FUNCTION #2# {1004957A3B}> . :DEFAULT) (#<FUNCTION #2# {1004957B7B}> . :DEFAULT) (#<FUNCTION #2# {1004957CBB}> . :DEFAULT) (#<FUNCTION #2# {1004957DFB}> . :DEFAULT) (#<FUNCTION #2# {1004957F3B}> . :DEFAULT) (#<FUNCTION #2# {100495807B}> . :DEFAULT) (#<FUNCTION #2# {10049581BB}> . :DEFAULT) (#<FUNCTION #2# {10049582FB}> . :DEFAULT) (#<FUNCTION #2# {100495843B}> . :DEFAULT) (#<FUNCTION #2# {100495857B}> . :DEFAULT) ...) :TAIL ((#<FUNCTION #2# {100495A0FB}> . :DEFAULT)))))
+4: (LPARALLEL.KERNEL::WORKER-LOOP #<LPARALLEL.KERNEL:KERNEL :NAME "lparallel" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 4361 {1004955E33}> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR NIL) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4900 "lparallel" RUNNING {1004179F73}> :RUNNING-CATEGORY :DEFAULT :INDEX 1 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD (LPARALLEL.SPIN-QUEUE::DUMMY (#<FUNCTION #2=(LAMBDA NIL :IN LPARALLEL.PROMISE::MAKE-FUTURE-TASK) {10049578FB}> . :DEFAULT) (#<FUNCTION #2# {1004957A3B}> . :DEFAULT) (#<FUNCTION #2# {1004957B7B}> . :DEFAULT) (#<FUNCTION #2# {1004957CBB}> . :DEFAULT) (#<FUNCTION #2# {1004957DFB}> . :DEFAULT) (#<FUNCTION #2# {1004957F3B}> . :DEFAULT) (#<FUNCTION #2# {100495807B}> . :DEFAULT) (#<FUNCTION #2# {10049581BB}> . :DEFAULT) (#<FUNCTION #2# {10049582FB}> . :DEFAULT) (#<FUNCTION #2# {100495843B}> . :DEFAULT) (#<FUNCTION #2# {100495857B}> . :DEFAULT) ...) :TAIL ((#<FUNCTION #2# {100495A0FB}> . :DEFAULT)))))
+5: (LPARALLEL.KERNEL::%CALL-WITH-TASK-HANDLER #<unavailable argument>)
+6: ((LAMBDA NIL :IN LPARALLEL.KERNEL::CALL-WITH-WORKER-CONTEXT))
+7: (LPARALLEL.KERNEL::CALL-WITH-WORKER-CONTEXT #<FUNCTION (LAMBDA NIL :IN LPARALLEL.KERNEL::ENTER-WORKER-LOOP) {1004A0018B}> #<FUNCTION FUNCALL> #<LPARALLEL.KERNEL:KERNEL :NAME "lparallel" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 4361 {1004955E33}> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR NIL) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4900 "lparallel" RUNNING {1004179F73}> :RUNNING-CATEGORY :DEFAULT :INDEX 1 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD (LPARALLEL.SPIN-QUEUE::DUMMY (#<FUNCTION #2=(LAMBDA NIL :IN LPARALLEL.PROMISE::MAKE-FUTURE-TASK) {10049578FB}> . :DEFAULT) (#<FUNCTION #2# {1004957A3B}> . :DEFAULT) (#<FUNCTION #2# {1004957B7B}> . :DEFAULT) (#<FUNCTION #2# {1004957CBB}> . :DEFAULT) (#<FUNCTION #2# {1004957DFB}> . :DEFAULT) (#<FUNCTION #2# {1004957F3B}> . :DEFAULT) (#<FUNCTION #2# {100495807B}> . :DEFAULT) (#<FUNCTION #2# {10049581BB}> . :DEFAULT) (#<FUNCTION #2# {10049582FB}> . :DEFAULT) (#<FUNCTION #2# {100495843B}> . :DEFAULT) (#<FUNCTION #2# {100495857B}> . :DEFAULT) ...) :TAIL ((#<FUNCTION #2# {100495A0FB}> . :DEFAULT)))))
+8: ((LAMBDA NIL :IN LPARALLEL.KERNEL::MAKE-WORKER-THREAD))
+9: ((LABELS BORDEAUX-THREADS::%BINDING-DEFAULT-SPECIALS-WRAPPER :IN BORDEAUX-THREADS::BINDING-DEFAULT-SPECIALS))
+10: ((FLET SB-UNIX::BODY :IN SB-THREAD::RUN))
+11: ((FLET "WITHOUT-INTERRUPTS-BODY-" :IN SB-THREAD::RUN))
+12: ((FLET SB-UNIX::BODY :IN SB-THREAD::RUN))
+13: ((FLET "WITHOUT-INTERRUPTS-BODY-" :IN SB-THREAD::RUN))
+14: (SB-THREAD::RUN)
+
+unhandled condition in --disable-debugger mode, quitting
+WARNING: lparallel: Replacing lost or dead worker.
+Unhandled LPARALLEL.KERNEL:TASK-KILLED-ERROR in thread #<SB-THREAD:THREAD tid=4899 "lparallel" RUNNING
+                                                          {1004179BB3}>:
+  The task was killed.
+
+Backtrace for: #<SB-THREAD:THREAD tid=4899 "lparallel" RUNNING {1004179BB3}>
+0: (SB-DEBUG::DEBUGGER-DISABLED-HOOK #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}> #<unused argument> :QUIT T)
+1: (SB-DEBUG::RUN-HOOK *INVOKE-DEBUGGER-HOOK* #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}>)
+2: (INVOKE-DEBUGGER #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}>)
+3: (ERROR #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}>)
+4: ((FLET SB-THREAD::WITH-MUTEX-THUNK :IN LPARALLEL.PROMISE::REPLACE-ERROR))
+5: ((FLET "WITHOUT-INTERRUPTS-BODY-" :IN SB-THREAD::CALL-WITH-MUTEX))
+6: (SB-THREAD::CALL-WITH-MUTEX #<FUNCTION (FLET SB-THREAD::WITH-MUTEX-THUNK :IN LPARALLEL.PROMISE::REPLACE-ERROR) {FF04A876CC0B}> #<SB-THREAD:MUTEX "Anonymous lock" taken owner=lparallel>)
+7: (LPARALLEL.PROMISE::REPLACE-ERROR #S(LPARALLEL.PROMISE::%FUTURE :RESULT (#S(LPARALLEL.KERNEL::WRAPPED-ERROR :VALUE #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}>)) :LOCK #<SB-THREAD:MUTEX "Anonymous lock" taken owner=lparallel> :FN NIL :CANCELEDP NIL))
+8: (LPARALLEL.PROMISE:FORCE #S(LPARALLEL.PROMISE::%FUTURE :RESULT (#S(LPARALLEL.KERNEL::WRAPPED-ERROR :VALUE #<LPARALLEL.KERNEL:TASK-KILLED-ERROR {1004A480A3}>)) :LOCK #<SB-THREAD:MUTEX "Anonymous lock" taken owner=lparallel> :FN NIL :CANCELEDP NIL))
+9: (LPARALLEL.KERNEL::CALL-WITH-TASK-HANDLER #<unavailable argument>)
+10: ((LAMBDA NIL :IN LPARALLEL.PROMISE::MAKE-FUTURE-TASK))
+...
+11: (LPARALLEL.KERNEL::EXEC-TASK/WORKER #<unavailable argument> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2="Anonymous condition variable" {1004956333}>) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2# {10049E01A3}>) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4899 "lparallel" RUNNING {1004179BB3}> :RUNNING-CATEGORY :DEFAULT :INDEX 0 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD #3=(LPARALLEL.SPIN-QUEUE::DUMMY) :TAIL #3#)))
+; 770 symbols found by name
+12: (LPARALLEL.KERNEL::WORKER-LOOP #<LPARALLEL.KERNEL:KERNEL :NAME "lparallel" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 4361 {1004955E33}> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2="Anonymous condition variable" {1004956333}>) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2# {10049E01A3}>) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4899 "lparallel" RUNNING {1004179BB3}> :RUNNING-CATEGORY :DEFAULT :INDEX 0 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD #3=(LPARALLEL.SPIN-QUEUE::DUMMY) :TAIL #3#)))
+13: (LPARALLEL.KERNEL::%CALL-WITH-TASK-HANDLER #<unavailable argument>)
+14: ((LAMBDA NIL :IN LPARALLEL.KERNEL::CALL-WITH-WORKER-CONTEXT))
+15: (LPARALLEL.KERNEL::CALL-WITH-WORKER-CONTEXT #<FUNCTION (LAMBDA NIL :IN LPARALLEL.KERNEL::ENTER-WORKER-LOOP) {10049E018B}> #<FUNCTION FUNCALL> #<LPARALLEL.KERNEL:KERNEL :NAME "lparallel" :WORKER-COUNT 2 :USE-CALLER NIL :ALIVE T :SPIN-COUNT 4361 {1004955E33}> #S(LPARALLEL.KERNEL::WORKER :HANDSHAKE/FROM-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1="Anonymous lock" free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2="Anonymous condition variable" {1004956333}>) :HANDSHAKE/TO-WORKER #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR #<SB-THREAD:WAITQUEUE #2# {10049E01A3}>) :EXIT-NOTIFICATION #S(LPARALLEL.CONS-QUEUE:CONS-QUEUE :IMPL #S(LPARALLEL.RAW-QUEUE:RAW-QUEUE :HEAD NIL :TAIL NIL) :LOCK #<SB-THREAD:MUTEX #1# free owner=0> :CVAR NIL) :THREAD #<SB-THREAD:THREAD tid=4899 "lparallel" RUNNING {1004179BB3}> :RUNNING-CATEGORY :DEFAULT :INDEX 0 :TASKS #S(LPARALLEL.SPIN-QUEUE:SPIN-QUEUE :HEAD #3=(LPARALLEL.SPIN-QUEUE::DUMMY) :TAIL #3#)))
+16: ((LAMBDA NIL :IN LPARALLEL.KERNEL::MAKE-WORKER-THREAD))
+17: ((LABELS BORDEAUX-THREADS::%BINDING-DEFAULT-SPECIALS-WRAPPER :IN BORDEAUX-THREADS::BINDING-DEFAULT-SPECIALS))
+18: ((FLET SB-UNIX::BODY :IN SB-THREAD::RUN))
+19: ((FLET "WITHOUT-INTERRUPTS-BODY-" :IN SB-THREAD::RUN))
+20: ((FLET SB-UNIX::BODY :IN SB-THREAD::RUN))
+21: ((FLET "WITHOUT-INTERRUPTS-BODY-" :IN SB-THREAD::RUN))
+22: (SB-THREAD::RUN)
+
+unhandled condition in --disable-debugger mode, quitting

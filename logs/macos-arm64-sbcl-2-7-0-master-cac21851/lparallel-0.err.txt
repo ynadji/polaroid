@@ -1,0 +1,12 @@
+; 
+; compilation unit aborted
+;   caught 1 fatal ERROR condition
+ERROR running the tests: The assertion
+                         (EQ T
+                             (LPARALLEL.KERNEL::STEAL-WORK
+                              LPARALLEL.KERNEL:*KERNEL*
+                              LPARALLEL.KERNEL::*WORKER*))
+                         failed with
+                         (LPARALLEL.KERNEL::STEAL-WORK
+                          LPARALLEL.KERNEL:*KERNEL* LPARALLEL.KERNEL::*WORKER*)
+                         = NIL.

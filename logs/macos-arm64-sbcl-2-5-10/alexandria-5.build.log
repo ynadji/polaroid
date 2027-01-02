@@ -1,0 +1,60 @@
+This is SBCL 2.5.10, an implementation of ANSI Common Lisp.
+More information about SBCL is available at <http://www.sbcl.org/>.
+
+SBCL is free software, provided as is, with absolutely no warranty.
+It is mostly in the public domain; some portions are provided under
+BSD-style licenses.  See the CREDITS and COPYING files in the
+distribution for more information.
+[undoing binding stack and other enclosing state... done]
+[performing final GC... done]
+[saving current Lisp image into /Users/runner/work/polaroid/polaroid/results/work/alexandria-5.stage:
+writing 2368 bytes from the static space at 0x300200000
+writing 0 bytes from the fixedobj space at 0x300300000
+writing 41943040 bytes from the dynamic space at 0x7003000000
+writing 3648 bytes from the read-only space at 0x300000000
+writing 0 bytes from the text space at 0x0
+done]
+; polaroid: forgot 52 character encodings
+; polaroid: forgot the names of all but 173 characters
+; polaroid: replaced the debugger by a message and an exit
+; polaroid: stripped the debug info of 21884 components
+; polaroid: 19871 of them now share one saying nothing
+; polaroid: pass 1: 422 generic functions and 717 classes alive, 913 more methods
+; polaroid: pass 2: 478 generic functions and 744 classes alive, 115 more methods
+; polaroid: pass 3: 537 generic functions and 784 classes alive, 138 more methods
+; polaroid: pass 4: 545 generic functions and 786 classes alive, 17 more methods
+; polaroid: pass 5: 592 generic functions and 788 classes alive, 71 more methods
+; polaroid: pass 6: 622 generic functions and 791 classes alive, 57 more methods
+; polaroid: pass 7: 644 generic functions and 794 classes alive, 26 more methods
+; polaroid: pass 8: 744 generic functions and 814 classes alive, 131 more methods
+; polaroid: pass 9: 756 generic functions and 832 classes alive, 31 more methods
+; polaroid: pass 10: 758 generic functions and 832 classes alive, 2 more methods
+; polaroid: pass 11: 759 generic functions and 832 classes alive, 1 more methods
+; polaroid: pass 12: 759 generic functions and 832 classes alive, 0 more methods
+; polaroid: removed 507 methods
+; polaroid: round 1 dropped 12406 symbols and 2992 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: kept CLOS: the program has the class ASDF/COMPONENT:SOURCE-FILE and the class ASDF/PACKAGE-INFERRED-SYSTEM:PACKAGE-INFERRED-SYSTEM, and 196 more
+; polaroid: kept the evaluator: (MACRO-FUNCTION ALEXANDRIA:WHICHEVER) calls MACROEXPAND
+; polaroid: worked out dispatch for 248638 cases and 24 constructors
+; polaroid: replaced the compiler by the interpreter and undefined 3513 of its functions
+; polaroid: stripped the debug info of 17609 components
+; polaroid: 16201 of them now share one saying nothing
+; polaroid: forgot the slots of 349 structure classes
+; polaroid: pass 1: 422 generic functions and 662 classes alive, 906 more methods
+; polaroid: pass 2: 478 generic functions and 690 classes alive, 115 more methods
+; polaroid: pass 3: 537 generic functions and 730 classes alive, 138 more methods
+; polaroid: pass 4: 545 generic functions and 732 classes alive, 17 more methods
+; polaroid: pass 5: 592 generic functions and 734 classes alive, 71 more methods
+; polaroid: pass 6: 622 generic functions and 737 classes alive, 57 more methods
+; polaroid: pass 7: 644 generic functions and 740 classes alive, 26 more methods
+; polaroid: pass 8: 748 generic functions and 779 classes alive, 153 more methods
+; polaroid: pass 9: 756 generic functions and 779 classes alive, 11 more methods
+; polaroid: pass 10: 758 generic functions and 779 classes alive, 2 more methods
+; polaroid: pass 11: 759 generic functions and 779 classes alive, 1 more methods
+; polaroid: pass 12: 759 generic functions and 779 classes alive, 0 more methods
+; polaroid: removed 5 methods
+; polaroid: round 1 dropped 4534 symbols and 244 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
+; polaroid: round 1 dropped 57 symbols and 3 other links
+; polaroid: round 2 dropped 0 symbols and 0 other links
